@@ -1,0 +1,268 @@
+---
+layout: single
+title: "Advanced · Overview"
+permalink: /teaching/jax/en/advanced/00_overview/
+author_profile: false
+share: false
+comments: false
+jax_lang: en
+jax_alt: /teaching/jax/zh/advanced/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "en", alt: "/teaching/jax/zh/advanced/00_overview/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← Tutorial contents</a><span class="jax-bar__part">Advanced</span><span class="jax-bar__actions"><a class="jax-btn jax-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/jax/en/advanced/00_overview.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="jax-btn" href="/files/jax/en/advanced/00_overview.ipynb" download>Download .ipynb</a></span></nav><div class="jax-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=2fb5fa9c"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Chapters 1–6 follow the apxml.com course <a href="https://apxml.com/courses/advanced-jax" rel="noopener" target="_blank">Advanced JAX: Performance, Optimization, and Scale</a>. Chapters 7–11 are extra chapters on topics that matter a lot when you actually use JAX, written in the same style as the earlier chapters. Every notebook has been run end to end on JAX 0.12.0.1 / Python 3.14 / CPU.</p>
+<p><strong>What to learn first</strong>: the Basics part, <a href="/teaching/jax/en/basics/00_overview/">00 Overview</a>, especially <a href="/teaching/jax/en/basics/02_jit/">02 JIT</a>, <a href="/teaching/jax/en/basics/03_grad/">03 grad</a>, <a href="/teaching/jax/en/basics/05_pmap/">05 Parallelism</a> and <a href="/teaching/jax/en/basics/07_practical_topics/">07 Practical topics</a>. The Advanced chapters refer to these directly and don't repeat them.</p>
+<p><strong>Reading conventions</strong> (same as in Basics)</p>
+<ul>
+<li>The main code uses the style JAX 0.12 recommends. Outdated styles go in <code># ❌ Old style</code> cells, followed right away by <code># ✅ Recommended</code>.</li>
+<li>Things to watch out for are marked <code>&gt; ⚠️ Note</code>, and important conclusions come with an <code>assert</code>.</li>
+<li>The explanations reorganize the course's key points, and each section starts with a link to the original course page. Quiz questions are based on the chapter content.</li>
+<li>Exercises: write your code in the "✍️ Your answer" cell below each exercise and run the "🧪 Self-check" to check it. Reference solutions are in the appendix at the end of each chapter.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0ab64443"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Chapter-index">Chapter index<a class="anchor-link" href="#Chapter-index">¶</a></h2><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Notebook</th>
+<th>Highlights</th>
+<th>Version notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/">01 Advanced transformations and control flow</a></td>
+<td>scan argument details and <code>associative_scan</code>; masking and <code>segment_*</code>; closures and constvars; hands-on: variable-length masked LSTM, RK4 ODE integrator</td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Version-notes">22 items</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/jax/en/advanced/02_performance/">02 Optimizing JAX code performance</a></td>
+<td>Real profiler traces on CPU; the full jaxpr → StableHLO → HLO pipeline; persistent compilation cache (cross-process hits measured); quantifying fusion with HLO (memory traffic 3N vs 7N); tracking down the root cause of a CPU bug</td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#Version-notes">19 items</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/">03 Distributed computing in JAX</a></td>
+<td>A modern-style version of every pmap example; exact semantics of collective operations; Megatron MLP; FSDP per-device memory 26144 B → 5956 B; <strong>a real 2-process multi-host demo on one machine</strong></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Version-notes">26 items</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">04 Advanced automatic differentiation</a></td>
+<td><code>linearize</code> + <code>linear_transpose</code>; higher-order Taylor expansion with <code>jet</code>; Jacobian coloring; implicit function theorem and custom_vjp; DEQ implicit layers, ODE adjoint</td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Version-notes">18 items</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/">05 Interoperability and custom operations</a></td>
+<td>Measured comparison table of the three callbacks; DLPack zero-copy; the full set of rules for a custom primitive (jit/grad/vmap); <strong>compiling a C++ kernel with clang++ and plugging it in through <code>jax.ffi</code></strong></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Version-notes">29 items</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">06 Large-scale model training</a></td>
+<td>Flax NNX + Optax + Orbax; three non-equivalent cases of gradient accumulation; quantitative comparison of checkpoint policies (Transformer temporary memory down 84%); bf16/fp16 and loss scaling; tensor parallelism, FSDP, Adafactor</td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#Version-notes">19 items</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extra chapters</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Notebook</th>
+<th>Contents</th>
+<th>Read first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/">07 Pallas custom kernels</a></td>
+<td>The Pallas programming model (Ref, grid, BlockSpec); checking correctness on CPU in interpret mode; blocked matmul, softmax, LayerNorm, masking; differentiating with custom_vjp; cross-lowering to TPU to check block shape rules</td>
+<td>Chapter 2 (fusion boundaries), Chapter 5 (custom primitives / FFI)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/">08 Debugging toolchain</a></td>
+<td>A troubleshooting manual organized as "symptom → tool": debug.print / callback, jaxpr and HLO, debug_nans and checkify, the various Tracer errors, compilation diagnostics, memory investigation; hands-on: fixing a training script with 3 hidden bugs</td>
+<td>Basics 02, 07; Chapter 2</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/">09 Export and deployment</a></td>
+<td>Parameters with Orbax, programs with <code>jax.export</code>; shape polymorphism, multiple platforms, <code>vjp_order</code>, version compatibility; running inference in a fresh subprocess that loads only the exported file and the parameters</td>
+<td>Chapter 2 (compilation cache), Chapter 6 (Orbax)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/">10 Random numbers and sharding</a></td>
+<td>Typed keys vs raw keys; 6 PRNG implementations; how <code>jax_threefry_partitionable</code> affects sharded generation and reproducibility across versions; key management patterns and common pitfalls</td>
+<td>Basics 01, 07; Chapter 3</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/">11 Scientific computing and differentiable simulation</a></td>
+<td>float64; matrix-free Poisson solver (second-order convergence verified); BCOO sparse matrices; implicit differentiation through a solver (about 290x less memory); a coefficient inverse problem; sensitivity analysis for the heat equation; Winslow mesh optimization, inverted elements down from 23 to 0</td>
+<td>Chapter 1 (scan / ODE), Chapter 4 (implicit function theorem)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Suggested order for the extra chapters</strong>: 08 Debugging toolchain (used the most; you can read it right after Basics) → 10 Random numbers (it also explains why the example outputs in Basics Chapter 1 can't be reproduced) → 09 Export and deployment → 07 Pallas (when you need to hand-write high-performance kernels) → 11 Scientific computing (most valuable if you work on numerical simulation or meshes).</p>
+<blockquote>
+<p>Chapters 3, 6 and 10 set <code>XLA_FLAGS</code> at the top to simulate 8 devices, so <strong>restart the kernel and run from the first cell</strong>. Chapter 5 needs a C++ compiler on your machine (the clang++ that ships with macOS is fine). Serialization in Chapter 9 needs <code>flatbuffers</code> (already in requirements.txt). Chapter 11 uses float64 throughout.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=ef209506"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Environment-check">Environment check<a class="anchor-link" href="#Environment-check">¶</a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=637dfe3e">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">shutil</span><span class="o">,</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python :"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"JAX    :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"optax"</span><span class="p">,</span> <span class="s2">"flax"</span><span class="p">,</span> <span class="s2">"orbax.checkpoint"</span><span class="p">,</span> <span class="s2">"flatbuffers"</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7s</span><span class="si">}</span><span class="s2">:"</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"__version__"</span><span class="p">,</span> <span class="s2">"installed"</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7s</span><span class="si">}</span><span class="s2">: not installed (needed for Chapters 6 and 9)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"clang++:"</span><span class="p">,</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="s2">"clang++"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="s2">"c++"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"not found (needed for the C++ FFI in Chapter 5)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Devices:"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python : 3.14.7
+JAX    : 0.12.0.1
+optax  : 0.2.9
+flax   : 0.12.12
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>orbax.checkpoint: 0.12.10
+flatbuffers: 25.12.19
+clang++: /usr/bin/clang++
+Devices: [CpuDevice(id=0)]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=85a34952"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Key-points-of-the-Advanced-chapters">Key points of the Advanced chapters<a class="anchor-link" href="#Key-points-of-the-Advanced-chapters">¶</a></h2><p><strong>1. Removed or outdated APIs</strong> (as of 0.12)</p>
+<table>
+<thead>
+<tr>
+<th>Old style</th>
+<th>What happens in 0.12</th>
+<th>Current style</th>
+<th>Ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jax.experimental.host_callback</code></td>
+<td>Module removed</td>
+<td><code>jax.debug.callback</code> / <code>jax.experimental.io_callback</code> / <code>jax.pure_callback</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.dlpack.to_dlpack</code>, bare DLPack capsules</td>
+<td>Removed / TypeError</td>
+<td>Just <code>jax.dlpack.from_dlpack(obj)</code>, <code>np.from_dlpack(x)</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.core.Primitive</code></td>
+<td>Doesn't exist</td>
+<td><code>jax.extend.core.Primitive</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>xla_client.register_translation</code>, <code>CustomCall</code></td>
+<td>Not available</td>
+<td><code>mlir.register_lowering</code>; for C++, use the XLA FFI (<code>jax.ffi</code>)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>pure_callback(..., vectorized=True)</code></td>
+<td>The argument is passed to the callback as a kwarg</td>
+<td><code>vmap_method="sequential"</code> / <code>"expand_dims"</code>, etc.</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>device_put_replicated</code> / <code>device_put_sharded</code></td>
+<td>AttributeError</td>
+<td><code>jax.device_put(x, NamedSharding(mesh, P(...)))</code></td>
+<td>3, 6</td>
+</tr>
+<tr>
+<td>Nested pmap, <code>jax.experimental.maps</code></td>
+<td>Error / removed</td>
+<td>2D <code>jax.make_mesh</code> + <code>jax.shard_map</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Haiku, Flax Linen</td>
+<td>Haiku is in maintenance mode; Linen is the old API</td>
+<td>Flax NNX (<code>.value</code> is deprecated, use <code>var[...]</code>)</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Easy things to get wrong</strong></p>
+<ul>
+<li><code>while_loop</code> supports only forward-mode differentiation; reverse mode (<code>grad</code>) raises an error (Chapters 1, 4).</li>
+<li>You can't take <code>grad</code> of a <code>pure_callback</code> directly; you have to supply the derivative with custom_jvp/vjp (Chapter 5).</li>
+<li>If a constant captured by a closure changes, jit does not recompile; it keeps using the old value (Chapter 1).</li>
+<li>Wrapping the whole model in one checkpoint doesn't lower peak memory at all; you need per-layer checkpoints for it to help (Chapter 6).</li>
+<li>Under mixed precision, the gradient with respect to fp32 parameters is fp32, not bf16 (Chapter 6).</li>
+<li>Optax itself doesn't handle sharding; where the optimizer state lives follows the parameters (Chapter 6).</li>
+<li><code>pmean</code> and <code>psum/N</code> compile to the same thing; neither one is faster (Chapter 3).</li>
+</ul>
+<p>The "Version notes" section at the end of each chapter has the full list, 133 items in total.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=c3c8f561"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Where-to-go-next">Where to go next<a class="anchor-link" href="#Where-to-go-next">¶</a></h2><ul>
+<li><strong>Training infrastructure</strong>: Grain (data loading), and MaxText as a reference implementation.</li>
+<li><strong>More on custom kernels</strong>: run the Pallas kernels from Chapter 7 on a real GPU/TPU (see the GPU verification guide).</li>
+<li><strong>Scaling theory</strong>: the official <a href="https://jax-ml.github.io/scaling-book/" rel="noopener" target="_blank">How to Scale Your Model</a>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div><nav class="jax-pager"><a class="jax-pager__prev" href="/teaching/jax/en/basics/07_practical_topics/"><small>Previous</small>Chapter 7: Practical Topics</a><a class="jax-pager__next" href="/teaching/jax/en/advanced/01_transformations_control_flow/"><small>Next</small>Chapter 1: Advanced Transformations and Control Flow</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

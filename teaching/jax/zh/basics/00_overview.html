@@ -1,0 +1,418 @@
+---
+layout: single
+title: "入门 · 总目录"
+permalink: /teaching/jax/zh/basics/00_overview/
+author_profile: false
+share: false
+comments: false
+jax_lang: zh
+jax_alt: /teaching/jax/en/basics/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "zh", alt: "/teaching/jax/en/basics/00_overview/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← 教程目录</a><span class="jax-bar__part">入门</span><span class="jax-bar__actions"><a class="jax-btn jax-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/jax/zh/basics/00_overview.ipynb" target="_blank" rel="noopener">在 Colab 中打开</a><a class="jax-btn" href="/files/jax/zh/basics/00_overview.ipynb" download>下载 .ipynb</a></span></nav><div class="jax-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=717a143b"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>这套笔记跟着 apxml.com 的课程 <a href="https://apxml.com/zh/courses/getting-started-with-jax" rel="noopener" target="_blank">JAX 入门</a> 整理，一共 6 章，最后加了一章实战专题。每章是一个 notebook，代码都在 JAX 0.12.0.1 / Python 3.14 / CPU 上跑过，输出也保存在文件里，不运行也能直接看结果。</p>
+<p>整套教程分两部分：<strong>入门</strong>（就是这里，第 0–7 章）和 <strong><a href="/teaching/jax/zh/advanced/00_overview/">进阶</a></strong>（第 0–11 章，其中第 7–11 章是补充章节）。</p>
+<p><strong>怎么用</strong></p>
+<ol>
+<li>在 VS Code 或 Jupyter 里打开 notebook，内核选「Python (JAX 学习)」，也就是 <code>.venv</code> 里的 <code>jax-study</code> 内核。</li>
+<li>每章的顺序是：课程讲解 → 课程代码 → 🔍 补充 → 练习 → 测验（答案折叠着）→ 本章更新说明 → 小结与速查表 → 附录：练习参考答案。</li>
+<li>做练习：在题目下面的「✍️ 作答区」写代码，然后运行紧跟着的「🧪 自检」。✅ 表示通过；⏳ 表示题目要的名字还没定义；别的报错会告诉你哪里不对。自检只看结果对不对，不会透露答案。参考答案都放在每章最后的附录里。</li>
+</ol>
+<p><strong>阅读约定</strong></p>
+<ul>
+<li>正文代码都用 JAX 0.12 推荐的写法。已经过时的写法放在 <code># ❌ 旧写法</code> 单元里，后面紧跟 <code># ✅ 推荐写法</code>。</li>
+<li>需要特别留意的地方用 <code>&gt; ⚠️ 注意</code> 标出来。</li>
+<li>重要结论都配了 <code>assert</code>。重新运行时只要不报错，就说明这些结论在你的环境里依然成立。</li>
+</ul>
+<blockquote>
+<p>讲解部分是按课程要点用中文重新组织的，每节开头附有课程原文链接；测验题是根据章节内容出的。</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=580d5041"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="章节索引">章节索引<a class="anchor-link" href="#章节索引">¶</a></h2><table>
+<thead>
+<tr>
+<th>章</th>
+<th>Notebook</th>
+<th>核心内容</th>
+<th>本章专题</th>
+<th>更新说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/">01_JAX简介</a></td>
+<td>JAX 与 NumPy、函数变换、数组、设备</td>
+<td><code>x.device()</code> → <code>x.device</code>；默认 float32；异步派发；<code>.at[]</code> 遇到重复下标会累加</td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#本章更新说明">24 条</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/jax/zh/basics/02_jit/">02_JIT编译</a></td>
+<td>追踪与编译、控制流、静态参数、常见陷阱</td>
+<td><strong>重新编译触发条件总表</strong>（8 类，每类都有编译次数断言）；分桶填充</td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#本章更新说明">18 条</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/jax/zh/basics/03_grad/">03_自动微分grad</a></td>
+<td>grad、反向模式、高阶导数、value_and_grad</td>
+<td><strong>NaN 梯度与双 where</strong>；<strong>jacfwd/jacrev 选型规则</strong>；<code>custom_jvp</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#本章更新说明">18 条</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/">04_自动向量化vmap</a></td>
+<td>vmap、in_axes/out_axes、嵌套、组合变换</td>
+<td><strong>逐样本梯度</strong>（DP-SGD、找难样本、内存估算）；批处理下 <code>cond</code> 两个分支都会执行</td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#本章更新说明">19 条</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/">05_多设备并行pmap</a></td>
+<td>SPMD、pmap、集合通信、调试</td>
+<td>每个 pmap 示例都配一份<strong>现代写法</strong>；<strong>shard_map 梯度 N 倍</strong>专题；迁移检查清单</td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#本章更新说明">23 条</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/jax/zh/basics/06_state/">06_状态管理</a></td>
+<td>纯函数、显式状态传递、PyTree、优化器状态</td>
+<td><strong>PyTree 新 API 迁移</strong>；手写动量 SGD / Adam（与 Optax 的逐项对照见 07 专题 5）；<code>donate_argnums</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#本章更新说明">21 条</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/">07_实战专题</a></td>
+<td>跨章综合</td>
+<td>重新编译治理（含编译预算工具）、数值稳定、Jacobian 选型、逐样本梯度、手写优化器、内存捐赠、PyTree；综合项目：从零训练 MLP 分类器，测试准确率 99.72%，全程只编译 1 次</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=f9ec840f"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="环境自检">环境自检<a class="anchor-link" href="#环境自检">¶</a></h2><p>运行下面的单元，确认内核用的是 <code>.venv</code> 里的 JAX。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1f511df8">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">jax</span><span class="o">,</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python :"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"JAX    :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"后端   :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">default_backend</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"设备   :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">())</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"示例数组:"</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"| dtype:"</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="s2">"| 所在设备:"</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python : 3.14.7
+JAX    : 0.12.0.1
+NumPy  : 2.5.4
+后端   : cpu
+设备   : [CpuDevice(id=0)]
+示例数组: [0. 1. 2.] | dtype: float32 | 所在设备: cpu:0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=37096415"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="⚠️-本环境已知问题：jaxlib-0.12.0.1-CPU-后端会悄悄算错">⚠️ 本环境已知问题：jaxlib 0.12.0.1 CPU 后端会悄悄算错<a class="anchor-link" href="#⚠️-本环境已知问题：jaxlib-0.12.0.1-CPU-后端会悄悄算错">¶</a></h2><p>这是整理第 4 章时发现的。如果一个常量矩阵被 <code>jit</code> 函数通过闭包捕获，然后放在左边和数据相乘（<code>W @ x</code>）再求和，XLA:CPU 的 YNNPACK 融合会把它编译成<strong>错误的结果</strong>，而且既不报错也不警告。</p>
+<ul>
+<li>在本机上，n=128 时出错，n≤64 时正常。这个阈值会随形状变化（进阶第 2 章换了一组形状，n=64 就出错了）。</li>
+<li>目前只在 macOS（Apple Silicon）上复现过；在 Linux x86（Docker 模拟，接近 Colab 的环境）上测试时没有出现，相关章节在那里会自动跳过「bug 存在」的断言。</li>
+<li>写成 <code>x @ W</code>、或者相乘后不求和，结果都正确。</li>
+<li><strong>不需要 vmap 也会触发</strong>：<code>jit(lambda X: jnp.sum(W @ X, axis=0))</code> 就会出错，把 <code>sum</code> 换成 <code>max</code> 也一样。</li>
+<li><strong>float64 不受影响</strong>，但开启 x64 后，显式的 float32 数组照样会触发（见 <a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶 11 §9.1</a>）。</li>
+<li>这个问题从 jaxlib 0.10.2 开始出现，0.10.1 是好的（用二分法确认过）。</li>
+<li>原因是这个常量被塞进了 <code>__ynn_fusion</code> 内部，<a href="/teaching/jax/zh/advanced/02_performance/">进阶第 2 章</a> 对比 HLO 找到了这一点。</li>
+<li>把矩阵当作函数参数传进去，结果就是对的。</li>
+<li>在 <code>import jax</code> 之前设置 <code>XLA_FLAGS=--xla_cpu_experimental_ynn_fusion_type=-reduce</code> 也能恢复正确。</li>
+</ul>
+<p>下面在子进程里对比一下（XLA 标志必须在 JAX 初始化之前设置，所以要开子进程）：</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=e7567748">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+<span class="s1">    import jax, jax.numpy as jnp, numpy as np</span>
+<span class="s1">    W = jax.random.normal(jax.random.key(1), (128, 128)) / jnp.sqrt(128.0)</span>
+<span class="s1">    X = jax.random.normal(jax.random.key(2), (50, 128))</span>
+<span class="s1">    ref = (np.asarray(W, np.float64) @ np.asarray(X, np.float64).T).sum(0)</span>
+<span class="s1">    closure = jax.jit(jax.vmap(lambda x: jnp.sum(W @ x)))(X)                          # W 被闭包捕获</span>
+<span class="s1">    as_arg  = jax.jit(jax.vmap(lambda W, x: jnp.sum(W @ x), in_axes=(None, 0)))(W, X)  # W 作为参数</span>
+<span class="s1">    print(f"  闭包捕获 W 最大误差 = {np.abs(closure - ref).max():.3g} | W 作为参数 最大误差 = {np.abs(as_arg - ref).max():.3g}")</span>
+<span class="s1">'''</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">flags</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"--xla_cpu_experimental_ynn_fusion_type=-reduce"</span><span class="p">]:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="n">probe</span><span class="p">],</span> <span class="n">env</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="n">XLA_FLAGS</span><span class="o">=</span><span class="n">flags</span><span class="p">),</span>
+                       <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"XLA_FLAGS=</span><span class="si">{</span><span class="n">flags</span><span class="si">!r}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">r</span><span class="o">.</span><span class="n">stderr</span><span class="p">[</span><span class="o">-</span><span class="mi">400</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>XLA_FLAGS='':
+  闭包捕获 W 最大误差 = 107 | W 作为参数 最大误差 = 5.96e-06
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>XLA_FLAGS='--xla_cpu_experimental_ynn_fusion_type=-reduce':
+  闭包捕获 W 最大误差 = 7.63e-06 | W 作为参数 最大误差 = 7.63e-06
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5fd91808"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><strong>平时怎么避开</strong></p>
+<ul>
+<li>模型参数、权重这类大数组，都当作函数参数传进去，别让 <code>jit</code> 通过闭包捕获。这本来就是好习惯：闭包里的数组会被当成常量写进程序，编译变慢，而且值变了也不会跟着更新。</li>
+<li>关键数值拿 NumPy float64 的结果对一下。</li>
+<li>想一劳永逸，可以在 <code>.venv/bin/activate</code> 里加一行 <code>export XLA_FLAGS=--xla_cpu_experimental_ynn_fusion_type=-reduce</code>，或者换一个 jax/jaxlib 版本再验证。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=6ff8c53d"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="⚠️-本环境已知问题-2：全局打开的-jax_debug_nans-在用过-vmap-后会漏检">⚠️ 本环境已知问题 2：全局打开的 <code>jax_debug_nans</code> 在用过 <code>vmap</code> 后会漏检<a class="anchor-link" href="#⚠️-本环境已知问题-2：全局打开的-jax_debug_nans-在用过-vmap-后会漏检">¶</a></h2><p>这是整理第 7 章时发现的。用 <code>jax.config.update("jax_debug_nans", True)</code> 全局打开以后，只要进程里调用过一次 <code>vmap</code>（哪怕跟它毫无关系），之前已经跑过的 jit 函数再算出 NaN 时就<strong>不报错了</strong>，只是悄悄返回 <code>nan</code>。</p>
+<ul>
+<li>之前用过的 eager 运算也一样。比如先调用过 <code>jnp.log</code>，之后再对负数调用就不报错了。</li>
+<li>只有新编译的计算还能正常抓到。</li>
+<li>甚至不用真的执行 vmap，追踪过一次就够了，比如 <code>jax.make_jaxpr(jax.vmap(...))</code>（见 <a href="/teaching/jax/zh/advanced/08_debugging/">进阶 08</a>）。</li>
+<li>用 <code>with jax.debug_nans(True):</code> 打开就没有这个问题，即使在同一个 <code>with</code> 块里先追踪过 vmap 也能正常抓到。</li>
+</ul>
+<p><strong>怎么避开</strong>（按推荐顺序）：① 用 <code>with jax.debug_nans(True):</code> 把要检查的那一步包起来；② 一定要全局打开的话，打开后先调用一次 <code>jax.clear_caches()</code>；③ 要长期留在代码里的检查，改用 <code>jax.experimental.checkify</code>。这三种都不受影响。详见 <a href="/teaching/jax/zh/basics/07_practical_topics/">07_实战专题</a> 专题 2 和 <a href="/teaching/jax/zh/advanced/08_debugging/">进阶 08 调试工具链</a>。这个问题从 0.8.0 开始出现，0.7.2 是好的（用二分法确认过）。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=e0821237">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+<span class="s1">    import sys, jax, jax.numpy as jnp</span>
+<span class="s1">    if sys.argv[3] == "1":</span>
+<span class="s1">        jax.debug_nans(True).__enter__()              # with 写法（等价于把整段放进 with 块）</span>
+<span class="s1">    else:</span>
+<span class="s1">        jax.config.update("jax_debug_nans", True)     # 全局写法</span>
+<span class="s1">    f = jax.jit(lambda x: jnp.log(x))</span>
+<span class="s1">    f(jnp.array(2.0)).block_until_ready()            # 先正常执行一次</span>
+<span class="s1">    if sys.argv[1] == "1":</span>
+<span class="s1">        jax.vmap(lambda x: x * 2)(jnp.ones(3))        # 调用一次无关的 vmap</span>
+<span class="s1">    if sys.argv[2] == "1":</span>
+<span class="s1">        jax.clear_caches()                            # 规避方法</span>
+<span class="s1">    try:</span>
+<span class="s1">        print("  未报错，结果 =", f(jnp.array(-1.0)))</span>
+<span class="s1">    except FloatingPointError:</span>
+<span class="s1">        print("  捕获 FloatingPointError")</span>
+<span class="s1">'''</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">vm</span><span class="p">,</span> <span class="n">clr</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"没用过 vmap"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"用过 vmap"</span><span class="p">),</span>
+                            <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"用过 vmap + clear_caches()"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"用过 vmap，with 写法"</span><span class="p">)]:</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="n">probe</span><span class="p">,</span> <span class="n">vm</span><span class="p">,</span> <span class="n">clr</span><span class="p">,</span> <span class="n">ctx</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">results</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"捕获"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"没用过 vmap"</span><span class="p">]</span> <span class="ow">and</span> <span class="s2">"未报错"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"用过 vmap"</span><span class="p">]</span> <span class="ow">and</span> <span class="s2">"捕获"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"用过 vmap + clear_caches()"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="s2">"捕获"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"用过 vmap，with 写法"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>没用过 vmap:
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+  捕获 FloatingPointError
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>用过 vmap:
+未报错，结果 = nan
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>用过 vmap + clear_caches():
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+  捕获 FloatingPointError
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>用过 vmap，with 写法:
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+  捕获 FloatingPointError
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=9b3c1224"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="过时-API：新旧写法速查（以-JAX-0.12-为准）">过时 API：新旧写法速查（以 JAX 0.12 为准）<a class="anchor-link" href="#过时-API：新旧写法速查（以-JAX-0.12-为准）">¶</a></h2><table>
+<thead>
+<tr>
+<th>旧写法</th>
+<th>在 0.12 里会怎样</th>
+<th>现在的写法</th>
+<th>章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x.device()</code></td>
+<td><code>TypeError: 'Device' object is not callable</code></td>
+<td><code>x.device</code>（属性）、<code>x.devices()</code>、<code>x.sharding</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>DeviceArray</code> / <code>ShardedDeviceArray</code></td>
+<td>已不存在</td>
+<td>统一为 <code>jax.Array</code></td>
+<td>1, 5</td>
+</tr>
+<tr>
+<td><code>pip install jaxlib[cuda11_cudnn82]</code></td>
+<td>已不存在</td>
+<td><code>pip install "jax[cuda12]"</code> / <code>"jax[cuda13]"</code> / <code>"jax[tpu]"</code>，要求 Python ≥ 3.12</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>jax.random.PRNGKey(0)</code></td>
+<td>能用，但属于旧接口</td>
+<td><code>jax.random.key(0)</code>（类型化 key）</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><code>from jax.config import config</code></td>
+<td><code>ModuleNotFoundError</code></td>
+<td><code>jax.config.update("jax_enable_x64", True)</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>jax.tree_map</code> / <code>jax.tree_leaves</code> …</td>
+<td>已移除</td>
+<td><code>jax.tree.map</code> / <code>jax.tree.leaves</code> …（或 <code>jax.tree_util.*</code>）</td>
+<td>4, 6</td>
+</tr>
+<tr>
+<td><code>jax.pmap</code></td>
+<td>能用、不报警告，但文档写明 “Old way…”</td>
+<td><code>jax.jit</code> + <code>NamedSharding</code>，或 <code>jax.shard_map</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.experimental.shard_map</code></td>
+<td>DeprecationWarning</td>
+<td><code>jax.shard_map</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.experimental.maps</code></td>
+<td><code>ModuleNotFoundError</code></td>
+<td><code>jax.make_mesh</code> + <code>jax.sharding</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.device_put_replicated</code> / <code>device_put_sharded</code></td>
+<td><code>AttributeError</code></td>
+<td><code>jax.device_put(x, NamedSharding(mesh, P(...)))</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>dtype=jnp.float64</code> 就能得到 64 位</td>
+<td>被截断为 float32 并警告</td>
+<td>启动时开启 <code>jax_enable_x64</code></td>
+<td>1, 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="每章最容易踩的坑">每章最容易踩的坑<a class="anchor-link" href="#每章最容易踩的坑">¶</a></h2><ul>
+<li><strong>第 1 章</strong>：不管在什么设备上，JAX 默认都是 float32。JAX 是异步派发，不是“惰性求值”。</li>
+<li><strong>第 2 章</strong>：函数里用 Python <code>if</code> 判断某个参数，就要把这个参数标成静态，只标别的参数照样报 <code>TracerBoolConversionError</code>。非静态参数的值变了，jit 不会重新编译，而是直接报错。</li>
+<li><strong>第 3 章</strong>：只用 <code>grad</code>、不加 <code>jit</code> 时，函数里的 Python <code>if</code> 能正常工作。<code>grad(abs)(0.0)</code> 等于 1.0。<code>lax.while_loop</code> 不支持反向求导。</li>
+<li><strong>第 4 章</strong>：默认 <code>in_axes=0</code> 会映射<strong>所有</strong>位置参数，不只是第一个。函数里有依赖数据的 Python <code>if</code>，就不能直接 vmap。对向量输出不能直接 <code>grad</code>。同一个 key 同时生成 uniform 和 normal，两组随机数高度相关。</li>
+<li><strong>第 5 章</strong>：pmap 是映射轴上每个元素对应一个设备，不会自动把批量切成 N 份。把 <code>pmean(grad)</code> 原样搬到 shard_map 里，梯度会变成 N 倍。</li>
+<li><strong>第 6 章</strong>：<code>scan</code> 的 <code>length</code> 必须是具体的整数，把 jit 的普通参数传给它会报 <code>ConcretizationTypeError</code>。把学习率标成静态参数，每次换学习率都会重新编译。</li>
+</ul>
+<p>每一条的演示和正确写法，见对应章节的「🔍 补充」和章末的「本章更新说明」。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=69ea1e0e"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="建议学习路线">建议学习路线<a class="anchor-link" href="#建议学习路线">¶</a></h2><ol>
+<li><strong>按顺序学 1 → 6 章</strong>。第 2 章（jit）和第 3 章（grad）是核心；第 4 章（vmap）把前两章组合起来用；第 5 章重点看现代写法；第 6 章把前面的内容串成一个完整的训练循环。</li>
+<li><strong>推荐读的官方文档</strong>：<a href="https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html" rel="noopener" target="_blank">🔪 JAX – The Sharp Bits</a>，以及 <a href="https://docs.jax.dev/en/latest/notebooks/Distributed_arrays_and_automatic_parallelization.html" rel="noopener" target="_blank">Distributed arrays and automatic parallelization</a>。</li>
+<li><strong>生态</strong>：Optax（优化器）→ Flax NNX（神经网络）→ Orbax（checkpoint），详见第 6 章末尾的路线图。</li>
+<li><strong>学完入门课后</strong>：先做 <a href="/teaching/jax/zh/basics/07_practical_topics/">第 7 章实战专题</a>，再进入 <strong><a href="/teaching/jax/zh/advanced/00_overview/">进阶课程</a></strong>。进阶第 1–6 章对应原课程（控制流、性能、分布式、进阶自动微分、自定义算子、大规模训练）；第 7–11 章是补充（Pallas 内核、调试工具链、导出与部署、随机数与分片、科学计算）。其中 <a href="/teaching/jax/zh/advanced/08_debugging/">进阶 08 调试工具链</a> 和 <a href="/teaching/jax/zh/advanced/10_random_sharding/">进阶 10 随机数</a> 建议学完入门就看。</li>
+<li><strong>工具</strong>：<a href="/teaching/jax/zh/keyword-index/">关键词索引</a> 可以按概念或 API 查到对应章节。</li>
+</ol>
+<blockquote>
+<p>💡 <strong>第一遍学习，建议按 <a href="/teaching/jax/zh/core-path/">核心学习路径</a> 走</strong>：只学课程正文和标着「🟢 必读」的补充，标着「⚪ 选读」的可以先跳过。全部内容很多，按核心路径学能省下一大半时间。</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7d31b86d"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="维护：以后怎么更新这些笔记">维护：以后怎么更新这些笔记<a class="anchor-link" href="#维护：以后怎么更新这些笔记">¶</a></h2><ul>
+<li><strong>改内容</strong>：直接编辑 notebook，然后运行 <code>.venv/bin/python tools/run_all.py -k &lt;关键词&gt;</code>。只要所有 assert 都通过，说明结论在当前环境下依然成立。</li>
+<li><strong>升级 JAX</strong>：先在新环境里跑一遍 <code>tools/run_all.py</code>，失败的 assert 就是行为变了的地方，逐条更新对应的说明。GitHub Actions 每周会用最新版 JAX 自动跑一次（见 <code>.github/workflows/notebooks.yml</code>）。</li>
+<li><strong>重新生成索引</strong>：<code>tools/build_index_*.py</code>（两个目录）、<code>tools/build_core_path.py</code>、<code>tools/build_keyword_index.py</code>。改过练习或自检后再运行 <code>tools/check_selfcheck.py</code>。</li>
+</ul>
+</div>
+</div>
+</div>
+</div><nav class="jax-pager"><a class="jax-pager__next" href="/teaching/jax/zh/basics/01_introduction/"><small>下一章</small>第 1 章　JAX 简介</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

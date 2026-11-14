@@ -1,0 +1,1964 @@
+---
+layout: single
+title: "Keyword index"
+permalink: /teaching/jax/en/keyword-index/
+author_profile: false
+share: false
+comments: false
+jax_lang: en
+jax_alt: /teaching/jax/zh/keyword-index/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "en", alt: "/teaching/jax/zh/keyword-index/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← Tutorial contents</a></nav><div class="jax-nb jax-doc">
+<h2>Concepts</h2>
+<p>Each concept lists its most relevant sections (heading matches first), up to 8.</p>
+<h3>Tracing and jaxpr</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.3-How-JIT-works:-tracing-and-compilation">Basics 02_jit › 2.3 How JIT works: tracing and compilation</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#4.6-UnexpectedTracerError:-tracer-leaks">Advanced 08_debugging › 4.6 <code>UnexpectedTracerError</code>: tracer leaks</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#6.1-JAX_TRACEBACK_FILTERING:-how-many-JAX-internal-frames-show-up-in-a-traceback">Advanced 08_debugging › 6.1 <code>JAX_TRACEBACK_FILTERING</code>: how many JAX-internal frames show up in a traceback</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#2.1-jaxpr:-spotting-values-that-were-treated-as-constants">Advanced 08_debugging › 2.1 jaxpr: spotting values that were treated as constants</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.5-Static-vs.-traced-values">Basics 02_jit › 2.5 Static vs. traced values</a></li>
+</ul>
+<h3>Recompilation and the compilation cache</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.5-Avoiding-recompilation">Advanced 02_performance › 2.5 Avoiding recompilation</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.3-How-JIT-works:-tracing-and-compilation">Basics 02_jit › 2.3 How JIT works: tracing and compilation</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.5-Static-vs.-traced-values">Basics 02_jit › 2.5 Static vs. traced values</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#1.1-Motivation">Basics 07_practical_topics › 1.1 Motivation</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#★.4-Training:-compile-budget-=-1">Basics 07_practical_topics › ★.4 Training: compile budget = 1</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#9.2-Symptom-2:-recompiling-every-step,-locating-it">Advanced 08_debugging › 9.2 Symptom 2: recompiling every step, locating it</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#Exercise-3:-recompilation-detective">Basics 02_jit › Exercise 3: recompilation detective</a></li>
+</ul>
+<h3>Static arguments and weak types</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.5-Static-vs.-traced-values">Basics 02_jit › 2.5 Static vs. traced values</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#1.5-✅-Fixes">Basics 07_practical_topics › 1.5 ✅ Fixes</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.5-Avoiding-recompilation">Advanced 02_performance › 2.5 Avoiding recompilation</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.7-Hands-on:-applying-jit">Basics 02_jit › 2.7 Hands-on: applying <code>jit</code></a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.3-How-JIT-works:-tracing-and-compilation">Basics 02_jit › 2.3 How JIT works: tracing and compilation</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#6.5-Example:-a-stateful-counter">Basics 06_state › 6.5 Example: a stateful counter</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#6.6-Example:-simple-optimizer-state">Basics 06_state › 6.6 Example: simple optimizer state</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#6.8-Practice:-implementing-stateful-functions">Basics 06_state › 6.8 Practice: implementing stateful functions</a></li>
+</ul>
+<h3>Control flow (cond / scan / while)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.4-Looping-with-lax.while_loop">Advanced 01_transformations_control_flow › 1.4 Looping with lax.while_loop</a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.7-Differentiation-and-control-flow">Basics 03_grad › 3.7 Differentiation and control flow</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.7-Performance-considerations-for-vmap">Basics 04_vmap › 4.7 Performance considerations for <code>vmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.3-Conditional-execution-with-lax.cond">Advanced 01_transformations_control_flow › 1.3 Conditional execution with lax.cond</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#🏋️-Extra-exercises-(with-reference-solutions)">Basics 06_state › 🏋️ Extra exercises (with reference solutions)</a></li>
+</ul>
+<h3>Masking and variable-length sequences</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.6-Advanced-masking-techniques">Advanced 01_transformations_control_flow › 1.6 Advanced masking techniques</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#1.5-✅-Fixes">Basics 07_practical_topics › 1.5 ✅ Fixes</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.6-Common-jit-pitfalls">Basics 02_jit › 2.6 Common <code>jit</code> pitfalls</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#4.3-Handling-boundaries-with-masks">Advanced 07_pallas › 4.3 Handling boundaries with masks</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.8-Hands-on:-implementing-complex-recurrent-logic">Advanced 01_transformations_control_flow › 1.8 Hands-on: implementing complex recurrent logic</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#Exercise-6:-a-training-step-with-frozen-layers-+-a-donated-state">Basics 07_practical_topics › Exercise 6: a training step with frozen layers + a donated state</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#4.5-Tracers-in-boolean-mask-indexing,-shapes-and-slices">Advanced 08_debugging › 4.5 Tracers in boolean mask indexing, shapes and slices</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">Basics 07_practical_topics › 2.3 Stable logsumexp / softmax / log_softmax</a></li>
+</ul>
+<h3>NaN and numerical stability</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.4-Locating-NaNs-with-jax_debug_nans-(measured-behavior-in-0.12)">Basics 07_practical_topics › 2.4 Locating NaNs with <code>jax_debug_nans</code> (measured behavior in 0.12)</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.1-Motivation">Basics 07_practical_topics › 2.1 Motivation</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#7.4-A-numerically-stable-barrier:-double-where">Advanced 11_scientific_computing › 7.4 A numerically stable barrier: double where</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">Basics 07_practical_topics › 2.3 Stable logsumexp / softmax / log_softmax</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#9.1-Symptom-1:-NaN,-locating-it">Advanced 08_debugging › 9.1 Symptom 1: NaN, locating it</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#Exercise-4:-automatically-locating-the-first-NaN">Advanced 08_debugging › Exercise 4: automatically locating the first NaN</a></li>
+</ul>
+<h3>Autodiff modes (jvp / vjp)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.3-How-autodiff-works:-reverse-mode">Basics 03_grad › 3.3 How autodiff works: reverse mode</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.3-Vector-Jacobian-products-(VJPs)-and-jax.vjp">Advanced 04_advanced_autodiff › 4.3 Vector-Jacobian products (VJPs) and jax.vjp</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#3.3-Timing-experiment:-sweeping-input/output-dimensions">Basics 07_practical_topics › 3.3 Timing experiment: sweeping input/output dimensions</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.1-Review-of-forward--and-reverse-mode-autodiff">Advanced 04_advanced_autodiff › 4.1 Review of forward- and reverse-mode autodiff</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">Advanced 07_pallas › 5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.5-Exporting-differentiable-functions:-vjp_order">Advanced 09_export_deploy › §2.5 Exporting differentiable functions: <code>vjp_order</code></a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.2-Jacobian-vector-products-(JVPs)-and-jax.jvp">Advanced 04_advanced_autodiff › 4.2 Jacobian-vector products (JVPs) and jax.jvp</a></li>
+</ul>
+<h3>Jacobian / Hessian</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.5-Computing-full-Jacobians-and-Hessians">Advanced 04_advanced_autodiff › 4.5 Computing full Jacobians and Hessians</a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.3-How-autodiff-works:-reverse-mode">Basics 03_grad › 3.3 How autodiff works: reverse mode</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#3.3-Timing-experiment:-sweeping-input/output-dimensions">Basics 07_practical_topics › 3.3 Timing experiment: sweeping input/output dimensions</a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.5-Higher-order-derivatives-(grad-of-grad)">Basics 03_grad › 3.5 Higher-order derivatives (<code>grad</code> of <code>grad</code>)</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#Exercise-4:-verifying-the-corner-Jacobians-with-jacfwd">Advanced 11_scientific_computing › Exercise 4: verifying the corner Jacobians with <code>jacfwd</code></a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#3.5-Three-ways-to-compute-Hessian-vector-products-(HVP)">Basics 07_practical_topics › 3.5 Three ways to compute Hessian-vector products (HVP)</a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#Extra-exercises">Basics 03_grad › Extra exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.2-Jacobian-vector-products-(JVPs)-and-jax.jvp">Advanced 04_advanced_autodiff › 4.2 Jacobian-vector products (JVPs) and jax.jvp</a></li>
+</ul>
+<h3>Custom derivatives (custom_jvp / custom_vjp)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.9-Handling-non-differentiable-functions">Advanced 04_advanced_autodiff › 4.9 Handling non-differentiable functions</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">Advanced 07_pallas › 5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.10-Practice:-implementing-custom-gradients">Advanced 04_advanced_autodiff › 4.10 Practice: implementing custom gradients</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Extra-exercise-D:-a-vector-norm-that-is-safe-at-0-(custom_jvp)">Advanced 04_advanced_autodiff › Extra exercise D: a vector norm that is safe at 0 (<code>custom_jvp</code>)</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.5-Fixing-gradients-with-custom_jvp">Basics 07_practical_topics › 2.5 Fixing gradients with <code>custom_jvp</code></a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.1-jax.debug.print">Advanced 08_debugging › 1.1 <code>jax.debug.print</code></a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a></li>
+</ul>
+<h3>Per-example gradients</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.8-Hands-on:-vectorizing-functions">Basics 04_vmap › 4.8 Hands-on: vectorizing functions</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#4.2-Cross-checking-vmap(grad)-against-a-loop">Basics 07_practical_topics › 4.2 Cross-checking <code>vmap(grad)</code> against a loop</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#4.5-DP-SGD:-a-complete-implementation-with-clipping-+-noise">Basics 07_practical_topics › 4.5 DP-SGD: a complete implementation with clipping + noise</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a></li>
+<li><a href='/teaching/jax/en/basics/07_practical_topics/#★.6-Per-example-gradients:-finding-the-top-5-"hard-examples"'>Basics 07_practical_topics › ★.6 Per-example gradients: finding the top 5 "hard examples"</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#Exercise-4:-finding-mislabeled-examples-with-per-example-gradients">Basics 07_practical_topics › Exercise 4: finding mislabeled examples with per-example gradients</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.3-Mapping-over-specific-arguments-(in_axes,-out_axes)">Basics 04_vmap › 4.3 Mapping over specific arguments (<code>in_axes</code>, <code>out_axes</code>)</a></li>
+</ul>
+<h3>Vectorization with vmap</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.8-Hands-on:-vectorizing-functions">Basics 04_vmap › 4.8 Hands-on: vectorizing functions</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.7-Performance-considerations-for-vmap">Basics 04_vmap › 4.7 Performance considerations for <code>vmap</code></a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#Sections">Basics 04_vmap › Sections</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.2-Introducing-jax.vmap">Basics 04_vmap › 4.2 Introducing <code>jax.vmap</code></a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.5-Nested-vmap">Basics 04_vmap › 4.5 Nested <code>vmap</code></a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.1-The-concept-of-vectorization">Basics 04_vmap › 4.1 The concept of vectorization</a></li>
+</ul>
+<h3>Multiple devices and sharding</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.4-Device-meshes-and-axis-names">Basics 05_pmap › 5.4 Device meshes and axis names</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#⚠️-Special-topic:-gradients-become-N-times-larger-in-shard_map-(the-top-pmap-→-shard_map-migration-pitfall)">Basics 05_pmap › ⚠️ Special topic: gradients become N times larger in shard_map (the top pmap → shard_map migration pitfall)</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.7-Exporting-functions-with-sharding,-shard_map-or-pmap">Advanced 09_export_deploy › §2.7 Exporting functions with sharding, <code>shard_map</code> or <code>pmap</code></a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.2-Introducing-jax.pmap">Basics 05_pmap › 5.2 Introducing <code>jax.pmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#8-Multiple-devices:-where-arrays-live-and-what-each-device-computed">Advanced 08_debugging › 8 Multiple devices: where arrays live and what each device computed</a></li>
+</ul>
+<h3>pmap and collectives</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.2-Introducing-jax.pmap">Basics 05_pmap › 5.2 Introducing <code>jax.pmap</code></a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.7-Debugging-pmapped-functions">Basics 05_pmap › 5.7 Debugging pmapped functions</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.6-Combining-pmap-with-other-transformations">Basics 05_pmap › 5.6 Combining pmap with other transformations</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.6-Handling-axis-names-in-pmap">Advanced 03_distributed › 3.6 Handling axis names in pmap</a></li>
+</ul>
+<h3>Model parallelism (FSDP / tensor parallel)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.1-Introduction-to-parallelism">Advanced 03_distributed › 3.1 Introduction to parallelism</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#Exercises">Advanced 03_distributed › Exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.1-Challenges-in-training-large-models">Advanced 06_large_scale_training › 6.1 Challenges in training large models</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.8-Hands-on:-parallel-computation">Basics 05_pmap › 5.8 Hands-on: parallel computation</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></li>
+</ul>
+<h3>Multi-host</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.6-Multiple-processes:-deriving-a-key-for-each-process">Advanced 10_random_sharding › 5.6 Multiple processes: deriving a key for each process</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#🧭-Where-to-go-next">Advanced 06_large_scale_training › 🧭 Where to go next</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.8-Hands-on:-parallel-computation">Basics 05_pmap › 5.8 Hands-on: parallel computation</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.7-Exporting-functions-with-sharding,-shard_map-or-pmap">Advanced 09_export_deploy › §2.7 Exporting functions with sharding, <code>shard_map</code> or <code>pmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#Exercises">Advanced 10_random_sharding › Exercises</a></li>
+</ul>
+<h3>PyTrees</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#7.2-Old-→-new-migration-table-(measured-in-0.12)">Basics 07_practical_topics › 7.2 Old → new migration table (measured in 0.12)</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#6.6-Example:-simple-optimizer-state">Basics 06_state › 6.6 Example: simple optimizer state</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#6.7-Combining-state-management-with-transformations">Basics 06_state › 6.7 Combining state management with transformations</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.2-Mastering-lax.scan-for-sequential-operations">Advanced 01_transformations_control_flow › 1.2 Mastering lax.scan for sequential operations</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.3-Mapping-over-specific-arguments-(in_axes,-out_axes)">Basics 04_vmap › 4.3 Mapping over specific arguments (<code>in_axes</code>, <code>out_axes</code>)</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.3-Mapping-data-to-devices-(in_axes,-out_axes)">Basics 05_pmap › 5.3 Mapping data to devices (<code>in_axes</code>, <code>out_axes</code>)</a></li>
+</ul>
+<h3>Random numbers and keys</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#3-PRNG-algorithms:-threefry,-philox,-rbg,-unsafe_rbg">Advanced 10_random_sharding › 3 PRNG algorithms: threefry, philox, rbg, unsafe_rbg</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#Exercises">Advanced 10_random_sharding › Exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#4.1-Default-value">Advanced 10_random_sharding › 4.1 Default value</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a></li>
+<li><a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#4.5-&quot;Random-numbers-aren't-guaranteed-to-match-across-versions&quot;,-and-the-10.81-from-Chapter-1">Advanced 10_random_sharding › 4.5 "Random numbers aren't guaranteed to match across versions", and the 10.81 from Chapter 1</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.3-fold_in(key,-step):-deriving-keys-for-training-steps-/-data-indices">Advanced 10_random_sharding › 5.3 <code>fold_in(key, step)</code>: deriving keys for training steps / data indices</a></li>
+</ul>
+<h3>State and optimizers</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#6.6-Example:-simple-optimizer-state">Basics 06_state › 6.6 Example: simple optimizer state</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#5.2-How-it-works:-GradientTransformation-and-its-components">Basics 07_practical_topics › 5.2 How it works: <code>GradientTransformation</code> and its components</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.5-Gradient-accumulation">Advanced 06_large_scale_training › 6.5 Gradient accumulation</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#5.2-Optimizing-with-Optax's-L-BFGS">Advanced 11_scientific_computing › 5.2 Optimizing with Optax's L-BFGS</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#★.2-Model,-TrainState,-and-optimizer">Basics 07_practical_topics › ★.2 Model, TrainState, and optimizer</a></li>
+</ul>
+<h3>Gradient checkpointing (remat)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.10-Practice:-implementing-gradient-checkpointing">Advanced 06_large_scale_training › 6.10 Practice: implementing gradient checkpointing</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#6.3-Memory-for-long-time-integration:-checkpoint-and-$O(\sqrt{T})$-segmentation">Advanced 11_scientific_computing › 6.3 Memory for long time integration: <code>checkpoint</code> and $O(\sqrt{T})$ segmentation</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.5-Combining-control-flow-with-transformations">Advanced 01_transformations_control_flow › 1.5 Combining control flow with transformations</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#🧭-Where-to-go-next">Advanced 06_large_scale_training › 🧭 Where to go next</a></li>
+</ul>
+<h3>Gradient accumulation</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.5-Gradient-accumulation">Advanced 06_large_scale_training › 6.5 Gradient accumulation</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.1-Introduction-to-parallelism">Advanced 03_distributed › 3.1 Introduction to parallelism</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#✍️-Hands-on-exercises">Advanced 06_large_scale_training › ✍️ Hands-on exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></li>
+</ul>
+<h3>Mixed precision</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#4.1′-A-scratch-accumulator:-bf16-inputs,-float32-accumulation">Advanced 07_pallas › 4.1′ A scratch accumulator: bf16 inputs, float32 accumulation</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.1-Challenges-in-training-large-models">Advanced 06_large_scale_training › 6.1 Challenges in training large models</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#✍️-Hands-on-exercises">Advanced 06_large_scale_training › ✍️ Hands-on exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#6.2-compiler_params:-backend-specific-parameters">Advanced 07_pallas › 6.2 <code>compiler_params</code>: backend-specific parameters</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#6.3-Tuning:-block-size,-arithmetic-intensity-and-the-VMEM-budget">Advanced 07_pallas › 6.3 Tuning: block size, arithmetic intensity and the VMEM budget</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#3.1-Introduction-to-parallelism">Advanced 03_distributed › 3.1 Introduction to parallelism</a></li>
+</ul>
+<h3>Memory and donation</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/06_state/#6.6-Example:-simple-optimizer-state">Basics 06_state › 6.6 Example: simple optimizer state</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#7.1-memory_analysis():-know-how-much-memory-you-need-before-running">Advanced 08_debugging › 7.1 <code>memory_analysis()</code>: know how much memory you need before running</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.7-Performance-considerations-for-vmap">Basics 04_vmap › 4.7 Performance considerations for <code>vmap</code></a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#6.2-How-it-works:-input-output-aliasing">Basics 07_practical_topics › 6.2 How it works: input-output aliasing</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.4-Memory-layout-and-its-effect-on-performance">Advanced 02_performance › 2.4 Memory layout and its effect on performance</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.1-Challenges-in-training-large-models">Advanced 06_large_scale_training › 6.1 Challenges in training large models</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.6-Common-jit-pitfalls">Basics 02_jit › 2.6 Common <code>jit</code> pitfalls</a></li>
+</ul>
+<h3>Profiling and fusion</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.3-The-role-of-XLA-compilation">Advanced 02_performance › 2.3 The role of XLA compilation</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.6-Operator-fusion-and-op-optimization">Advanced 02_performance › 2.6 Operator fusion and op optimization</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.7-Asynchronous-dispatch">Advanced 02_performance › 2.7 Asynchronous dispatch</a></li>
+<li><a href='/teaching/jax/en/advanced/07_pallas/#1.3-Comparing-three-routes-to-"custom-operations"'>Advanced 07_pallas › 1.3 Comparing three routes to "custom operations"</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§4.1-StableHLO-text-/-bytecode-→-C++-runtimes-(IREE,-PJRT)">Advanced 09_export_deploy › §4.1 StableHLO text / bytecode → C++ runtimes (IREE, PJRT)</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.1-Speeding-up:-why-compile?">Basics 02_jit › 2.1 Speeding up: why compile?</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#Hands-on-exercises">Advanced 02_performance › Hands-on exercises</a></li>
+</ul>
+<h3>Debugging tools</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#5.7-Debugging-pmapped-functions">Basics 05_pmap › 5.7 Debugging pmapped functions</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#2.6-Common-jit-pitfalls">Basics 02_jit › 2.6 Common <code>jit</code> pitfalls</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.4-jax.disable_jit():-a-debugging-aid-and-a-bisection-tool">Advanced 08_debugging › 1.4 <code>jax.disable_jit()</code>: a debugging aid and a bisection tool</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.1-jax.debug.print">Advanced 08_debugging › 1.1 <code>jax.debug.print</code></a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.3-jax.debug.breakpoint">Advanced 08_debugging › 1.3 <code>jax.debug.breakpoint</code></a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#4.2-Introducing-jax.vmap">Basics 04_vmap › 4.2 Introducing <code>jax.vmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a></li>
+</ul>
+<h3>Callbacks and external code</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.4-Side-effect-free-calls-with-jax.pure_callback">Advanced 05_interop_custom_ops › 5.4 Side-effect-free calls with jax.pure_callback</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.10-Practice:-integrating-a-C++-function">Advanced 05_interop_custom_ops › 5.10 Practice: integrating a C++ function</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.2-jax.debug.callback">Advanced 08_debugging › 1.2 <code>jax.debug.callback</code></a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§4.4-Wrapping-a-model-as-a-service-function-with-pure_callback:-the-trade-offs">Advanced 09_export_deploy › §4.4 Wrapping a model as a service function with <code>pure_callback</code>: the trade-offs</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.1-jax.debug.print">Advanced 08_debugging › 1.1 <code>jax.debug.print</code></a></li>
+</ul>
+<h3>Custom primitives and FFI</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.5-Introduction-to-JAX-primitives">Advanced 05_interop_custom_ops › 5.5 Introduction to JAX primitives</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.10-Practice:-integrating-a-C++-function">Advanced 05_interop_custom_ops › 5.10 Practice: integrating a C++ function</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.6-Defining-custom-primitives">Advanced 05_interop_custom_ops › 5.6 Defining custom primitives</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a></li>
+<li><a href='/teaching/jax/en/advanced/07_pallas/#1.3-Comparing-three-routes-to-"custom-operations"'>Advanced 07_pallas › 1.3 Comparing three routes to "custom operations"</a></li>
+</ul>
+<h3>DLPack and zero-copy</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.2-Zero-copy-data-sharing-with-DLPack">Advanced 05_interop_custom_ops › 5.2 Zero-copy data sharing with DLPack</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></li>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.1-Integrating-JAX-with-NumPy">Advanced 05_interop_custom_ops › 5.1 Integrating JAX with NumPy</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.4-Memory-layout-and-its-effect-on-performance">Advanced 02_performance › 2.4 Memory layout and its effect on performance</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#6.5-❌-Common-mistakes,-measured">Basics 07_practical_topics › 6.5 ❌ Common mistakes, measured</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#💡-Practical-rule">Basics 07_practical_topics › 💡 Practical rule</a></li>
+</ul>
+<h3>Pallas kernels</h3>
+<ul>
+<li><a href='/teaching/jax/en/advanced/07_pallas/#1.3-Comparing-three-routes-to-"custom-operations"'>Advanced 07_pallas › 1.3 Comparing three routes to "custom operations"</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">Advanced 07_pallas › 5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#How-this-connects-to-earlier-chapters">Advanced 07_pallas › How this connects to earlier chapters</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#§0-Probes:-confirming-the-Pallas-API-in-0.12">Advanced 07_pallas › §0 Probes: confirming the Pallas API in 0.12</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#2.2-grid,-BlockSpec-and-pl.program_id">Advanced 07_pallas › 2.2 <code>grid</code>, <code>BlockSpec</code> and <code>pl.program_id</code></a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#6.3-Tuning:-block-size,-arithmetic-intensity-and-the-VMEM-budget">Advanced 07_pallas › 6.3 Tuning: block size, arithmetic intensity and the VMEM budget</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.6-Version-compatibility:-three-layers-of-version-numbers">Advanced 09_export_deploy › §2.6 Version compatibility: three layers of version numbers</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#2.1-Kernels,-Refs-and-out_shape">Advanced 07_pallas › 2.1 Kernels, Refs and <code>out_shape</code></a></li>
+</ul>
+<h3>Export and deployment</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.6-Version-compatibility:-three-layers-of-version-numbers">Advanced 09_export_deploy › §2.6 Version compatibility: three layers of version numbers</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.5-Exporting-differentiable-functions:-vjp_order">Advanced 09_export_deploy › §2.5 Exporting differentiable functions: <code>vjp_order</code></a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§5-Putting-it-together:-train-→-checkpoint-→-export-→-standalone-inference-in-a-brand-new-subprocess">Advanced 09_export_deploy › §5 Putting it together: train → checkpoint → export → standalone inference in a brand-new subprocess</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.1-Basic-usage:-what's-inside-an-Exported-object">Advanced 09_export_deploy › §2.1 Basic usage: what's inside an <code>Exported</code> object</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.3-Shape-polymorphism:-export-once,-handle-any-batch-size">Advanced 09_export_deploy › §2.3 Shape polymorphism: export once, handle any batch size</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.7-Exporting-functions-with-sharding,-shard_map-or-pmap">Advanced 09_export_deploy › §2.7 Exporting functions with sharding, <code>shard_map</code> or <code>pmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§4.4-Wrapping-a-model-as-a-service-function-with-pure_callback:-the-trade-offs">Advanced 09_export_deploy › §4.4 Wrapping a model as a service function with <code>pure_callback</code>: the trade-offs</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§0-Environment-notes-and-shared-helpers">Advanced 09_export_deploy › §0 Environment notes and shared helpers</a></li>
+</ul>
+<h3>Flax NNX</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.7-Key-management-for-dropout,-and-the-design-of-Flax-nnx.Rngs">Advanced 10_random_sharding › 5.7 Key management for dropout, and the design of Flax <code>nnx.Rngs</code></a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a></li>
+</ul>
+<h3>Scientific computing and PDEs</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.1-Assembling-the-five-point-matrix-from-triplets-and-cross-checking-against-SciPy-CSR">Advanced 11_scientific_computing › 3.1 Assembling the five-point matrix from triplets and cross-checking against SciPy CSR</a></li>
+<li><a href='/teaching/jax/en/advanced/11_scientific_computing/#3.2-sparse.sparsify:-letting-"dense-style"-functions-accept-sparse-matrices'>Advanced 11_scientific_computing › 3.2 <code>sparse.sparsify</code>: letting "dense-style" functions accept sparse matrices</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.3-BCOO-+-CG,-and-the-state-of-sparse-direct-solvers">Advanced 11_scientific_computing › 3.3 BCOO + CG, and the state of sparse direct solvers</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.5-Computing-full-Jacobians-and-Hessians">Advanced 04_advanced_autodiff › 4.5 Computing full Jacobians and Hessians</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#2.2-The-matrix-free-operator">Advanced 11_scientific_computing › 2.2 The matrix-free operator</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#6.1-Explicit-and-Crank–Nicolson-schemes">Advanced 11_scientific_computing › 6.1 Explicit and Crank–Nicolson schemes</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#6.3-Memory-for-long-time-integration:-checkpoint-and-$O(\sqrt{T})$-segmentation">Advanced 11_scientific_computing › 6.3 Memory for long time integration: <code>checkpoint</code> and $O(\sqrt{T})$ segmentation</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#7.3-Two-smoothing-energies">Advanced 11_scientific_computing › 7.3 Two smoothing energies</a></li>
+</ul>
+<h3>Known issues in this environment</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/02_performance/#2.3-The-role-of-XLA-compilation">Advanced 02_performance › 2.3 The role of XLA compilation</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#0-Symptom-lookup-table">Advanced 08_debugging › 0 Symptom lookup table</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#3.3-How-autodiff-works:-reverse-mode">Basics 03_grad › 3.3 How autodiff works: reverse mode</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#0-Common-setup">Basics 07_practical_topics › 0 Common setup</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.4-Locating-NaNs-with-jax_debug_nans-(measured-behavior-in-0.12)">Basics 07_practical_topics › 2.4 Locating NaNs with <code>jax_debug_nans</code> (measured behavior in 0.12)</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.7-Understanding-closures-and-JAX-staging">Advanced 01_transformations_control_flow › 1.7 Understanding closures and JAX staging</a></li>
+</ul>
+<h2>APIs</h2>
+<p>Grouped by namespace; each API lists the notebooks that cover it (up to 6, linking to the first section where it appears).</p>
+<h3><code>jax.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jax.Array</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.7-Understanding-closures-and-JAX-staging">Advanced 01_transformations_control_flow › 1.7 Understanding closures and JAX staging</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.4-Memory-layout-and-its-effect-on-performance">Advanced 02_performance › 2.4 Memory layout and its effect on performance</a>; <a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a>; <a href="/teaching/jax/en/advanced/08_debugging/#7.3-jax.live_arrays():-finding-arrays-that-weren't-freed">Advanced 08_debugging › 7.3 <code>jax.live_arrays()</code>: finding arrays that weren't freed</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a></td>
+</tr>
+<tr>
+<td><code>jax.Array.__repr__</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.7-Asynchronous-dispatch">Advanced 02_performance › 2.7 Asynchronous dispatch</a></td>
+</tr>
+<tr>
+<td><code>jax.ShapeDtypeStruct</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.4-Side-effect-free-calls-with-jax.pure_callback">Advanced 05_interop_custom_ops › 5.4 Side-effect-free calls with jax.pure_callback</a>; <a href="/teaching/jax/en/advanced/07_pallas/#2.1-Kernels,-Refs-and-out_shape">Advanced 07_pallas › 2.1 Kernels, Refs and <code>out_shape</code></a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§0-Environment-notes-and-shared-helpers">Advanced 09_export_deploy › §0 Environment notes and shared helpers</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#1.5-✅-Fixes">Basics 07_practical_topics › 1.5 ✅ Fixes</a></td>
+</tr>
+<tr>
+<td><code>jax.__version__</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.6-Version-compatibility:-three-layers-of-version-numbers">Advanced 09_export_deploy › §2.6 Version compatibility: three layers of version numbers</a></td>
+</tr>
+<tr>
+<td><code>jax._src.debugging</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#1.1-jax.debug.print">Advanced 08_debugging › 1.1 <code>jax.debug.print</code></a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint.checkpoint_name</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint.print_saved_residuals</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Cheat-sheet">Advanced 04_advanced_autodiff › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#Cheat-sheet">Advanced 11_scientific_computing › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint.xxx</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></td>
+</tr>
+<tr>
+<td><code>jax.block_until_ready</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.7-Asynchronous-dispatch">Advanced 02_performance › 2.7 Asynchronous dispatch</a>; <a href="/teaching/jax/en/basics/02_jit/#2.7-Hands-on:-applying-jit">Basics 02_jit › 2.7 Hands-on: applying <code>jit</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#0-Common-setup">Basics 07_practical_topics › 0 Common setup</a></td>
+</tr>
+<tr>
+<td><code>jax.check_tracer_leaks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Cheat-sheet">Advanced 08_debugging › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.checking_leaks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.checkpoint</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/advanced/08_debugging/#7.1-memory_analysis():-know-how-much-memory-you-need-before-running">Advanced 08_debugging › 7.1 <code>memory_analysis()</code>: know how much memory you need before running</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/">Advanced 11_scientific_computing › Start</a>; <a href="/teaching/jax/en/basics/06_state/#🧭-Course-summary-and-where-to-go-next">Basics 06_state › 🧭 Course summary and where to go next</a></td>
+</tr>
+<tr>
+<td><code>jax.checkpoint_policies</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></td>
+</tr>
+<tr>
+<td><code>jax.checkpoint_policies.dots_saveable</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.clear_caches</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.7-Understanding-closures-and-JAX-staging">Advanced 01_transformations_control_flow › 1.7 Understanding closures and JAX staging</a>; <a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#2.4-Locating-NaNs-with-jax_debug_nans-(measured-behavior-in-0.12)">Basics 07_practical_topics › 2.4 Locating NaNs with <code>jax_debug_nans</code> (measured behavior in 0.12)</a></td>
+</tr>
+<tr>
+<td><code>jax.config</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/03_grad/#3.9-Hands-on:-computing-gradients">Basics 03_grad › 3.9 Hands-on: computing gradients</a></td>
+</tr>
+<tr>
+<td><code>jax.config.jax_debug_nans</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#6.2-Checking-the-current-values-in-jax.config">Advanced 08_debugging › 6.2 Checking the current values in <code>jax.config</code></a></td>
+</tr>
+<tr>
+<td><code>jax.config.jax_threefry_partitionable</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.config.read</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#6.2-Checking-the-current-values-in-jax.config">Advanced 08_debugging › 6.2 Checking the current values in <code>jax.config</code></a></td>
+</tr>
+<tr>
+<td><code>jax.config.update</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.5-Avoiding-recompilation">Advanced 02_performance › 2.5 Avoiding recompilation</a>; <a href="/teaching/jax/en/advanced/03_distributed/#3.9-Practice:-distributed-data-parallel-training">Advanced 03_distributed › 3.9 Practice: distributed data-parallel training</a>; <a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#3-PRNG-algorithms:-threefry,-philox,-rbg,-unsafe_rbg">Advanced 10_random_sharding › 3 PRNG algorithms: threefry, philox, rbg, unsafe_rbg</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#0-Environment:-turn-on-float64">Advanced 11_scientific_computing › 0 Environment: turn on float64</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.2-JAX-vs.-NumPy">Basics 01_introduction › 1.2 JAX vs. NumPy</a></td>
+</tr>
+<tr>
+<td><code>jax.config.values</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#6.2-Checking-the-current-values-in-jax.config">Advanced 08_debugging › 6.2 Checking the current values in <code>jax.config</code></a></td>
+</tr>
+<tr>
+<td><code>jax.core</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.6-Defining-custom-primitives">Advanced 05_interop_custom_ops › 5.6 Defining custom primitives</a></td>
+</tr>
+<tr>
+<td><code>jax.core.ShapedArray</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></td>
+</tr>
+<tr>
+<td><code>jax.core.get_aval</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.9-Differentiation-rules-for-custom-primitives">Advanced 05_interop_custom_ops › 5.9 Differentiation rules for custom primitives</a></td>
+</tr>
+<tr>
+<td><code>jax.custom_jvp</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.custom_vjp</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Exercise-3:-segment-softmax-(a-basic-operation-in-graph-attention)">Advanced 01_transformations_control_flow › Exercise 3: segment softmax (a basic operation in graph attention)</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a>; <a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">Advanced 07_pallas › 5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.breakpoint</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.7-Debugging-pmapped-functions">Basics 05_pmap › 5.7 Debugging pmapped functions</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.callback</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a>; <a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.inspect_array_sharding</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#8-Multiple-devices:-where-arrays-live-and-what-each-device-computed">Advanced 08_debugging › 8 Multiple devices: where arrays live and what each device computed</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.log</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#1.1-jax.debug.print">Advanced 08_debugging › 1.1 <code>jax.debug.print</code></a></td>
+</tr>
+<tr>
+<td><code>jax.debug.print</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.3-Conditional-execution-with-lax.cond">Advanced 01_transformations_control_flow › 1.3 Conditional execution with lax.cond</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a>; <a href="/teaching/jax/en/advanced/07_pallas/#3.4-What-extra-problems-the-TPU-simulator-catches">Advanced 07_pallas › 3.4 What extra problems the TPU simulator catches</a>; <a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.3-Core-design:-function-transformations">Basics 01_introduction › 1.3 Core design: function transformations</a>; <a href="/teaching/jax/en/basics/02_jit/#2.6-Common-jit-pitfalls">Basics 02_jit › 2.6 Common <code>jit</code> pitfalls</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.visualize_array_sharding</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a>; <a href="/teaching/jax/en/advanced/08_debugging/#8-Multiple-devices:-where-arrays-live-and-what-each-device-computed">Advanced 08_debugging › 8 Multiple devices: where arrays live and what each device computed</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.4-Device-meshes-and-axis-names">Basics 05_pmap › 5.4 Device meshes and axis names</a></td>
+</tr>
+<tr>
+<td><code>jax.debug_infs</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></td>
+</tr>
+<tr>
+<td><code>jax.debug_nans</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.6-Custom-differentiation-rules-with-jax.custom_vjp">Advanced 04_advanced_autodiff › 4.6 Custom differentiation rules with jax.custom_vjp</a>; <a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></td>
+</tr>
+<tr>
+<td><code>jax.debug_nans.value</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#6.2-Checking-the-current-values-in-jax.config">Advanced 08_debugging › 6.2 Checking the current values in <code>jax.config</code></a></td>
+</tr>
+<tr>
+<td><code>jax.default_backend</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#Cheat-sheet">Basics 01_introduction › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.device_count</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.8-Hands-on:-parallel-computation">Basics 05_pmap › 5.8 Hands-on: parallel computation</a></td>
+</tr>
+<tr>
+<td><code>jax.device_get</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.7-Asynchronous-dispatch">Advanced 02_performance › 2.7 Asynchronous dispatch</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.1-Integrating-JAX-with-NumPy">Advanced 05_interop_custom_ops › 5.1 Integrating JAX with NumPy</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.6-Device-management:-CPU,-GPU,-TPU">Basics 01_introduction › 1.6 Device management: CPU, GPU, TPU</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#6.5-❌-Common-mistakes,-measured">Basics 07_practical_topics › 6.5 ❌ Common mistakes, measured</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.1-Integrating-JAX-with-NumPy">Advanced 05_interop_custom_ops › 5.1 Integrating JAX with NumPy</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a>; <a href="/teaching/jax/en/advanced/08_debugging/#5.5-Slow-code:-what-to-check,-in-order">Advanced 08_debugging › 5.5 Slow code: what to check, in order</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.6-Device-management:-CPU,-GPU,-TPU">Basics 01_introduction › 1.6 Device management: CPU, GPU, TPU</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put_replicate</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#Version-notes">Advanced 06_large_scale_training › Version notes</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put_replicated</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.8-Hands-on:-parallel-computation">Basics 05_pmap › 5.8 Hands-on: parallel computation</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put_sharded</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></td>
+</tr>
+<tr>
+<td><code>jax.devices</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a>; <a href="/teaching/jax/en/advanced/08_debugging/#7.1-memory_analysis():-know-how-much-memory-you-need-before-running">Advanced 08_debugging › 7.1 <code>memory_analysis()</code>: know how much memory you need before running</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.6-Device-management:-CPU,-GPU,-TPU">Basics 01_introduction › 1.6 Device management: CPU, GPU, TPU</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.2-Introducing-jax.pmap">Basics 05_pmap › 5.2 Introducing <code>jax.pmap</code></a></td>
+</tr>
+<tr>
+<td><code>jax.disable_jit</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/02_jit/#2.6-Common-jit-pitfalls">Basics 02_jit › 2.6 Common <code>jit</code> pitfalls</a>; <a href="/teaching/jax/en/basics/05_pmap/#Cheat-sheet">Basics 05_pmap › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.distributed.initialize</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.8-Overview-of-multi-host-programming">Advanced 03_distributed › 3.8 Overview of multi-host programming</a></td>
+</tr>
+<tr>
+<td><code>jax.dlpack.from_dlpack</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></td>
+</tr>
+<tr>
+<td><code>jax.dlpack.is_supported_dtype</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.2-Zero-copy-data-sharing-with-DLPack">Advanced 05_interop_custom_ops › 5.2 Zero-copy data sharing with DLPack</a></td>
+</tr>
+<tr>
+<td><code>jax.dlpack.to_dlpack</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.2-Zero-copy-data-sharing-with-DLPack">Advanced 05_interop_custom_ops › 5.2 Zero-copy data sharing with DLPack</a></td>
+</tr>
+<tr>
+<td><code>jax.dtypes.float0</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.2-Jacobian-vector-products-(JVPs)-and-jax.jvp">Advanced 04_advanced_autodiff › 4.2 Jacobian-vector products (JVPs) and jax.jvp</a></td>
+</tr>
+<tr>
+<td><code>jax.dtypes.prng_key</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/">Advanced 10_random_sharding › Start</a></td>
+</tr>
+<tr>
+<td><code>jax.effects_barrier</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a>; <a href="/teaching/jax/en/advanced/08_debugging/#Cheat-sheet">Advanced 08_debugging › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.enable_x64</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#§7-Practical-rules-checklist">Advanced 07_pallas › §7 Practical rules checklist</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#1.2-Why-float64-matters">Advanced 11_scientific_computing › 1.2 Why float64 matters</a></td>
+</tr>
+<tr>
+<td><code>jax.errors</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.ConcretizationTypeError</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#📝-Quiz-(6-questions)">Advanced 08_debugging › 📝 Quiz (6 questions)</a>; <a href="/teaching/jax/en/basics/02_jit/#Cheat-sheet">Basics 02_jit › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.JAXTypeError</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a>; <a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a></td>
+</tr>
+<tr>
+<td><code>jax.errors.KeyReuseError</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#9.3-Hidden-bug-3:-reusing-a-random-key">Advanced 08_debugging › 9.3 Hidden bug 3: reusing a random key</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.TracerBoolConversionError</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Cheat-sheet">Advanced 08_debugging › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.eval_shape</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.7-Implementing-abstract-evaluation-rules">Advanced 05_interop_custom_ops › 5.7 Implementing abstract evaluation rules</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.3-Getting-an-abstract-template-with-jax.eval_shape">Advanced 09_export_deploy › §3.3 Getting an abstract template with <code>jax.eval_shape</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#1.4-Diagnostic-tools">Basics 07_practical_topics › 1.4 Diagnostic tools</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.checkify</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#2.4-Locating-NaNs-with-jax_debug_nans-(measured-behavior-in-0.12)">Basics 07_practical_topics › 2.4 Locating NaNs with <code>jax_debug_nans</code> (measured behavior in 0.12)</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.checkify.checkify</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.host_callback</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.io_callback</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jax2tf</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§4.2-The-state-of-jax2tf">Advanced 09_export_deploy › §4.2 The state of <code>jax2tf</code></a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jax2tf.convert</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#🗂️-Cheat-sheet">Advanced 09_export_deploy › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jet</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jet.jet</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Cheat-sheet">Advanced 04_advanced_autodiff › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.maps</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Cheat-sheet">Advanced 03_distributed › Cheat sheet</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.4-Device-meshes-and-axis-names">Basics 05_pmap › 5.4 Device meshes and axis names</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.maps.Mesh</code></td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#5.4-Device-meshes-and-axis-names">Basics 05_pmap › 5.4 Device meshes and axis names</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.multihost_utils.process_allgather</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.8-Overview-of-multi-host-programming">Advanced 03_distributed › 3.8 Overview of multi-host programming</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.pallas</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#How-this-connects-to-earlier-chapters">Advanced 07_pallas › How this connects to earlier chapters</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.shard_map</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.10-Summary">Basics 05_pmap › 5.10 Summary</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.sparse</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.1-Assembling-the-five-point-matrix-from-triplets-and-cross-checking-against-SciPy-CSR">Advanced 11_scientific_computing › 3.1 Assembling the five-point matrix from triplets and cross-checking against SciPy CSR</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.sparse.BCOO</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.5-Computing-full-Jacobians-and-Hessians">Advanced 04_advanced_autodiff › 4.5 Computing full Jacobians and Hessians</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/">Advanced 11_scientific_computing › Start</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.sparse.linalg.spsolve</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.3-BCOO-+-CG,-and-the-state-of-sparse-direct-solvers">Advanced 11_scientific_computing › 3.3 BCOO + CG, and the state of sparse direct solvers</a></td>
+</tr>
+<tr>
+<td><code>jax.export</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#Contents">Advanced 09_export_deploy › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.export.deserialize</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§0-Environment-notes-and-shared-helpers">Advanced 09_export_deploy › §0 Environment notes and shared helpers</a></td>
+</tr>
+<tr>
+<td><code>jax.export.export</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#Contents">Advanced 09_export_deploy › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.6-Defining-custom-primitives">Advanced 05_interop_custom_ops › 5.6 Defining custom primitives</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.ClosedJaxpr</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.7-Understanding-closures-and-JAX-staging">Advanced 01_transformations_control_flow › 1.7 Understanding closures and JAX staging</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.Primitive</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.jaxpr_as_fun</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.jaxprs_in_params</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.mlir.dialects.stablehlo</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.8-Implementing-lowering-rules-for-backends">Advanced 05_interop_custom_ops › 5.8 Implementing lowering rules for backends</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.mlir.dialects.stablehlo.get_current_version</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#🗂️-Cheat-sheet">Advanced 09_export_deploy › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.random</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#4.3-Why-they-differ:-how-counters-are-assigned">Advanced 10_random_sharding › 4.3 Why they differ: how counters are assigned</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.random.threefry_2x32</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a>; <a href="/teaching/jax/en/advanced/07_pallas/#How-this-connects-to-earlier-chapters">Advanced 07_pallas › How this connects to earlier chapters</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.ffi_call</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.5-Introduction-to-JAX-primitives">Advanced 05_interop_custom_ops › 5.5 Introduction to JAX primitives</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§4.4-Wrapping-a-model-as-a-service-function-with-pure_callback:-the-trade-offs">Advanced 09_export_deploy › §4.4 Wrapping a model as a service function with <code>pure_callback</code>: the trade-offs</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.ffi_lowering</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.8-Implementing-lowering-rules-for-backends">Advanced 05_interop_custom_ops › 5.8 Implementing lowering rules for backends</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.include_dir</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.10-Practice:-integrating-a-C++-function">Advanced 05_interop_custom_ops › 5.10 Practice: integrating a C++ function</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.pycapsule</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.10-Practice:-integrating-a-C++-function">Advanced 05_interop_custom_ops › 5.10 Practice: integrating a C++ function</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.register_ffi_target</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.10-Practice:-integrating-a-C++-function">Advanced 05_interop_custom_ops › 5.10 Practice: integrating a C++ function</a></td>
+</tr>
+<tr>
+<td><code>jax.get_device</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#Chapter-1-quiz">Basics 01_introduction › Chapter 1 quiz</a></td>
+</tr>
+<tr>
+<td><code>jax.grad</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.1-Review-of-forward--and-reverse-mode-autodiff">Advanced 04_advanced_autodiff › 4.1 Review of forward- and reverse-mode autodiff</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a>; <a href="/teaching/jax/en/advanced/07_pallas/#Hands-on-exercises">Advanced 07_pallas › Hands-on exercises</a></td>
+</tr>
+<tr>
+<td><code>jax.hessian</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.4-Higher-order-derivatives">Advanced 04_advanced_autodiff › 4.4 Higher-order derivatives</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.4-Side-effect-free-calls-with-jax.pure_callback">Advanced 05_interop_custom_ops › 5.4 Side-effect-free calls with jax.pure_callback</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#2.2-The-matrix-free-operator">Advanced 11_scientific_computing › 2.2 The matrix-free operator</a>; <a href="/teaching/jax/en/basics/03_grad/#3.3-How-autodiff-works:-reverse-mode">Basics 03_grad › 3.3 How autodiff works: reverse mode</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#3.3-Timing-experiment:-sweeping-input/output-dimensions">Basics 07_practical_topics › 3.3 Timing experiment: sweeping input/output dimensions</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.ad</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Cheat-sheet">Advanced 05_interop_custom_ops › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">Advanced 07_pallas › 5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.mlir</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Cheat-sheet">Advanced 05_interop_custom_ops › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.mlir.register_lowering</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.8-Implementing-lowering-rules-for-backends">Advanced 05_interop_custom_ops › 5.8 Implementing lowering rules for backends</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.xla</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.8-Implementing-lowering-rules-for-backends">Advanced 05_interop_custom_ops › 5.8 Implementing lowering rules for backends</a></td>
+</tr>
+<tr>
+<td><code>jax.jacfwd</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.2-Jacobian-vector-products-(JVPs)-and-jax.jvp">Advanced 04_advanced_autodiff › 4.2 Jacobian-vector products (JVPs) and jax.jvp</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.5-Exporting-differentiable-functions:-vjp_order">Advanced 09_export_deploy › §2.5 Exporting differentiable functions: <code>vjp_order</code></a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#Exercise-2:-the-sensitivity-to-the-source-term-is-the-adjoint-solution">Advanced 11_scientific_computing › Exercise 2: the sensitivity to the source term is the adjoint solution</a>; <a href="/teaching/jax/en/basics/03_grad/#3.2-Introducing-jax.grad">Basics 03_grad › 3.2 Introducing <code>jax.grad</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#3.4-❌-Common-mistake:-building-$J$-when-you-only-need-$Jv$">Basics 07_practical_topics › 3.4 ❌ Common mistake: building $J$ when you only need $Jv$</a></td>
+</tr>
+<tr>
+<td><code>jax.jacobian</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.2-Introducing-jax.grad">Basics 03_grad › 3.2 Introducing <code>jax.grad</code></a></td>
+</tr>
+<tr>
+<td><code>jax.jacrev</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.5-Computing-full-Jacobians-and-Hessians">Advanced 04_advanced_autodiff › 4.5 Computing full Jacobians and Hessians</a>; <a href="/teaching/jax/en/basics/03_grad/#3.2-Introducing-jax.grad">Basics 03_grad › 3.2 Introducing <code>jax.grad</code></a>; <a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#📝-Chapter-7-quiz">Basics 07_practical_topics › 📝 Chapter 7 quiz</a></td>
+</tr>
+<tr>
+<td><code>jax.jit</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a>; <a href="/teaching/jax/en/advanced/07_pallas/#§0-Probes:-confirming-the-Pallas-API-in-0.12">Advanced 07_pallas › §0 Probes: confirming the Pallas API in 0.12</a></td>
+</tr>
+<tr>
+<td><code>jax.jvp</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.9-Differentiation-rules-for-custom-primitives">Advanced 05_interop_custom_ops › 5.9 Differentiation rules for custom primitives</a>; <a href="/teaching/jax/en/advanced/07_pallas/#Quiz">Advanced 07_pallas › Quiz</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.5-Exporting-differentiable-functions:-vjp_order">Advanced 09_export_deploy › §2.5 Exporting differentiable functions: <code>vjp_order</code></a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#4.6-Nonlinear-problems:-lax.custom_root">Advanced 11_scientific_computing › 4.6 Nonlinear problems: <code>lax.custom_root</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.2-Introducing-jax.grad">Basics 03_grad › 3.2 Introducing <code>jax.grad</code></a></td>
+</tr>
+<tr>
+<td><code>jax.lax</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.3-Calling-external-CPU/GPU-code-with-jax.experimental.host_callback">Advanced 05_interop_custom_ops › 5.3 Calling external CPU/GPU code with jax.experimental.host_callback</a>; <a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>jax.lib.xla_client</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.8-Implementing-lowering-rules-for-backends">Advanced 05_interop_custom_ops › 5.8 Implementing lowering rules for backends</a></td>
+</tr>
+<tr>
+<td><code>jax.linear_transpose</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#4.2-A-variable-coefficient-diffusion-operator">Advanced 11_scientific_computing › 4.2 A variable-coefficient diffusion operator</a></td>
+</tr>
+<tr>
+<td><code>jax.linearize</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#3.3-Timing-experiment:-sweeping-input/output-dimensions">Basics 07_practical_topics › 3.3 Timing experiment: sweeping input/output dimensions</a></td>
+</tr>
+<tr>
+<td><code>jax.live_arrays</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.local_device_count</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.7-Debugging-pmapped-functions">Basics 05_pmap › 5.7 Debugging pmapped functions</a></td>
+</tr>
+<tr>
+<td><code>jax.local_devices</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a></td>
+</tr>
+<tr>
+<td><code>jax.log_compiles</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#0.-Environment-and-shared-helpers">Advanced 02_performance › 0. Environment and shared helpers</a>; <a href="/teaching/jax/en/advanced/08_debugging/#5.1-jax_log_compiles:-one-compilation-=-4-log-lines">Advanced 08_debugging › 5.1 <code>jax_log_compiles</code>: one compilation = 4 log lines</a></td>
+</tr>
+<tr>
+<td><code>jax.make_array_from_process_local_data</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.8-Overview-of-multi-host-programming">Advanced 03_distributed › 3.8 Overview of multi-host programming</a></td>
+</tr>
+<tr>
+<td><code>jax.make_jaxpr</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/08_debugging/#2.1-jaxpr:-spotting-values-that-were-treated-as-constants">Advanced 08_debugging › 2.1 jaxpr: spotting values that were treated as constants</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.1-What-is-JAX?">Basics 01_introduction › 1.1 What is JAX?</a>; <a href="/teaching/jax/en/basics/02_jit/#2.3-How-JIT-works:-tracing-and-compilation">Basics 02_jit › 2.3 How JIT works: tracing and compilation</a>; <a href="/teaching/jax/en/basics/03_grad/#3.3-How-autodiff-works:-reverse-mode">Basics 03_grad › 3.3 How autodiff works: reverse mode</a></td>
+</tr>
+<tr>
+<td><code>jax.make_mesh</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.6-Handling-axis-names-in-pmap">Advanced 03_distributed › 3.6 Handling axis names in pmap</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.7-Exporting-functions-with-sharding,-shard_map-or-pmap">Advanced 09_export_deploy › §2.7 Exporting functions with sharding, <code>shard_map</code> or <code>pmap</code></a>; <a href="/teaching/jax/en/basics/05_pmap/#5.1-Introduction-to-data-parallelism-(SPMD)">Basics 05_pmap › 5.1 Introduction to data parallelism (SPMD)</a></td>
+</tr>
+<tr>
+<td><code>jax.monitoring</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Common-setup">Advanced 08_debugging › Common setup</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#0-Common-setup">Basics 07_practical_topics › 0 Common setup</a></td>
+</tr>
+<tr>
+<td><code>jax.monitoring.register_event_duration_secs_listener</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Cheat-sheet">Advanced 08_debugging › Cheat sheet</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.monitoring.unregister_event_duration_listener</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.named_scope</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a></td>
+</tr>
+<tr>
+<td><code>jax.nn</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">Basics 07_practical_topics › 2.3 Stable logsumexp / softmax / log_softmax</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.log_sigmoid</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#Extra-exercises">Basics 03_grad › Extra exercises</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.log_softmax</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#★.3-Loss-and-training-function">Basics 07_practical_topics › ★.3 Loss and training function</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.logsumexp</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">Basics 07_practical_topics › 2.3 Stable logsumexp / softmax / log_softmax</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.relu</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.4-Higher-order-derivatives">Advanced 04_advanced_autodiff › 4.4 Higher-order derivatives</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.sigmoid</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.10-Practice:-implementing-custom-gradients">Advanced 04_advanced_autodiff › 4.10 Practice: implementing custom gradients</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.silu</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.softmax</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.6-Advanced-masking-techniques">Advanced 01_transformations_control_flow › 1.6 Advanced masking techniques</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.softplus</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.6-Custom-differentiation-rules-with-jax.custom_vjp">Advanced 04_advanced_autodiff › 4.6 Custom differentiation rules with jax.custom_vjp</a></td>
+</tr>
+<tr>
+<td><code>jax.numpy</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.1-Integrating-JAX-with-NumPy">Advanced 05_interop_custom_ops › 5.1 Integrating JAX with NumPy</a>; <a href="/teaching/jax/en/basics/01_introduction/">Basics 01_introduction › Start</a>; <a href="/teaching/jax/en/basics/03_grad/#3.9-Hands-on:-computing-gradients">Basics 03_grad › 3.9 Hands-on: computing gradients</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.7-Performance-considerations-for-vmap">Basics 04_vmap › 4.7 Performance considerations for <code>vmap</code></a>; <a href="/teaching/jax/en/basics/06_state/#🧭-Course-summary-and-where-to-go-next">Basics 06_state › 🧭 Course summary and where to go next</a></td>
+</tr>
+<tr>
+<td><code>jax.ops</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.6-Advanced-masking-techniques">Advanced 01_transformations_control_flow › 1.6 Advanced masking techniques</a></td>
+</tr>
+<tr>
+<td><code>jax.ops.segment_sum</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a></td>
+</tr>
+<tr>
+<td><code>jax.pmap</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/">Advanced 03_distributed › Start</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.1-What-is-JAX?">Basics 01_introduction › 1.1 What is JAX?</a>; <a href="/teaching/jax/en/basics/05_pmap/">Basics 05_pmap › Start</a>; <a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.print_environment_info</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.4-Installation-and-setup">Basics 01_introduction › 1.4 Installation and setup</a></td>
+</tr>
+<tr>
+<td><code>jax.process_count</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.8-Overview-of-multi-host-programming">Advanced 03_distributed › 3.8 Overview of multi-host programming</a></td>
+</tr>
+<tr>
+<td><code>jax.process_index</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.8-Overview-of-multi-host-programming">Advanced 03_distributed › 3.8 Overview of multi-host programming</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.8-Hands-on:-parallel-computation">Basics 05_pmap › 5.8 Hands-on: parallel computation</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/">Advanced 02_performance › Start</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#🧭-Where-to-go-next">Advanced 06_large_scale_training › 🧭 Where to go next</a>; <a href="/teaching/jax/en/advanced/07_pallas/#6.3-Tuning:-block-size,-arithmetic-intensity-and-the-VMEM-budget">Advanced 07_pallas › 6.3 Tuning: block size, arithmetic intensity and the VMEM budget</a>; <a href="/teaching/jax/en/basics/06_state/#🧭-Course-summary-and-where-to-go-next">Basics 06_state › 🧭 Course summary and where to go next</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.ProfileData.from_file</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#Cheat-sheet">Advanced 02_performance › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.StepTraceAnnotation</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.TraceAnnotation</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#Cheat-sheet">Advanced 02_performance › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.device_memory_profile</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#7.2-jax.profiler.save_device_memory_profile:-who-is-using-the-memory">Advanced 08_debugging › 7.2 <code>jax.profiler.save_device_memory_profile</code>: who is using the memory</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.save_device_memory_profile</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/08_debugging/#7.2-jax.profiler.save_device_memory_profile:-who-is-using-the-memory">Advanced 08_debugging › 7.2 <code>jax.profiler.save_device_memory_profile</code>: who is using the memory</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.start_trace</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.stop_trace</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.trace</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/08_debugging/#5.5-Slow-code:-what-to-check,-in-order">Advanced 08_debugging › 5.5 Slow code: what to check, in order</a></td>
+</tr>
+<tr>
+<td><code>jax.pure_callback</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.7-Custom-differentiation-rules-with-jax.custom_jvp">Advanced 04_advanced_autodiff › 4.7 Custom differentiation rules with jax.custom_jvp</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Links-to-the-Basics-part">Advanced 05_interop_custom_ops › Links to the Basics part</a>; <a href="/teaching/jax/en/advanced/08_debugging/#1.2-jax.debug.callback">Advanced 08_debugging › 1.2 <code>jax.debug.callback</code></a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#3.3-BCOO-+-CG,-and-the-state-of-sparse-direct-solvers">Advanced 11_scientific_computing › 3.3 BCOO + CG, and the state of sparse direct solvers</a></td>
+</tr>
+<tr>
+<td><code>jax.random</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#2.2-Converting-and-serializing:-key_data-/-wrap_key_data-need-impl">Advanced 10_random_sharding › 2.2 Converting and serializing: <code>key_data</code> / <code>wrap_key_data</code> need <code>impl</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#★.1-Data:-a-three-arm-spiral">Basics 07_practical_topics › ★.1 Data: a three-arm spiral</a></td>
+</tr>
+<tr>
+<td><code>jax.random.PRNGKey</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Version-notes">Advanced 01_transformations_control_flow › Version notes</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/03_distributed/#3.4-Data-parallelism-with-pmap">Advanced 03_distributed › 3.4 Data parallelism with pmap</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Version-notes">Advanced 04_advanced_autodiff › Version notes</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Version-notes">Advanced 05_interop_custom_ops › Version notes</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#Version-notes">Advanced 06_large_scale_training › Version notes</a></td>
+</tr>
+<tr>
+<td><code>jax.random.bits</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.random.fold_in</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a>; <a href="/teaching/jax/en/basics/06_state/#📝-Chapter-6-quiz">Basics 06_state › 📝 Chapter 6 quiz</a></td>
+</tr>
+<tr>
+<td><code>jax.random.gumbel</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Cheat-sheet">Advanced 04_advanced_autodiff › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.random.key</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Version-notes">Advanced 01_transformations_control_flow › Version notes</a>; <a href="/teaching/jax/en/advanced/02_performance/#Version-notes">Advanced 02_performance › Version notes</a>; <a href="/teaching/jax/en/advanced/03_distributed/">Advanced 03_distributed › Start</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.6-Custom-differentiation-rules-with-jax.custom_vjp">Advanced 04_advanced_autodiff › 4.6 Custom differentiation rules with jax.custom_vjp</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Version-notes">Advanced 05_interop_custom_ops › Version notes</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#Version-notes">Advanced 06_large_scale_training › Version notes</a></td>
+</tr>
+<tr>
+<td><code>jax.random.key_data</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#9.3-Hidden-bug-3:-reusing-a-random-key">Advanced 08_debugging › 9.3 Hidden bug 3: reusing a random key</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#Quiz">Advanced 10_random_sharding › Quiz</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a></td>
+</tr>
+<tr>
+<td><code>jax.random.key_impl</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.random.normal</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Version-notes">Advanced 01_transformations_control_flow › Version notes</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Version-notes">Advanced 05_interop_custom_ops › Version notes</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#Quiz">Advanced 10_random_sharding › Quiz</a>; <a href="/teaching/jax/en/basics/01_introduction/#Cheat-sheet">Basics 01_introduction › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.random.permutation</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jax.random.randint</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jax.random.split</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/02_performance/#Version-notes">Advanced 02_performance › Version notes</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#6.3-split(key)-returns-a-key-array,-which-can't-be-used-directly-as-a-key">Advanced 10_random_sharding › 6.3 <code>split(key)</code> returns a key array, which can't be used directly as a key</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a>; <a href="/teaching/jax/en/basics/02_jit/#2.2-Introducing-jax.jit">Basics 02_jit › 2.2 Introducing <code>jax.jit</code></a>; <a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a></td>
+</tr>
+<tr>
+<td><code>jax.random.uniform</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Exercises">Advanced 10_random_sharding › Exercises</a></td>
+</tr>
+<tr>
+<td><code>jax.random.wrap_key_data</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a></td>
+</tr>
+<tr>
+<td><code>jax.readthedocs.io</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.1-What-is-JAX?">Basics 01_introduction › 1.1 What is JAX?</a></td>
+</tr>
+<tr>
+<td><code>jax.remat</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></td>
+</tr>
+<tr>
+<td><code>jax.reshard</code></td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#Cheat-sheet">Basics 05_pmap › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.sparse.linalg.cg</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/">Advanced 11_scientific_computing › Start</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.sparse.linalg.gmres</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#Cheat-sheet">Advanced 11_scientific_computing › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.special.gammaln</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.special.logsumexp</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jax.set_mesh</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Cheat-sheet">Advanced 03_distributed › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.7-Exporting-functions-with-sharding,-shard_map-or-pmap">Advanced 09_export_deploy › §2.7 Exporting functions with sharding, <code>shard_map</code> or <code>pmap</code></a>; <a href="/teaching/jax/en/basics/05_pmap/#Cheat-sheet">Basics 05_pmap › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.shard_map</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/">Advanced 03_distributed › Start</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.1-What-is-JAX?">Basics 01_introduction › 1.1 What is JAX?</a>; <a href="/teaching/jax/en/basics/05_pmap/">Basics 05_pmap › Start</a>; <a href="/teaching/jax/en/basics/06_state/#6.7-Combining-state-management-with-transformations">Basics 06_state › 6.7 Combining state management with transformations</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.1-What-is-JAX?">Basics 01_introduction › 1.1 What is JAX?</a>; <a href="/teaching/jax/en/basics/06_state/#6.7-Combining-state-management-with-transformations">Basics 06_state › 6.7 Combining state management with transformations</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding.Mesh</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Cheat-sheet">Advanced 03_distributed › Cheat sheet</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.4-Device-meshes-and-axis-names">Basics 05_pmap › 5.4 Device meshes and axis names</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding.reshard</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding.use_abstract_mesh</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#6.2-compiler_params:-backend-specific-parameters">Advanced 07_pallas › 6.2 <code>compiler_params</code>: backend-specific parameters</a></td>
+</tr>
+<tr>
+<td><code>jax.stages</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#Learning-goals">Basics 07_practical_topics › Learning goals</a></td>
+</tr>
+<tr>
+<td><code>jax.stages.Traced</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Cheat-sheet">Advanced 08_debugging › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.test_util</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.6-Custom-differentiation-rules-with-jax.custom_vjp">Advanced 04_advanced_autodiff › 4.6 Custom differentiation rules with jax.custom_vjp</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jax.test_util.check_grads</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.6-Custom-differentiation-rules-with-jax.custom_vjp">Advanced 04_advanced_autodiff › 4.6 Custom differentiation rules with jax.custom_vjp</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.9-Differentiation-rules-for-custom-primitives">Advanced 05_interop_custom_ops › 5.9 Differentiation rules for custom primitives</a>; <a href="/teaching/jax/en/advanced/07_pallas/#Cheat-sheet">Advanced 07_pallas › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.transfer_guard</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#5.5-Slow-code:-what-to-check,-in-order">Advanced 08_debugging › 5.5 Slow code: what to check, in order</a></td>
+</tr>
+<tr>
+<td><code>jax.tree</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/">Basics 06_state › Start</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#Learning-goals">Basics 07_practical_topics › Learning goals</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.all</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#Cheat-sheet">Basics 01_introduction › Cheat sheet</a>; <a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.broadcast</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.flatten</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.leaves</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.leaves_with_path</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.map</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/03_distributed/">Advanced 03_distributed › Start</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#Version-notes">Advanced 06_large_scale_training › Version notes</a>; <a href="/teaching/jax/en/basics/01_introduction/#Cheat-sheet">Basics 01_introduction › Cheat sheet</a>; <a href="/teaching/jax/en/basics/03_grad/#3.4-Differentiating-with-respect-to-arguments">Basics 03_grad › 3.4 Differentiating with respect to arguments</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a></td>
+</tr>
+<tr>
+<td><code>jax.tree.map_with_path</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.reduce</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.static</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#7.5-TrainState:-register_dataclass-vs.-NamedTuple">Basics 07_practical_topics › 7.5 TrainState: <code>register_dataclass</code> vs. <code>NamedTuple</code></a></td>
+</tr>
+<tr>
+<td><code>jax.tree.structure</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.transpose</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.unflatten</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_flatten</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_leaves</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#7.2-Old-→-new-migration-table-(measured-in-0.12)">Basics 07_practical_topics › 7.2 Old → new migration table (measured in 0.12)</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_map</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.6-Handling-axis-names-in-pmap">Advanced 03_distributed › 3.6 Handling axis names in pmap</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a>; <a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#7.2-Old-→-new-migration-table-(measured-in-0.12)">Basics 07_practical_topics › 7.2 Old → new migration table (measured in 0.12)</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_reduce</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_structure</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_transpose</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_unflatten</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#7.2-Old-→-new-migration-table-(measured-in-0.12)">Basics 07_practical_topics › 7.2 Old → new migration table (measured in 0.12)</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.keystr</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#🗂️-Cheat-sheet">Basics 06_state › 🗂️ Cheat sheet</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.register_dataclass</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.register_pytree_node_class</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.register_static</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#1.5-✅-Fixes">Basics 07_practical_topics › 1.5 ✅ Fixes</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_all</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_broadcast</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_flatten</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_leaves</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_map</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Cheat-sheet">Advanced 01_transformations_control_flow › Cheat sheet</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#Version-notes">Advanced 06_large_scale_training › Version notes</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a>; <a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_map_with_path</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_multimap</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_transpose</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#6.4-Using-PyTrees-for-structured-state">Basics 06_state › 6.4 Using PyTrees for structured state</a></td>
+</tr>
+<tr>
+<td><code>jax.typeof</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/">Advanced 03_distributed › Start</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a>; <a href="/teaching/jax/en/advanced/08_debugging/#Contents">Advanced 08_debugging › Contents</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>jax.value_and_grad</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.3-Core-design:-function-transformations">Basics 01_introduction › 1.3 Core design: function transformations</a>; <a href="/teaching/jax/en/basics/03_grad/">Basics 03_grad › Start</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.6-Combining-pmap-with-other-transformations">Basics 05_pmap › 5.6 Combining pmap with other transformations</a>; <a href="/teaching/jax/en/basics/06_state/#6.7-Combining-state-management-with-transformations">Basics 06_state › 6.7 Combining state management with transformations</a></td>
+</tr>
+<tr>
+<td><code>jax.vjp</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">Advanced 04_advanced_autodiff › Start</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.9-Differentiation-rules-for-custom-primitives">Advanced 05_interop_custom_ops › 5.9 Differentiation rules for custom primitives</a>; <a href="/teaching/jax/en/advanced/07_pallas/#Hands-on-exercises">Advanced 07_pallas › Hands-on exercises</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.5-Exporting-differentiable-functions:-vjp_order">Advanced 09_export_deploy › §2.5 Exporting differentiable functions: <code>vjp_order</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.2-Introducing-jax.grad">Basics 03_grad › 3.2 Introducing <code>jax.grad</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jax.vmap</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a>; <a href="/teaching/jax/en/advanced/07_pallas/#Hands-on-exercises">Advanced 07_pallas › Hands-on exercises</a>; <a href="/teaching/jax/en/advanced/08_debugging/#📝-Quiz-(6-questions)">Advanced 08_debugging › 📝 Quiz (6 questions)</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.5-Exporting-differentiable-functions:-vjp_order">Advanced 09_export_deploy › §2.5 Exporting differentiable functions: <code>vjp_order</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>lax.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lax.all_gather</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#✍️-Hands-on-exercises">Advanced 06_large_scale_training › ✍️ Hands-on exercises</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>lax.all_to_all</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Cheat-sheet">Advanced 03_distributed › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>lax.associative_scan</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.2-Mastering-lax.scan-for-sequential-operations">Advanced 01_transformations_control_flow › 1.2 Mastering lax.scan for sequential operations</a></td>
+</tr>
+<tr>
+<td><code>lax.axis_index</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a>; <a href="/teaching/jax/en/advanced/08_debugging/#8.3-&quot;Inconsistent-results-across-devices&quot;:-check-the-replicas,-look-at-each-device's-local-values">Advanced 08_debugging › 8.3 "Inconsistent results across devices": check the replicas, look at each device's local values</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>lax.axis_size</code></td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#Cheat-sheet">Basics 05_pmap › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>lax.broadcasted_iota</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#Cheat-sheet">Advanced 07_pallas › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>lax.cond</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a>; <a href="/teaching/jax/en/advanced/07_pallas/#4.1-Tiled-matmul-with-an-accumulator">Advanced 07_pallas › 4.1 Tiled matmul with an accumulator</a>; <a href="/teaching/jax/en/advanced/08_debugging/#0-Symptom-lookup-table">Advanced 08_debugging › 0 Symptom lookup table</a>; <a href="/teaching/jax/en/basics/02_jit/">Basics 02_jit › Start</a></td>
+</tr>
+<tr>
+<td><code>lax.custom_linear_solve</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/">Advanced 11_scientific_computing › Start</a></td>
+</tr>
+<tr>
+<td><code>lax.custom_root</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/">Advanced 11_scientific_computing › Start</a></td>
+</tr>
+<tr>
+<td><code>lax.dynamic_slice</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a></td>
+</tr>
+<tr>
+<td><code>lax.fori_loop</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.4-Looping-with-lax.while_loop">Advanced 01_transformations_control_flow › 1.4 Looping with lax.while_loop</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a>; <a href="/teaching/jax/en/advanced/08_debugging/#1.4-jax.disable_jit():-a-debugging-aid-and-a-bisection-tool">Advanced 08_debugging › 1.4 <code>jax.disable_jit()</code>: a debugging aid and a bisection tool</a>; <a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.7-Differentiation-and-control-flow">Basics 03_grad › 3.7 Differentiation and control flow</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.7-Performance-considerations-for-vmap">Basics 04_vmap › 4.7 Performance considerations for <code>vmap</code></a></td>
+</tr>
+<tr>
+<td><code>lax.linalg.tridiagonal_solve</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#6.1-Explicit-and-Crank–Nicolson-schemes">Advanced 11_scientific_computing › 6.1 Explicit and Crank–Nicolson schemes</a></td>
+</tr>
+<tr>
+<td><code>lax.map</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.8-Hands-on:-optimizing-a-numerical-computation:-the-pairwise-distance-matrix">Advanced 02_performance › 2.8 Hands-on: optimizing a numerical computation: the pairwise distance matrix</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#4.5-&quot;Random-numbers-aren't-guaranteed-to-match-across-versions&quot;,-and-the-10.81-from-Chapter-1">Advanced 10_random_sharding › 4.5 "Random numbers aren't guaranteed to match across versions", and the 10.81 from Chapter 1</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.6-Combining-vmap-with-jit-and-grad">Basics 04_vmap › 4.6 Combining <code>vmap</code> with <code>jit</code> and <code>grad</code></a>; <a href="/teaching/jax/en/basics/07_practical_topics/#4.2-Cross-checking-vmap(grad)-against-a-loop">Basics 07_practical_topics › 4.2 Cross-checking <code>vmap(grad)</code> against a loop</a></td>
+</tr>
+<tr>
+<td><code>lax.optimization_barrier</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.6-Operator-fusion-and-op-optimization">Advanced 02_performance › 2.6 Operator fusion and op optimization</a></td>
+</tr>
+<tr>
+<td><code>lax.p</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a></td>
+</tr>
+<tr>
+<td><code>lax.pcast</code></td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#Cheat-sheet">Basics 05_pmap › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>lax.pmax</code></td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>lax.pmean</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.6-Handling-axis-names-in-pmap">Advanced 03_distributed › 3.6 Handling axis names in pmap</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/basics/05_pmap/">Basics 05_pmap › Start</a>; <a href="/teaching/jax/en/basics/06_state/#6.7-Combining-state-management-with-transformations">Basics 06_state › 6.7 Combining state management with transformations</a></td>
+</tr>
+<tr>
+<td><code>lax.pmin</code></td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>lax.ppermute</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.5-Collective-communication-primitives-(psum,-pmean,-etc.)">Advanced 03_distributed › 3.5 Collective communication primitives (psum, pmean, etc.)</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>lax.psum</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.6-Handling-axis-names-in-pmap">Advanced 03_distributed › 3.6 Handling axis names in pmap</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a>; <a href="/teaching/jax/en/basics/04_vmap/#Cheat-sheet">Basics 04_vmap › Cheat sheet</a>; <a href="/teaching/jax/en/basics/05_pmap/">Basics 05_pmap › Start</a>; <a href="/teaching/jax/en/basics/06_state/#6.7-Combining-state-management-with-transformations">Basics 06_state › 6.7 Combining state management with transformations</a></td>
+</tr>
+<tr>
+<td><code>lax.psum_scatter</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Cheat-sheet">Advanced 03_distributed › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>lax.scan</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.4-Side-effect-free-calls-with-jax.pure_callback">Advanced 05_interop_custom_ops › 5.4 Side-effect-free calls with jax.pure_callback</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/advanced/08_debugging/#1.4-jax.disable_jit():-a-debugging-aid-and-a-bisection-tool">Advanced 08_debugging › 1.4 <code>jax.disable_jit()</code>: a debugging aid and a bisection tool</a></td>
+</tr>
+<tr>
+<td><code>lax.select_n</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a></td>
+</tr>
+<tr>
+<td><code>lax.stop_gradient</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.2-Jacobian-vector-products-(JVPs)-and-jax.jvp">Advanced 04_advanced_autodiff › 4.2 Jacobian-vector products (JVPs) and jax.jvp</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">Basics 07_practical_topics › 2.3 Stable logsumexp / softmax / log_softmax</a></td>
+</tr>
+<tr>
+<td><code>lax.switch</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a>; <a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a></td>
+</tr>
+<tr>
+<td><code>lax.top_k</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.9-Handling-non-differentiable-functions">Advanced 04_advanced_autodiff › 4.9 Handling non-differentiable functions</a>; <a href='/teaching/jax/en/basics/07_practical_topics/#★.6-Per-example-gradients:-finding-the-top-5-"hard-examples"'>Basics 07_practical_topics › ★.6 Per-example gradients: finding the top 5 "hard examples"</a></td>
+</tr>
+<tr>
+<td><code>lax.while_loop</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.5-Avoiding-recompilation">Advanced 02_performance › 2.5 Avoiding recompilation</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.8-Differentiating-through-control-flow-primitives">Advanced 04_advanced_autodiff › 4.8 Differentiating through control-flow primitives</a>; <a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a>; <a href="/teaching/jax/en/basics/02_jit/#2.4-Python-control-flow-and-jit">Basics 02_jit › 2.4 Python control flow and <code>jit</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.7-Differentiation-and-control-flow">Basics 03_grad › 3.7 Differentiation and control flow</a></td>
+</tr>
+<tr>
+<td><code>lax.with_sharding_constraint</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>jnp.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jnp.abs</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jnp.add</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.5-Introduction-to-JAX-primitives">Advanced 05_interop_custom_ops › 5.5 Introduction to JAX primitives</a></td>
+</tr>
+<tr>
+<td><code>jnp.allclose</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.1-Core-transformations-review:-jit,-grad,-vmap">Advanced 01_transformations_control_flow › 1.1 Core transformations review: jit, grad, vmap</a>; <a href="/teaching/jax/en/basics/03_grad/#3.2-Introducing-jax.grad">Basics 03_grad › 3.2 Introducing <code>jax.grad</code></a></td>
+</tr>
+<tr>
+<td><code>jnp.arange</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.7-Nested-pmap-and-advanced-partitioning">Advanced 03_distributed › 3.7 Nested pmap and advanced partitioning</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.10-Practice:-integrating-a-C++-function">Advanced 05_interop_custom_ops › 5.10 Practice: integrating a C++ function</a>; <a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#1.2-Why-float64-matters">Advanced 11_scientific_computing › 1.2 Why float64 matters</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jnp.array</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.1-Integrating-JAX-with-NumPy">Advanced 05_interop_custom_ops › 5.1 Integrating JAX with NumPy</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.2-JAX-vs.-NumPy">Basics 01_introduction › 1.2 JAX vs. NumPy</a>; <a href="/teaching/jax/en/basics/02_jit/#2.3-How-JIT-works:-tracing-and-compilation">Basics 02_jit › 2.3 How JIT works: tracing and compilation</a>; <a href="/teaching/jax/en/basics/06_state/#6.5-Example:-a-stateful-counter">Basics 06_state › 6.5 Example: a stateful counter</a></td>
+</tr>
+<tr>
+<td><code>jnp.asarray</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.1-Integrating-JAX-with-NumPy">Advanced 05_interop_custom_ops › 5.1 Integrating JAX with NumPy</a>; <a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.2-JAX-vs.-NumPy">Basics 01_introduction › 1.2 JAX vs. NumPy</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#1.5-✅-Fixes">Basics 07_practical_topics › 1.5 ✅ Fixes</a></td>
+</tr>
+<tr>
+<td><code>jnp.bfloat16</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a></td>
+</tr>
+<tr>
+<td><code>jnp.bincount</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jnp.broadcast_to</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Cheat-sheet">Advanced 03_distributed › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jnp.ceil</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jnp.clip</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.7-Custom-differentiation-rules-with-jax.custom_jvp">Advanced 04_advanced_autodiff › 4.7 Custom differentiation rules with jax.custom_jvp</a></td>
+</tr>
+<tr>
+<td><code>jnp.cos</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.2-Understanding-the-JAX-computation-graph-(jaxpr)">Advanced 02_performance › 2.2 Understanding the JAX computation graph (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jnp.dot</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.7-Understanding-closures-and-JAX-staging">Advanced 01_transformations_control_flow › 1.7 Understanding closures and JAX staging</a>; <a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/05_interop_custom_ops/#5.5-Introduction-to-JAX-primitives">Advanced 05_interop_custom_ops › 5.5 Introduction to JAX primitives</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a>; <a href="/teaching/jax/en/advanced/07_pallas/#2.3-A-first-matmul:-blocks-don't-have-to-be-square">Advanced 07_pallas › 2.3 A first matmul: blocks don't have to be square</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a></td>
+</tr>
+<tr>
+<td><code>jnp.einsum</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.4-Memory-layout-and-its-effect-on-performance">Advanced 02_performance › 2.4 Memory layout and its effect on performance</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.5-Nested-vmap">Basics 04_vmap › 4.5 Nested <code>vmap</code></a></td>
+</tr>
+<tr>
+<td><code>jnp.exp</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a></td>
+</tr>
+<tr>
+<td><code>jnp.finfo</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.6-Advanced-masking-techniques">Advanced 01_transformations_control_flow › 1.6 Advanced masking techniques</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">Basics 07_practical_topics › 2.3 Stable logsumexp / softmax / log_softmax</a></td>
+</tr>
+<tr>
+<td><code>jnp.float16</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a></td>
+</tr>
+<tr>
+<td><code>jnp.float32</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.5-Avoiding-recompilation">Advanced 02_performance › 2.5 Avoiding recompilation</a>; <a href="/teaching/jax/en/basics/02_jit/#Exercise-3:-recompilation-detective">Basics 02_jit › Exercise 3: recompilation detective</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#Exercise-1:-a-compile-budget-test-for-a-serving-function">Basics 07_practical_topics › Exercise 1: a compile-budget test for a serving function</a></td>
+</tr>
+<tr>
+<td><code>jnp.floor</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jnp.full</code></td>
+<td><a href="/teaching/jax/en/basics/02_jit/#2.3-How-JIT-works:-tracing-and-compilation">Basics 02_jit › 2.3 How JIT works: tracing and compilation</a></td>
+</tr>
+<tr>
+<td><code>jnp.int32</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.2-Mastering-lax.scan-for-sequential-operations">Advanced 01_transformations_control_flow › 1.2 Mastering lax.scan for sequential operations</a></td>
+</tr>
+<tr>
+<td><code>jnp.issubdtype</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jnp.linalg.norm</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#Extra-exercise-D:-a-vector-norm-that-is-safe-at-0-(custom_jvp)">Advanced 04_advanced_autodiff › Extra exercise D: a vector norm that is safe at 0 (<code>custom_jvp</code>)</a>; <a href="/teaching/jax/en/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">Advanced 08_debugging › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/04_vmap/#4.1-The-concept-of-vectorization">Basics 04_vmap › 4.1 The concept of vectorization</a></td>
+</tr>
+<tr>
+<td><code>jnp.linalg.solve</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.3-BCOO-+-CG,-and-the-state-of-sparse-direct-solvers">Advanced 11_scientific_computing › 3.3 BCOO + CG, and the state of sparse direct solvers</a></td>
+</tr>
+<tr>
+<td><code>jnp.linspace</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jnp.log</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.10-Practice:-implementing-custom-gradients">Advanced 04_advanced_autodiff › 4.10 Practice: implementing custom gradients</a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#📝-Chapter-7-quiz">Basics 07_practical_topics › 📝 Chapter 7 quiz</a></td>
+</tr>
+<tr>
+<td><code>jnp.logaddexp</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.4-Higher-order-derivatives">Advanced 04_advanced_autodiff › 4.4 Higher-order derivatives</a></td>
+</tr>
+<tr>
+<td><code>jnp.matmul</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.4-Memory-layout-and-its-effect-on-performance">Advanced 02_performance › 2.4 Memory layout and its effect on performance</a>; <a href="/teaching/jax/en/advanced/03_distributed/#Quiz">Advanced 03_distributed › Quiz</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jnp.max</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jnp.maximum</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.8-Hands-on:-optimizing-a-numerical-computation:-the-pairwise-distance-matrix">Advanced 02_performance › 2.8 Hands-on: optimizing a numerical computation: the pairwise distance matrix</a></td>
+</tr>
+<tr>
+<td><code>jnp.mean</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#✍️-Hands-on-exercises">Advanced 06_large_scale_training › ✍️ Hands-on exercises</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.9-Chapter-5-quiz">Basics 05_pmap › 5.9 Chapter 5 quiz</a>; <a href="/teaching/jax/en/basics/06_state/#🏋️-Extra-exercises-(with-reference-solutions)">Basics 06_state › 🏋️ Extra exercises (with reference solutions)</a></td>
+</tr>
+<tr>
+<td><code>jnp.nonzero</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§2.3-Shape-polymorphism:-export-once,-handle-any-batch-size">Advanced 09_export_deploy › §2.3 Shape polymorphism: export once, handle any batch size</a></td>
+</tr>
+<tr>
+<td><code>jnp.ones</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#3.2-Device-management-in-JAX">Advanced 03_distributed › 3.2 Device management in JAX</a>; <a href="/teaching/jax/en/advanced/08_debugging/#5.1-jax_log_compiles:-one-compilation-=-4-log-lines">Advanced 08_debugging › 5.1 <code>jax_log_compiles</code>: one compilation = 4 log lines</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.6-Device-management:-CPU,-GPU,-TPU">Basics 01_introduction › 1.6 Device management: CPU, GPU, TPU</a></td>
+</tr>
+<tr>
+<td><code>jnp.pad</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#2.2-The-matrix-free-operator">Advanced 11_scientific_computing › 2.2 The matrix-free operator</a></td>
+</tr>
+<tr>
+<td><code>jnp.promote_types</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">Advanced 07_pallas › 5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a></td>
+</tr>
+<tr>
+<td><code>jnp.randn</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Version-notes">Advanced 01_transformations_control_flow › Version notes</a></td>
+</tr>
+<tr>
+<td><code>jnp.reshape</code></td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#Cheat-sheet">Basics 01_introduction › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jnp.roll</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#2.2-The-matrix-free-operator">Advanced 11_scientific_computing › 2.2 The matrix-free operator</a></td>
+</tr>
+<tr>
+<td><code>jnp.round</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jnp.select</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Exercise-4:-write-a-piecewise-function-with-lax.switch-and-explain-its-cost-under-vmap">Advanced 01_transformations_control_flow › Exercise 4: write a piecewise function with <code>lax.switch</code> and explain its cost under vmap</a>; <a href="/teaching/jax/en/basics/02_jit/#Exercise-1:-a-piecewise-function-(lax.switch-/-jnp.select)">Basics 02_jit › Exercise 1: a piecewise function (<code>lax.switch</code> / <code>jnp.select</code>)</a></td>
+</tr>
+<tr>
+<td><code>jnp.sign</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jnp.sin</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/#2.1-Profiling-JAX-code-on-CPU,-GPU-and-TPU">Advanced 02_performance › 2.1 Profiling JAX code on CPU, GPU and TPU</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.5-Working-with-JAX-arrays">Basics 01_introduction › 1.5 Working with JAX arrays</a>; <a href="/teaching/jax/en/basics/03_grad/#Chapter-3-Quiz">Basics 03_grad › Chapter 3 Quiz</a></td>
+</tr>
+<tr>
+<td><code>jnp.sqrt</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Exercise-2:-a-reverse-mode-differentiable-&quot;bounded-while&quot;:-Newton's-method-for-square-roots">Advanced 01_transformations_control_flow › Exercise 2: a reverse-mode differentiable "bounded while": Newton's method for square roots</a>; <a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.7-Custom-differentiation-rules-with-jax.custom_jvp">Advanced 04_advanced_autodiff › 4.7 Custom differentiation rules with jax.custom_jvp</a>; <a href="/teaching/jax/en/basics/02_jit/#Exercise-2:-Newton's-method-for-square-roots-with-lax.while_loop">Basics 02_jit › Exercise 2: Newton's method for square roots with <code>lax.while_loop</code></a>; <a href="/teaching/jax/en/basics/03_grad/#3.8-Limitations-and-caveats">Basics 03_grad › 3.8 Limitations and caveats</a></td>
+</tr>
+<tr>
+<td><code>jnp.stack</code></td>
+<td><a href="/teaching/jax/en/basics/04_vmap/#4.9-Chapter-4-Quiz">Basics 04_vmap › 4.9 Chapter 4 Quiz</a></td>
+</tr>
+<tr>
+<td><code>jnp.sum</code></td>
+<td><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#Hands-on-exercises">Advanced 05_interop_custom_ops › Hands-on exercises</a>; <a href="/teaching/jax/en/advanced/07_pallas/#Quiz">Advanced 07_pallas › Quiz</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a>; <a href="/teaching/jax/en/basics/02_jit/#2.7-Hands-on:-applying-jit">Basics 02_jit › 2.7 Hands-on: applying <code>jit</code></a>; <a href="/teaching/jax/en/basics/03_grad/#Extra-exercises">Basics 03_grad › Extra exercises</a>; <a href="/teaching/jax/en/basics/05_pmap/#5.5-Collective-operations-(lax.psum,-lax.pmean,-etc.)">Basics 05_pmap › 5.5 Collective operations (<code>lax.psum</code>, <code>lax.pmean</code>, etc.)</a></td>
+</tr>
+<tr>
+<td><code>jnp.tensordot</code></td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>jnp.transpose</code></td>
+<td><a href="/teaching/jax/en/advanced/02_performance/">Advanced 02_performance › Start</a></td>
+</tr>
+<tr>
+<td><code>jnp.var</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#🏋️-Extra-exercises-(with-reference-solutions)">Basics 06_state › 🏋️ Extra exercises (with reference solutions)</a></td>
+</tr>
+<tr>
+<td><code>jnp.vectorize</code></td>
+<td><a href="/teaching/jax/en/basics/04_vmap/#4.8-Hands-on:-vectorizing-functions">Basics 04_vmap › 4.8 Hands-on: vectorizing functions</a></td>
+</tr>
+<tr>
+<td><code>jnp.where</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#How-this-connects-to-the-Basics-part">Advanced 01_transformations_control_flow › How this connects to the Basics part</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a>; <a href="/teaching/jax/en/advanced/07_pallas/#4.3-Handling-boundaries-with-masks">Advanced 07_pallas › 4.3 Handling boundaries with masks</a>; <a href="/teaching/jax/en/advanced/08_debugging/#0-Symptom-lookup-table">Advanced 08_debugging › 0 Symptom lookup table</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#📝-Quiz">Advanced 09_export_deploy › 📝 Quiz</a>; <a href="/teaching/jax/en/advanced/11_scientific_computing/#7.4-A-numerically-stable-barrier:-double-where">Advanced 11_scientific_computing › 7.4 A numerically stable barrier: double where</a></td>
+</tr>
+<tr>
+<td><code>jnp.zeros</code></td>
+<td><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.2-Mastering-lax.scan-for-sequential-operations">Advanced 01_transformations_control_flow › 1.2 Mastering lax.scan for sequential operations</a>; <a href="/teaching/jax/en/advanced/08_debugging/#4-A-catalog-of-Tracer-errors">Advanced 08_debugging › 4 A catalog of Tracer errors</a>; <a href="/teaching/jax/en/basics/01_introduction/#1.7-Hands-on:-basic-array-operations">Basics 01_introduction › 1.7 Hands-on: basic array operations</a></td>
+</tr>
+<tr>
+<td><code>jnp.zeros_like</code></td>
+<td><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#4.2-Jacobian-vector-products-(JVPs)-and-jax.jvp">Advanced 04_advanced_autodiff › 4.2 Jacobian-vector products (JVPs) and jax.jvp</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>nnx.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nnx.BatchStat</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a></td>
+</tr>
+<tr>
+<td><code>nnx.Dict</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a></td>
+</tr>
+<tr>
+<td><code>nnx.Dropout</code></td>
+<td><a href="/teaching/jax/en/advanced/10_random_sharding/#Cheat-sheet">Advanced 10_random_sharding › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>nnx.Linear</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></td>
+</tr>
+<tr>
+<td><code>nnx.List</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a></td>
+</tr>
+<tr>
+<td><code>nnx.Module</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a></td>
+</tr>
+<tr>
+<td><code>nnx.Optimizer</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a></td>
+</tr>
+<tr>
+<td><code>nnx.Param</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></td>
+</tr>
+<tr>
+<td><code>nnx.RngState</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></td>
+</tr>
+<tr>
+<td><code>nnx.Rngs</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/">Advanced 10_random_sharding › Start</a></td>
+</tr>
+<tr>
+<td><code>nnx.State</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§5-Putting-it-together:-train-→-checkpoint-→-export-→-standalone-inference-in-a-brand-new-subprocess">Advanced 09_export_deploy › §5 Putting it together: train → checkpoint → export → standalone inference in a brand-new subprocess</a></td>
+</tr>
+<tr>
+<td><code>nnx.Variable</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></td>
+</tr>
+<tr>
+<td><code>nnx.eval_shape</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#Contents">Advanced 09_export_deploy › Contents</a></td>
+</tr>
+<tr>
+<td><code>nnx.get_partition_spec</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.4-Combining-pmap-with-training-frameworks">Advanced 06_large_scale_training › 6.4 Combining pmap with training frameworks</a></td>
+</tr>
+<tr>
+<td><code>nnx.grad</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a>; <a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a></td>
+</tr>
+<tr>
+<td><code>nnx.jit</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a>; <a href="/teaching/jax/en/advanced/10_random_sharding/#5.7-Key-management-for-dropout,-and-the-design-of-Flax-nnx.Rngs">Advanced 10_random_sharding › 5.7 Key management for dropout, and the design of Flax <code>nnx.Rngs</code></a>; <a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a></td>
+</tr>
+<tr>
+<td><code>nnx.logical_axis_rules</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.8-Model-parallelism-strategies">Advanced 06_large_scale_training › 6.8 Model parallelism strategies</a></td>
+</tr>
+<tr>
+<td><code>nnx.merge</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a>; <a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a></td>
+</tr>
+<tr>
+<td><code>nnx.remat</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a></td>
+</tr>
+<tr>
+<td><code>nnx.replace_by_pure_dict</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#🗂️-Cheat-sheet">Advanced 09_export_deploy › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>nnx.scan</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></td>
+</tr>
+<tr>
+<td><code>nnx.split</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a>; <a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a></td>
+</tr>
+<tr>
+<td><code>nnx.state</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.2-Introduction-to-JAX-ecosystem-libraries-(Flax,-Haiku)">Advanced 06_large_scale_training › 6.2 Introduction to JAX ecosystem libraries (Flax, Haiku)</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></td>
+</tr>
+<tr>
+<td><code>nnx.to_pure_dict</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#🗂️-Cheat-sheet">Advanced 09_export_deploy › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>nnx.update</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a>; <a href="/teaching/jax/en/advanced/09_export_deploy/#Contents">Advanced 09_export_deploy › Contents</a></td>
+</tr>
+<tr>
+<td><code>nnx.value_and_grad</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#🗂️-Cheat-sheet">Advanced 06_large_scale_training › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>nnx.vmap</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.6-Gradient-checkpointing-(rematerialization)">Advanced 06_large_scale_training › 6.6 Gradient checkpointing (rematerialization)</a></td>
+</tr>
+<tr>
+<td><code>nnx.with_partitioning</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/">Advanced 06_large_scale_training › Start</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>optax.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>optax.MultiSteps</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></td>
+</tr>
+<tr>
+<td><code>optax.adafactor</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.adam</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>optax.adamw</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>optax.apply_if_finite</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a></td>
+</tr>
+<tr>
+<td><code>optax.chain</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a>; <a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-how-ecosystem-libraries-manage-state:-Optax-and-Flax">Basics 06_state › 🔍 Extra: how ecosystem libraries manage state: Optax and Flax</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#🗂️-Cheat-sheet">Basics 07_practical_topics › 🗂️ Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>optax.clip_by_global_norm</code></td>
+<td><a href="/teaching/jax/en/advanced/03_distributed/#Exercises">Advanced 03_distributed › Exercises</a>; <a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.contrib</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.lamb</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.lars</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.lbfgs</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#5.2-Optimizing-with-Optax's-L-BFGS">Advanced 11_scientific_computing › 5.2 Optimizing with Optax's L-BFGS</a></td>
+</tr>
+<tr>
+<td><code>optax.lion</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a>; <a href="/teaching/jax/en/basics/07_practical_topics/#Learning-goals">Basics 07_practical_topics › Learning goals</a></td>
+</tr>
+<tr>
+<td><code>optax.sgd</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.skip_not_finite</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.7-Mixed-precision-training">Advanced 06_large_scale_training › 6.7 Mixed precision training</a></td>
+</tr>
+<tr>
+<td><code>optax.sm3</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.9-Optimization-algorithms-at-scale">Advanced 06_large_scale_training › 6.9 Optimization algorithms at scale</a></td>
+</tr>
+<tr>
+<td><code>optax.value_and_grad_from_state</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#5.2-Optimizing-with-Optax's-L-BFGS">Advanced 11_scientific_computing › 5.2 Optimizing with Optax's L-BFGS</a></td>
+</tr>
+<tr>
+<td><code>optax.warmup_cosine_decay_schedule</code></td>
+<td><a href="/teaching/jax/en/advanced/06_large_scale_training/#6.3-Managing-model-parameters-and-state">Advanced 06_large_scale_training › 6.3 Managing model parameters and state</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>ocp.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ocp.CheckpointManager</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.2-CheckpointManager:-multi-step-saving-and-retention-policies">Advanced 09_export_deploy › §3.2 <code>CheckpointManager</code>: multi-step saving and retention policies</a></td>
+</tr>
+<tr>
+<td><code>ocp.StandardCheckpointer</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.1-A-quick-recap-(details-in-Advanced/06-§6.3)">Advanced 09_export_deploy › §3.1 A quick recap (details in Advanced/06 §6.3)</a></td>
+</tr>
+<tr>
+<td><code>ocp.args.Composite</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">Advanced 09_export_deploy › §3.4 Working with Flax NNX: save, restore, keep training</a></td>
+</tr>
+<tr>
+<td><code>ocp.checkpoint_managers.AnyPreservationPolicy</code></td>
+<td><a href="/teaching/jax/en/advanced/09_export_deploy/#🗂️-Cheat-sheet">Advanced 09_export_deploy › 🗂️ Cheat sheet</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>pl.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pl.BlockSpec</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#Cheat-sheet">Advanced 07_pallas › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>pl.CostEstimate</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#Cheat-sheet">Advanced 07_pallas › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>pl.InterpretParams</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#§0-Probes:-confirming-the-Pallas-API-in-0.12">Advanced 07_pallas › §0 Probes: confirming the Pallas API in 0.12</a></td>
+</tr>
+<tr>
+<td><code>pl.cdiv</code></td>
+<td><a href='/teaching/jax/en/advanced/07_pallas/#3.2-Out-of-bounds-blocks:-you-read-"garbage",-which-is-NaN-in-interpret-mode'>Advanced 07_pallas › 3.2 Out-of-bounds blocks: you read "garbage", which is NaN in interpret mode</a></td>
+</tr>
+<tr>
+<td><code>pl.debug_print</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#3.4-What-extra-problems-the-TPU-simulator-catches">Advanced 07_pallas › 3.4 What extra problems the TPU simulator catches</a></td>
+</tr>
+<tr>
+<td><code>pl.load</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#§0-Probes:-confirming-the-Pallas-API-in-0.12">Advanced 07_pallas › §0 Probes: confirming the Pallas API in 0.12</a></td>
+</tr>
+<tr>
+<td><code>pl.num_programs</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#How-this-connects-to-earlier-chapters">Advanced 07_pallas › How this connects to earlier chapters</a></td>
+</tr>
+<tr>
+<td><code>pl.pallas_call</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#How-this-connects-to-earlier-chapters">Advanced 07_pallas › How this connects to earlier chapters</a></td>
+</tr>
+<tr>
+<td><code>pl.program_id</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#How-this-connects-to-earlier-chapters">Advanced 07_pallas › How this connects to earlier chapters</a></td>
+</tr>
+<tr>
+<td><code>pl.squeezed</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#Cheat-sheet">Advanced 07_pallas › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>pl.store</code></td>
+<td><a href="/teaching/jax/en/advanced/07_pallas/#§0-Probes:-confirming-the-Pallas-API-in-0.12">Advanced 07_pallas › §0 Probes: confirming the Pallas API in 0.12</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>checkify.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkify.all_checks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.check</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.checkify</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#Cheat-sheet">Advanced 08_debugging › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>checkify.debug_check</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.div_checks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.float_checks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.index_checks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.nan_checks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.user_checks</code></td>
+<td><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">Advanced 08_debugging › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>sparse.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sparse.BCOO</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#Cheat-sheet">Advanced 11_scientific_computing › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>sparse.BCOO.from_scipy_sparse</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#Cheat-sheet">Advanced 11_scientific_computing › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>sparse.BCSR.from_bcoo</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#Cheat-sheet">Advanced 11_scientific_computing › Cheat sheet</a></td>
+</tr>
+<tr>
+<td><code>sparse.grad</code></td>
+<td><a href='/teaching/jax/en/advanced/11_scientific_computing/#3.2-sparse.sparsify:-letting-"dense-style"-functions-accept-sparse-matrices'>Advanced 11_scientific_computing › 3.2 <code>sparse.sparsify</code>: letting "dense-style" functions accept sparse matrices</a></td>
+</tr>
+<tr>
+<td><code>sparse.linalg.lobpcg_standard</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.3-BCOO-+-CG,-and-the-state-of-sparse-direct-solvers">Advanced 11_scientific_computing › 3.3 BCOO + CG, and the state of sparse direct solvers</a></td>
+</tr>
+<tr>
+<td><code>sparse.linalg.spsolve</code></td>
+<td><a href="/teaching/jax/en/advanced/11_scientific_computing/#3.3-BCOO-+-CG,-and-the-state-of-sparse-direct-solvers">Advanced 11_scientific_computing › 3.3 BCOO + CG, and the state of sparse direct solvers</a></td>
+</tr>
+<tr>
+<td><code>sparse.sparsify</code></td>
+<td><a href='/teaching/jax/en/advanced/11_scientific_computing/#3.2-sparse.sparsify:-letting-"dense-style"-functions-accept-sparse-matrices'>Advanced 11_scientific_computing › 3.2 <code>sparse.sparsify</code>: letting "dense-style" functions accept sparse matrices</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

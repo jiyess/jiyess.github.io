@@ -1,0 +1,198 @@
+---
+layout: single
+title: "核心学习路径（第一遍）"
+permalink: /teaching/jax/zh/core-path/
+author_profile: false
+share: false
+comments: false
+jax_lang: zh
+jax_alt: /teaching/jax/en/core-path/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "zh", alt: "/teaching/jax/en/core-path/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← 教程目录</a></nav><div class="jax-nb jax-doc">
+<p>共 <strong>119</strong> 处必读补充，<strong>243</strong> 处选读可以在第一遍跳过。</p>
+<p><strong>怎么用</strong>：按顺序学习每本 notebook 的<strong>课程正文</strong>（没有标记的讲解和代码都属于主线），再加上下面列出的「🟢 必读」补充；标为「⚪ 选读」的内容第一遍可以跳过，以后遇到相关问题再回头看。每本 notebook 的练习建议至少做前两道：在「✍️ 作答区」写代码，用「🧪 自检」检查，参考答案在本章末尾的附录。</p>
+<h2>第一阶段：入门课程</h2>
+<h3><a href="/teaching/jax/zh/basics/01_introduction/">入门/01_JAX简介</a>　（必读 3 处 · 选读 4 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/01_introduction/#🔍-补充（1.2）：另外三个容易踩坑的行为差异">🔍 补充（1.2）：另外三个容易踩坑的行为差异</a></li>
+<li><a href="/teaching/jax/zh/basics/01_introduction/#🔍-补充（1.3）">🔍 补充（1.3）</a></li>
+<li><a href="/teaching/jax/zh/basics/01_introduction/#🔍-补充（1.5-a）：随机数的头号易错点——密钥复用">🔍 补充（1.5-a）：随机数的头号易错点——密钥复用</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/basics/02_jit/">入门/02_JIT编译</a>　（必读 5 处 · 选读 9 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/02_jit/#🔍-补充：jit-的几种写法与一个高频陷阱">🔍 补充：<code>jit</code> 的几种写法与一个高频陷阱</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#🔍-补充：逐元素条件优先用-jnp.where，但要小心梯度里的-NaN">🔍 补充：逐元素条件优先用 <code>jnp.where</code>，但要小心梯度里的 NaN</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#🔍-补充：静态参数的硬性要求与细节">🔍 补充：静态参数的硬性要求与细节</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#🔍-补充：调试打印用-jax.debug.print，调试逻辑用-jax.disable_jit()">🔍 补充：调试打印用 <code>jax.debug.print</code>，调试逻辑用 <code>jax.disable_jit()</code></a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#🔍-补充：全局变量的“新旧值并存”，以及大数组也要作为参数传入">🔍 补充：全局变量的“新旧值并存”，以及大数组也要作为参数传入</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/basics/03_grad/">入门/03_自动微分grad</a>　（必读 4 处 · 选读 7 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/03_grad/#🔍-补充：亲眼看看-jaxpr，以及-jvp/vjp-与两种模式的关系">🔍 补充：亲眼看看 jaxpr，以及 <code>jvp</code>/<code>vjp</code> 与两种模式的关系</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#🔍-补充：has_aux=True——函数还要返回其他东西时">🔍 补充：<code>has_aux=True</code>——函数还要返回其他东西时</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#🔍-补充：与-has_aux-组合时的返回结构">🔍 补充：与 <code>has_aux</code> 组合时的返回结构</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#🔍-补充（专题）：NaN-梯度与「双-where」技巧">🔍 补充（专题）：NaN 梯度与「双 where」技巧</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/basics/04_vmap/">入门/04_自动向量化vmap</a>　（必读 7 处 · 选读 13 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-补充：手动向量化最容易错在哪里">🔍 补充：手动向量化最容易错在哪里</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-补充：Python-print-与-jax.debug.print-的区别">🔍 补充：Python <code>print</code> 与 <code>jax.debug.print</code> 的区别</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-补充：vmap-内不能用依赖“批数据”的-Python-if">🔍 补充：vmap 内不能用依赖“批数据”的 Python <code>if</code></a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-专题：逐样本梯度（per-example-gradients）">🔍 专题：逐样本梯度（per-example gradients）</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-补充：vmap-与随机数——对-key-做映射">🔍 补充：vmap 与随机数——对 key 做映射</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-补充（环境实测）：大数组最好作为参数传入，不要被-jit-函数闭包捕获">🔍 补充（环境实测）：大数组最好作为参数传入，不要被 jit 函数闭包捕获</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#🔍-补充：批处理下的-lax.cond-会变成-select，两个分支都会执行">🔍 补充：批处理下的 <code>lax.cond</code> 会变成 <code>select</code>，两个分支都会执行</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/basics/05_pmap/">入门/05_多设备并行pmap</a>　（必读 2 处 · 选读 3 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#🔍-补充：pmap-在-JAX-0.12-中的真实状态">🔍 补充：<code>pmap</code> 在 JAX 0.12 中的真实状态</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#⚠️-专题：shard_map-中梯度变成-N-倍（pmap-→-shard_map-迁移头号陷阱）">⚠️ 专题：shard_map 中梯度变成 N 倍（pmap → shard_map 迁移头号陷阱）</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/basics/06_state/">入门/06_状态管理</a>　（必读 4 处 · 选读 6 处可跳过）</h3>
+<ul>
+<li><a href='/teaching/jax/zh/basics/06_state/#🔍-补充：jit-中修改/读取全局变量的"只在追踪时执行一次"陷阱'>🔍 补充：jit 中修改/读取全局变量的"只在追踪时执行一次"陷阱</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：lax.scan-的-carry-就是状态-——-用逐步输出记录轨迹">🔍 补充：<code>lax.scan</code> 的 carry 就是状态 —— 用逐步输出记录轨迹</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：随机数-key-本身就是一种需要显式传递的状态">🔍 补充：随机数 key 本身就是一种需要显式传递的状态</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：用-out_axes-避免共享状态被无谓复制">🔍 补充：用 <code>out_axes</code> 避免共享状态被无谓复制</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/basics/07_practical_topics/">入门/07_实战专题</a>　（必读 16 处 · 选读 41 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#专题-1　重新编译：触发条件、诊断与治理">专题 1　重新编译：触发条件、诊断与治理</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#1.2-原理：jit-缓存键里有什么">1.2 原理：jit 缓存键里有什么</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#1.5-✅-治理手段">1.5 ✅ 治理手段</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#💡-实战规则">💡 实战规则</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.2-双-where：原理和通用写法">2.2 双 <code>where</code>：原理和通用写法</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">2.3 logsumexp / softmax / log_softmax 的稳定写法</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.4-用-jax_debug_nans-定位-NaN（0.12-实测行为）">2.4 用 <code>jax_debug_nans</code> 定位 NaN（0.12 实测行为）</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#专题-3　jacfwd-/-jacrev-/-jvp-/-vjp-选型">专题 3　jacfwd / jacrev / jvp / vjp 选型</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#3.4-❌-常见错误：只需要-$Jv$-却先构造-$J$">3.4 ❌ 常见错误：只需要 $Jv$ 却先构造 $J$</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#4.3-❌-常见错误写法">4.3 ❌ 常见错误写法</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#5.4-❌-常见错误写法与实测">5.4 ❌ 常见错误写法与实测</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#6.5-❌-常见错误与实测">6.5 ❌ 常见错误与实测</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#6.6-✅-训练-step-的标准模板">6.6 ✅ 训练 step 的标准模板</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#7.4-❌-常见错误与实测">7.4 ❌ 常见错误与实测</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#7.5-TrainState：register_dataclass-与-NamedTuple">7.5 TrainState：<code>register_dataclass</code> 与 <code>NamedTuple</code></a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#✔-实战规则清单">✔ 实战规则清单</a></li>
+</ul>
+<h2>第二阶段：排错与随机数（进阶 08、10，建议学完入门后立即看）</h2>
+<h3><a href="/teaching/jax/zh/advanced/08_debugging/">进阶/08_调试工具链</a>　（必读 14 处 · 选读 36 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#0　症状速查表">0　症状速查表</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1　看值：在编译后的代码里看到运行时数值">1　看值：在编译后的代码里看到运行时数值</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1.4-jax.disable_jit()：既是调试手段，也是二分工具">1.4 <code>jax.disable_jit()</code>：既是调试手段，也是二分工具</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#2　看程序：JAX-到底追踪、编译出了什么">2　看程序：JAX 到底追踪、编译出了什么</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#3　数值问题：NaN、inf、越界、除零和错误的梯度">3　数值问题：NaN、inf、越界、除零和错误的梯度</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">3.2 <code>jax.experimental.checkify</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#4.1-TracerBoolConversionError">4.1 <code>TracerBoolConversionError</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#4.5-布尔掩码索引、形状和切片里的-tracer">4.5 布尔掩码索引、形状和切片里的 tracer</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#4.6-UnexpectedTracerError：tracer-泄漏">4.6 <code>UnexpectedTracerError</code>：tracer 泄漏</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#5.2-jax_explain_cache_misses：三种解释，一种「失灵」">5.2 <code>jax_explain_cache_misses</code>：三种解释，一种「失灵」</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#5.5-速度慢：排查顺序">5.5 速度慢：排查顺序</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#7.3-jax.live_arrays()：找出没释放的数组">7.3 <code>jax.live_arrays()</code>：找出没释放的数组</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#9.4-演练小结">9.4 演练小结</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#本章小结">本章小结</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/10_random_sharding/">进阶/10_随机数与分片</a>　（必读 12 处 · 选读 20 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#1　设计理念：为什么不用全局状态">1　设计理念：为什么不用全局状态</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#4.5-「随机数不保证跨版本一致」，以及第-1-章的-10.81">4.5 「随机数不保证跨版本一致」，以及第 1 章的 10.81</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5　key-管理模式">5　key 管理模式</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5.2-split(key,-n)-一次产生多个">5.2 <code>split(key, n)</code> 一次产生多个</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5.3-fold_in(key,-step)：给训练步-/-数据下标派生-key">5.3 <code>fold_in(key, step)</code>：给训练步 / 数据下标派生 key</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5.4-在-lax.scan-中把-key-放进-carry">5.4 在 <code>lax.scan</code> 中把 key 放进 carry</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5.5-vmap-时对-key-数组做映射">5.5 <code>vmap</code> 时对 key 数组做映射</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#6　常见陷阱">6　常见陷阱</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#6.2-在-jit-里闭包捕获-key：随机数被固化成常量">6.2 在 jit 里闭包捕获 key：随机数被固化成常量</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#6.4-Python-random-/-NumPy-随机数在-jit-里只在追踪时执行一次">6.4 Python <code>random</code> / NumPy 随机数在 jit 里只在追踪时执行一次</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#8　实战规则清单">8　实战规则清单</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#本章小结">本章小结</a></li>
+</ul>
+<h2>第三阶段：进阶课程第 1–6 章</h2>
+<h3><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/">进阶/01_高级变换与控制流</a>　（必读 6 处 · 选读 10 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#🔍-补充：读懂-carry-类型不一致的报错">🔍 补充：读懂 carry 类型不一致的报错</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#🔍-补充：lax.switch-与-lax.select_n">🔍 补充：<code>lax.switch</code> 与 <code>lax.select_n</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#🔍-补充：cond-在-vmap-下会变成-select">🔍 补充：<code>cond</code> 在 <code>vmap</code> 下会变成 <code>select</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.6-高级掩码技术">1.6 高级掩码技术</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#课程代码：注意力分数的掩码">课程代码：注意力分数的掩码</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#🔍-补充：闭包捕获大数组的四个问题">🔍 补充：闭包捕获大数组的四个问题</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/02_performance/">进阶/02_JAX代码性能优化</a>　（必读 2 处 · 选读 6 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#🔍-补充">🔍 补充</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#为什么-v2/v3-更快">为什么 v2/v3 更快</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/03_distributed/">进阶/03_JAX分布式计算</a>　（必读 6 处 · 选读 11 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#🔍-补充：三种并行的内存账和通信账">🔍 补充：三种并行的内存账和通信账</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#设备数据驻留">设备数据驻留</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#🔍-补充：同一个-SPMD-程序的三种「视角」">🔍 补充：同一个 SPMD 程序的三种「视角」</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#其他集合操作">其他集合操作</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#🔍-补充：二维网格与-PartitionSpec-的组合">🔍 补充：二维网格与 <code>PartitionSpec</code> 的组合</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#🔍-补充：AxisType-——-Explicit-/-Auto-/-Manual">🔍 补充：<code>AxisType</code> —— Explicit / Auto / Manual</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶/04_进阶自动微分</a>　（必读 6 处 · 选读 9 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#🔍-补充：反向模式-=-线性化-+-转置">🔍 补充：反向模式 = 线性化 + 转置</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#🔍-补充：签名细节、residuals-与-nondiff_argnums">🔍 补充：签名细节、residuals 与 <code>nondiff_argnums</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#🔍-补充：用-jax.test_util.check_grads-验证自定义规则">🔍 补充：用 <code>jax.test_util.check_grads</code> 验证自定义规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#🔍-补充：JVP-规则必须关于切向量线性">🔍 补充：JVP 规则必须关于切向量线性</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#🔍-补充：各控制流原语的可微性一览（实测）">🔍 补充：各控制流原语的可微性一览（实测）</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#🔍-补充：常见「不可微」操作的实测梯度行为">🔍 补充：常见「不可微」操作的实测梯度行为</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/">进阶/05_互操作性与自定义操作</a>　（必读 1 处 · 选读 7 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#🔍-补充">🔍 补充</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶/06_大规模模型训练</a>　（必读 5 处 · 选读 8 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🔍-补充：每个参数到底要多少字节？激活又有多大？">🔍 补充：每个参数到底要多少字节？激活又有多大？</a></li>
+<li><a href='/teaching/jax/zh/advanced/06_large_scale_training/#🔍-补充：Flax-0.12-中-NNX-的几个"新规矩"'>🔍 补充：Flax 0.12 中 NNX 的几个"新规矩"</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🔍-补充：累积什么时候不等于大-batch？">🔍 补充：累积什么时候<strong>不等于</strong>大 batch？</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🔍-补充：用-lax.scan-堆叠层-+-检查点是大模型的标准结构">🔍 补充：用 <code>lax.scan</code> 堆叠层 + 检查点是大模型的标准结构</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#注意事项">注意事项</a></li>
+</ul>
+<h2>第四阶段：按需选学（进阶 07、09、11）</h2>
+<h3><a href="/teaching/jax/zh/advanced/09_export_deploy/">进阶/09_导出与部署</a>　（必读 6 处 · 选读 12 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2-jax.export：把计算图导出成可移植的程序">§2 <code>jax.export</code>：把计算图导出成可移植的程序</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.2-序列化到文件，在全新子进程中运行">§2.2 序列化到文件，在全新子进程中运行</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.3-形状多态：一次导出，适配任意-batch">§2.3 形状多态：一次导出，适配任意 batch</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.6-版本兼容性：三层版本号">§2.6 版本兼容性：三层版本号</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.2-CheckpointManager：多步保存与保留策略">§3.2 <code>CheckpointManager</code>：多步保存与保留策略</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">§3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/07_pallas/">进阶/07_Pallas自定义内核</a>　（必读 9 处 · 选读 17 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#§1-为什么需要-Pallas">§1 为什么需要 Pallas</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#§2-编程模型">§2 编程模型</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#2.2-grid、BlockSpec-与-pl.program_id">2.2 <code>grid</code>、<code>BlockSpec</code> 与 <code>pl.program_id</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#3.2-越界的块：读到的是「垃圾」，interpret-模式下是-NaN">3.2 越界的块：读到的是「垃圾」，interpret 模式下是 NaN</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#§4-进阶-kernel">§4 进阶 kernel</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#4.3-带掩码的边界处理">4.3 带掩码的边界处理</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#4.4-跨-grid-的归约">4.4 跨 grid 的归约</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#§6-GPU/TPU-上的注意事项">§6 GPU/TPU 上的注意事项</a></li>
+</ul>
+<h3><a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶/11_科学计算与可微分仿真</a>　（必读 11 处 · 选读 24 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#1-为什么用-JAX-做科学计算">1 为什么用 JAX 做科学计算</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#2-有限差分-Poisson-方程">2 有限差分 Poisson 方程</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#2.3-用-jax.scipy.sparse.linalg.cg-求解">2.3 用 <code>jax.scipy.sparse.linalg.cg</code> 求解</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#4-求解器的隐式微分">4 求解器的隐式微分</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#4.3-两种求导方式：实现与对拍">4.3 两种求导方式：实现与对拍</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#4.4-symmetric-与-transpose_solve：非对称算子的坑">4.4 <code>symmetric</code> 与 <code>transpose_solve</code>：非对称算子的坑</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#4.5-jax.scipy.sparse.linalg.cg-本身就是隐式微分">4.5 <code>jax.scipy.sparse.linalg.cg</code> 本身就是隐式微分</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#5-反问题：反演扩散系数-$k(x)$">5 反问题：反演扩散系数 $k(x)$</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#6-时间相关问题：热方程">6 时间相关问题：热方程</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#6.2-灵敏度：对物理参数和初始条件求梯度">6.2 灵敏度：对物理参数和初始条件求梯度</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#9.2-规则清单">9.2 规则清单</a></li>
+</ul>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

@@ -1,0 +1,268 @@
+---
+layout: single
+title: "进阶 · 总目录"
+permalink: /teaching/jax/zh/advanced/00_overview/
+author_profile: false
+share: false
+comments: false
+jax_lang: zh
+jax_alt: /teaching/jax/en/advanced/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "zh", alt: "/teaching/jax/en/advanced/00_overview/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← 教程目录</a><span class="jax-bar__part">进阶</span><span class="jax-bar__actions"><a class="jax-btn jax-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/jax/zh/advanced/00_overview.ipynb" target="_blank" rel="noopener">在 Colab 中打开</a><a class="jax-btn" href="/files/jax/zh/advanced/00_overview.ipynb" download>下载 .ipynb</a></span></nav><div class="jax-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=2fb5fa9c"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>第 1–6 章跟着 apxml.com 的课程 <a href="https://apxml.com/zh/courses/advanced-jax" rel="noopener" target="_blank">JAX 高级编程：性能、优化与规模化</a> 整理；第 7–11 章是补充章节，讲的是实际用 JAX 时很重要的几个主题，写法和前面各章一样。所有 notebook 都在 JAX 0.12.0.1 / Python 3.14 / CPU 上完整跑过。</p>
+<p><strong>先学什么</strong>：入门部分 <a href="/teaching/jax/zh/basics/00_overview/">00_目录与导读</a>，尤其是 <a href="/teaching/jax/zh/basics/02_jit/">02 JIT</a>、<a href="/teaching/jax/zh/basics/03_grad/">03 grad</a>、<a href="/teaching/jax/zh/basics/05_pmap/">05 并行</a> 和 <a href="/teaching/jax/zh/basics/07_practical_topics/">07 实战专题</a>。进阶各章会直接引用这些内容，不再重复讲。</p>
+<p><strong>阅读约定</strong>（和入门部分一样）</p>
+<ul>
+<li>正文代码都用 JAX 0.12 推荐的写法。已经过时的写法放在 <code># ❌ 旧写法</code> 单元里，后面紧跟 <code># ✅ 推荐写法</code>。</li>
+<li>需要特别留意的地方用 <code>&gt; ⚠️ 注意</code> 标出来，重要结论都配了 <code>assert</code>。</li>
+<li>讲解部分按课程要点用中文重新组织，每节开头附有课程原文链接；测验题是根据章节内容出的。</li>
+<li>做练习：在题目下面的「✍️ 作答区」写代码，运行「🧪 自检」检查；参考答案在每章最后的附录里。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0ab64443"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="章节索引">章节索引<a class="anchor-link" href="#章节索引">¶</a></h2><table>
+<thead>
+<tr>
+<th>章</th>
+<th>Notebook</th>
+<th>本章亮点</th>
+<th>更新说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/">01_高级变换与控制流</a></td>
+<td>scan 参数细节与 <code>associative_scan</code>；掩码技术与 <code>segment_*</code>；闭包与暂存（constvars）；综合实践：变长掩码 LSTM、RK4 ODE 积分器</td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#本章更新说明">22 条</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/">02_JAX代码性能优化</a></td>
+<td>在 CPU 上生成真实的 profiler trace；jaxpr → StableHLO → HLO 全链路；持久化编译缓存（跨进程命中实测）；用 HLO 定量分析融合（访存 3N 对 7N）；定位 CPU bug 的根因</td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#本章更新说明">19 条</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/">03_JAX分布式计算</a></td>
+<td>每个 pmap 示例都配现代写法；集合通信精确语义；Megatron MLP；FSDP 每设备内存 26144 B → 5956 B；<strong>本机 2 进程真实多主机演示</strong></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#本章更新说明">26 条</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">04_进阶自动微分</a></td>
+<td><code>linearize</code> + <code>linear_transpose</code>；<code>jet</code> 高阶 Taylor 展开；Jacobian 着色；隐函数定理与 custom_vjp；DEQ 隐式层、ODE 伴随</td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#本章更新说明">18 条</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/">05_互操作性与自定义操作</a></td>
+<td>三种 callback 的实测对比表；DLPack 零拷贝；自定义原语全套规则（jit/grad/vmap）；<strong>用 clang++ 编译 C++ 内核，经 <code>jax.ffi</code> 接入</strong></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#本章更新说明">29 条</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">06_大规模模型训练</a></td>
+<td>Flax NNX + Optax + Orbax；梯度累积的三种不等价情形；checkpoint 策略定量对比（Transformer 临时内存减少 84%）；bf16/fp16 与 loss scaling；张量并行、FSDP、Adafactor</td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#本章更新说明">19 条</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>补充章节</strong></p>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>Notebook</th>
+<th>内容</th>
+<th>建议先读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/">07_Pallas自定义内核</a></td>
+<td>Pallas 编程模型（Ref、grid、BlockSpec）；CPU 上用 interpret 模式验证正确性；分块 matmul、softmax、LayerNorm、掩码；配合 custom_vjp 求导；交叉 lowering 到 TPU 检查块形状规则</td>
+<td>第 2 章（融合边界）、第 5 章（自定义原语 / FFI）</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/">08_调试工具链</a></td>
+<td>按「症状 → 工具」组织的排错手册：debug.print / callback、jaxpr 与 HLO、debug_nans 与 checkify、各种 Tracer 错误、编译诊断、内存排查；综合演练：修复带 3 个隐藏 bug 的训练脚本</td>
+<td>入门 02、07，第 2 章</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/">09_导出与部署</a></td>
+<td>参数用 Orbax、程序用 <code>jax.export</code>；形状多态、多平台、<code>vjp_order</code>、版本兼容性；全新子进程只加载导出文件和参数完成推理</td>
+<td>第 2 章（编译缓存）、第 6 章（Orbax）</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/">10_随机数与分片</a></td>
+<td>类型化 key 与原始 key；6 种 PRNG 实现；<code>jax_threefry_partitionable</code> 对分片生成和跨版本复现的影响；key 管理模式与常见陷阱</td>
+<td>入门 01、07，第 3 章</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/">11_科学计算与可微分仿真</a></td>
+<td>float64；无矩阵 Poisson 求解（验证二阶收敛）；BCOO 稀疏矩阵；对求解器做隐式微分（内存约省 290 倍）；系数反问题；热方程灵敏度分析；Winslow 网格优化，翻转单元从 23 个降到 0</td>
+<td>第 1 章（scan / ODE）、第 4 章（隐函数定理）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>补充章节的建议顺序</strong>：08 调试工具链（最常用，学完入门就可以看）→ 10 随机数（也解释了入门第 1 章示例输出为什么复现不出来）→ 09 导出与部署 → 07 Pallas（需要手写高性能内核时）→ 11 科学计算（做数值仿真或网格方向时最有价值）。</p>
+<blockquote>
+<p>第 3、6、10 章开头会设置 <code>XLA_FLAGS</code> 来模拟 8 个设备，所以<strong>要重启内核，从第一格开始运行</strong>。第 5 章需要本机装有 C++ 编译器（macOS 自带 clang++ 即可）。第 9 章的序列化需要 <code>flatbuffers</code>（已写入 requirements.txt）。第 11 章全程使用 float64。</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=ef209506"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="环境自检">环境自检<a class="anchor-link" href="#环境自检">¶</a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=637dfe3e">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">shutil</span><span class="o">,</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python :"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"JAX    :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"optax"</span><span class="p">,</span> <span class="s2">"flax"</span><span class="p">,</span> <span class="s2">"orbax.checkpoint"</span><span class="p">,</span> <span class="s2">"flatbuffers"</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7s</span><span class="si">}</span><span class="s2">:"</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"__version__"</span><span class="p">,</span> <span class="s2">"已安装"</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7s</span><span class="si">}</span><span class="s2">: 未安装（第 6、9 章需要）"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"clang++:"</span><span class="p">,</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="s2">"clang++"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="s2">"c++"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"未找到（第 5 章 C++ FFI 需要）"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"设备   :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python : 3.14.7
+JAX    : 0.12.0.1
+optax  : 0.2.9
+flax   : 0.12.12
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>orbax.checkpoint: 0.12.10
+flatbuffers: 25.12.19
+clang++: /usr/bin/clang++
+设备   : [CpuDevice(id=0)]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=85a34952"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="进阶各章要点">进阶各章要点<a class="anchor-link" href="#进阶各章要点">¶</a></h2><p><strong>1. 已经删除或过时的 API</strong>（以 0.12 为准）</p>
+<table>
+<thead>
+<tr>
+<th>旧写法</th>
+<th>在 0.12 里会怎样</th>
+<th>现在的写法</th>
+<th>章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jax.experimental.host_callback</code></td>
+<td>模块已删除</td>
+<td><code>jax.debug.callback</code> / <code>jax.experimental.io_callback</code> / <code>jax.pure_callback</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.dlpack.to_dlpack</code>、裸 DLPack 胶囊</td>
+<td>已移除 / TypeError</td>
+<td>直接 <code>jax.dlpack.from_dlpack(obj)</code>、<code>np.from_dlpack(x)</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.core.Primitive</code></td>
+<td>不存在</td>
+<td><code>jax.extend.core.Primitive</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>xla_client.register_translation</code>、<code>CustomCall</code></td>
+<td>不可用</td>
+<td><code>mlir.register_lowering</code>；C++ 接入用 XLA FFI（<code>jax.ffi</code>）</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>pure_callback(..., vectorized=True)</code></td>
+<td>参数被当作 kwargs 传给回调</td>
+<td><code>vmap_method="sequential"</code> / <code>"expand_dims"</code> 等</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>device_put_replicated</code> / <code>device_put_sharded</code></td>
+<td>AttributeError</td>
+<td><code>jax.device_put(x, NamedSharding(mesh, P(...)))</code></td>
+<td>3, 6</td>
+</tr>
+<tr>
+<td>嵌套 pmap、<code>jax.experimental.maps</code></td>
+<td>报错 / 已删除</td>
+<td>二维 <code>jax.make_mesh</code> + <code>jax.shard_map</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Haiku、Flax Linen</td>
+<td>Haiku 进入维护模式；Linen 是旧 API</td>
+<td>Flax NNX（<code>.value</code> 已弃用，改用 <code>var[...]</code>）</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. 容易想错的几点</strong></p>
+<ul>
+<li><code>while_loop</code> 只支持前向求导，反向模式（<code>grad</code>）会报错（第 1、4 章）。</li>
+<li>不能直接对 <code>pure_callback</code> 求 <code>grad</code>，要用 custom_jvp/vjp 补上导数（第 5 章）。</li>
+<li>闭包捕获的常量变了，jit 不会重新编译，而是继续用旧值（第 1 章）。</li>
+<li>给整个模型套一个检查点，峰值内存一点都不降；要逐层做检查点才有用（第 6 章）。</li>
+<li>混合精度下，对 fp32 参数求导得到的梯度是 fp32，不是 bf16（第 6 章）。</li>
+<li>Optax 本身不管分片，优化器状态放在哪儿跟着参数走（第 6 章）。</li>
+<li><code>pmean</code> 和 <code>psum/N</code> 编译出来是一样的，没有谁更快（第 3 章）。</li>
+</ul>
+<p>每章最后的「本章更新说明」里有完整列表，共 133 条。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=c3c8f561"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="后续学习路线">后续学习路线<a class="anchor-link" href="#后续学习路线">¶</a></h2><ul>
+<li><strong>训练基础设施</strong>：Grain（数据加载）、参考实现 MaxText。</li>
+<li><strong>自定义内核进阶</strong>：在真实 GPU/TPU 上运行第 7 章的 Pallas 内核（见 GPU 验证指南）。</li>
+<li><strong>规模化理论</strong>：官方 <a href="https://jax-ml.github.io/scaling-book/" rel="noopener" target="_blank">How to Scale Your Model</a>。</li>
+</ul>
+</div>
+</div>
+</div>
+</div><nav class="jax-pager"><a class="jax-pager__prev" href="/teaching/jax/zh/basics/07_practical_topics/"><small>上一章</small>第 7 章　实战专题</a><a class="jax-pager__next" href="/teaching/jax/zh/advanced/01_transformations_control_flow/"><small>下一章</small>第 1 章　高级变换与控制流</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

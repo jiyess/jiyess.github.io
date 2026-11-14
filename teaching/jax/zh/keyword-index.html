@@ -1,0 +1,1966 @@
+---
+layout: single
+title: "关键词索引"
+permalink: /teaching/jax/zh/keyword-index/
+author_profile: false
+share: false
+comments: false
+jax_lang: zh
+jax_alt: /teaching/jax/en/keyword-index/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "zh", alt: "/teaching/jax/en/keyword-index/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← 教程目录</a></nav><div class="jax-nb jax-doc">
+<h2>概念索引</h2>
+<p>每个概念列出相关度最高的小节（标题命中优先），最多 8 处。</p>
+<h3>追踪与 jaxpr</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.3-JIT-工作原理：追踪与编译">入门 02_JIT编译 › 2.3 JIT 工作原理：追踪与编译</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#4.6-UnexpectedTracerError：tracer-泄漏">进阶 08_调试工具链 › 4.6 <code>UnexpectedTracerError</code>：tracer 泄漏</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.3-自动微分的工作方式：反向模式">入门 03_自动微分grad › 3.3 自动微分的工作方式：反向模式</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.7-了解闭包和-JAX-暂存">进阶 01_高级变换与控制流 › 1.7 了解闭包和 JAX 暂存</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.6-jit-的常见问题">入门 02_JIT编译 › 2.6 <code>jit</code> 的常见问题</a></li>
+</ul>
+<h3>重新编译与编译缓存</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.5-避免重复编译">进阶 02_JAX代码性能优化 › 2.5 避免重复编译</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.3-JIT-工作原理：追踪与编译">入门 02_JIT编译 › 2.3 JIT 工作原理：追踪与编译</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.5-静态值与跟踪值">入门 02_JIT编译 › 2.5 静态值与跟踪值</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#1.1-问题动机">入门 07_实战专题 › 1.1 问题动机</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#★.4-训练：编译预算-=-1">入门 07_实战专题 › ★.4 训练：编译预算 = 1</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#练习-1：给服务函数写编译预算测试">入门 07_实战专题 › 练习 1：给服务函数写编译预算测试</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#练习-3：重新编译侦探">入门 02_JIT编译 › 练习 3：重新编译侦探</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#1.6-编译预算工具">入门 07_实战专题 › 1.6 编译预算工具</a></li>
+</ul>
+<h3>静态参数与弱类型</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.5-静态值与跟踪值">入门 02_JIT编译 › 2.5 静态值与跟踪值</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#1.5-✅-治理手段">入门 07_实战专题 › 1.5 ✅ 治理手段</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.5-避免重复编译">进阶 02_JAX代码性能优化 › 2.5 避免重复编译</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.3-JIT-工作原理：追踪与编译">入门 02_JIT编译 › 2.3 JIT 工作原理：追踪与编译</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.7-动手实践：应用-jit">入门 02_JIT编译 › 2.7 动手实践：应用 <code>jit</code></a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.8-实践：实现有状态函数">入门 06_状态管理 › 6.8 实践：实现有状态函数</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.5-示例：有状态计数器">入门 06_状态管理 › 6.5 示例：有状态计数器</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.6-例子：简单的优化器状态">入门 06_状态管理 › 6.6 例子：简单的优化器状态</a></li>
+</ul>
+<h3>控制流（cond / scan / while）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.4-使用-lax.while_loop-进行循环">进阶 01_高级变换与控制流 › 1.4 使用 lax.while_loop 进行循环</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.8-通过控制流原语求导">进阶 04_进阶自动微分 › 4.8 通过控制流原语求导</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.7-求导与控制流">入门 03_自动微分grad › 3.7 求导与控制流</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.3-使用-lax.cond-进行条件执行">进阶 01_高级变换与控制流 › 1.3 使用 lax.cond 进行条件执行</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#🏋️-补充练习（含参考答案）">入门 06_状态管理 › 🏋️ 补充练习（含参考答案）</a></li>
+</ul>
+<h3>掩码与变长序列</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.6-高级掩码技术">进阶 01_高级变换与控制流 › 1.6 高级掩码技术</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#1.5-✅-治理手段">入门 07_实战专题 › 1.5 ✅ 治理手段</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.6-jit-的常见问题">入门 02_JIT编译 › 2.6 <code>jit</code> 的常见问题</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.8-实践：实现复杂的循环逻辑">进阶 01_高级变换与控制流 › 1.8 实践：实现复杂的循环逻辑</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#4.3-带掩码的边界处理">进阶 07_Pallas自定义内核 › 4.3 带掩码的边界处理</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#练习-6：冻结部分层-+-捐赠状态的训练-step">入门 07_实战专题 › 练习 6：冻结部分层 + 捐赠状态的训练 step</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">入门 07_实战专题 › 2.3 logsumexp / softmax / log_softmax 的稳定写法</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#4.5-布尔掩码索引、形状和切片里的-tracer">进阶 08_调试工具链 › 4.5 布尔掩码索引、形状和切片里的 tracer</a></li>
+</ul>
+<h3>NaN 与数值稳定</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.4-用-jax_debug_nans-定位-NaN（0.12-实测行为）">入门 07_实战专题 › 2.4 用 <code>jax_debug_nans</code> 定位 NaN（0.12 实测行为）</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">进阶 08_调试工具链 › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.1-问题动机">入门 07_实战专题 › 2.1 问题动机</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">入门 07_实战专题 › 2.3 logsumexp / softmax / log_softmax 的稳定写法</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#7.4-势垒函数的数值稳定写法：双-where">进阶 11_科学计算与可微分仿真 › 7.4 势垒函数的数值稳定写法：双 where</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#9.1-症状-1：NaN-——-定位">进阶 08_调试工具链 › 9.1 症状 1：NaN —— 定位</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#练习-4：自动定位第一个-NaN">进阶 08_调试工具链 › 练习 4：自动定位第一个 NaN</a></li>
+</ul>
+<h3>自动微分模式（jvp / vjp）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.3-自动微分的工作方式：反向模式">入门 03_自动微分grad › 3.3 自动微分的工作方式：反向模式</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.7-jax.custom_jvp-自定义求导规则">进阶 04_进阶自动微分 › 4.7 jax.custom_jvp 自定义求导规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.3-向量-雅可比积-(VJPs)-与-jax.vjp">进阶 04_进阶自动微分 › 4.3 向量-雅可比积 (VJPs) 与 jax.vjp</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#3.3-计时实验：扫描输入/输出维度">入门 07_实战专题 › 3.3 计时实验：扫描输入/输出维度</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.1-前向和反向模式自动微分回顾">进阶 04_进阶自动微分 › 4.1 前向和反向模式自动微分回顾</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">进阶 07_Pallas自定义内核 › 5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.9-制定自定义原语的求导规则">进阶 05_互操作性与自定义操作 › 5.9 制定自定义原语的求导规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.5-导出可求导的函数：vjp_order">进阶 09_导出与部署 › §2.5 导出可求导的函数：<code>vjp_order</code></a></li>
+</ul>
+<h3>Jacobian / Hessian</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.5-计算完整的雅可比矩阵和海森矩阵">进阶 04_进阶自动微分 › 4.5 计算完整的雅可比矩阵和海森矩阵</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.3-自动微分的工作方式：反向模式">入门 03_自动微分grad › 3.3 自动微分的工作方式：反向模式</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#3.3-计时实验：扫描输入/输出维度">入门 07_实战专题 › 3.3 计时实验：扫描输入/输出维度</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.5-高阶导数（grad-的-grad）">入门 03_自动微分grad › 3.5 高阶导数（<code>grad</code> 的 <code>grad</code>）</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#练习-4：用-jacfwd-验证角点-Jacobian">进阶 11_科学计算与可微分仿真 › 练习 4：用 <code>jacfwd</code> 验证角点 Jacobian</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#3.5-Hessian-向量积（HVP）的三种实现">入门 07_实战专题 › 3.5 Hessian-向量积（HVP）的三种实现</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#补充练习">入门 03_自动微分grad › 补充练习</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.2-雅可比向量积-(JVPs)-与-jax.jvp">进阶 04_进阶自动微分 › 4.2 雅可比向量积 (JVPs) 与 jax.jvp</a></li>
+</ul>
+<h3>自定义求导（custom_jvp / custom_vjp）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.6-使用-jax.custom_vjp-的自定义微分规则">进阶 04_进阶自动微分 › 4.6 使用 jax.custom_vjp 的自定义微分规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.7-jax.custom_jvp-自定义求导规则">进阶 04_进阶自动微分 › 4.7 jax.custom_jvp 自定义求导规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.9-处理不可微分函数">进阶 04_进阶自动微分 › 4.9 处理不可微分函数</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">进阶 07_Pallas自定义内核 › 5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.10-实践：实现自定义梯度">进阶 04_进阶自动微分 › 4.10 实践：实现自定义梯度</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#补充练习-D：在-0-处安全的向量范数（custom_jvp）">进阶 04_进阶自动微分 › 补充练习 D：在 0 处安全的向量范数（<code>custom_jvp</code>）</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.5-用-custom_jvp-修复梯度">入门 07_实战专题 › 2.5 用 <code>custom_jvp</code> 修复梯度</a></li>
+</ul>
+<h3>逐样本梯度</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.8-动手实践：函数向量化">入门 04_自动向量化vmap › 4.8 动手实践：函数向量化</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#4.2-vmap(grad)-与循环实现对拍">入门 07_实战专题 › 4.2 <code>vmap(grad)</code> 与循环实现对拍</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#4.5-DP-SGD：裁剪-+-加噪的完整实现">入门 07_实战专题 › 4.5 DP-SGD：裁剪 + 加噪的完整实现</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#★.6-逐样本梯度：找出-top-5「难样本」">入门 07_实战专题 › ★.6 逐样本梯度：找出 top-5「难样本」</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#练习-4：用逐样本梯度找出标签错误的样本">入门 07_实战专题 › 练习 4：用逐样本梯度找出标签错误的样本</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#4.4-内存：$B-\times-P$，以及分块计算">入门 07_实战专题 › 4.4 内存：$B \times P$，以及分块计算</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#学习目标">入门 07_实战专题 › 学习目标</a></li>
+</ul>
+<h3>向量化 vmap</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.8-动手实践：函数向量化">入门 04_自动向量化vmap › 4.8 动手实践：函数向量化</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.1-核心转换回顾：jit,-grad,-vmap">进阶 01_高级变换与控制流 › 1.1 核心转换回顾：jit, grad, vmap</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.5-嵌套-vmap">入门 04_自动向量化vmap › 4.5 嵌套 <code>vmap</code></a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.1-向量化的原理">入门 04_自动向量化vmap › 4.1 向量化的原理</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.3-对特定参数进行映射（in_axes，out_axes）">入门 04_自动向量化vmap › 4.3 对特定参数进行映射（<code>in_axes</code>，<code>out_axes</code>）</a></li>
+</ul>
+<h3>多设备与分片</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.4-设备网格与轴名称">入门 05_多设备并行pmap › 5.4 设备网格与轴名称</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#⚠️-专题：shard_map-中梯度变成-N-倍（pmap-→-shard_map-迁移头号陷阱）">入门 05_多设备并行pmap › ⚠️ 专题：shard_map 中梯度变成 N 倍（pmap → shard_map 迁移头号陷阱）</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.7-含分片、shard_map、pmap-的函数怎么导出">进阶 09_导出与部署 › §2.7 含分片、<code>shard_map</code>、<code>pmap</code> 的函数怎么导出</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.2-介绍-jax.pmap">入门 05_多设备并行pmap › 5.2 介绍 <code>jax.pmap</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#动手练习">进阶 03_JAX分布式计算 › 动手练习</a></li>
+</ul>
+<h3>pmap 与集合通信</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.5-集合通信原语-(psum,-pmean-等)">进阶 03_JAX分布式计算 › 3.5 集合通信原语 (psum, pmean 等)</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.2-介绍-jax.pmap">入门 05_多设备并行pmap › 5.2 介绍 <code>jax.pmap</code></a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.6-将-pmap-与其他变换结合使用">入门 05_多设备并行pmap › 5.6 将 pmap 与其他变换结合使用</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#⚠️-专题：shard_map-中梯度变成-N-倍（pmap-→-shard_map-迁移头号陷阱）">入门 05_多设备并行pmap › ⚠️ 专题：shard_map 中梯度变成 N 倍（pmap → shard_map 迁移头号陷阱）</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.8-动手实践：并行计算">入门 05_多设备并行pmap › 5.8 动手实践：并行计算</a></li>
+</ul>
+<h3>模型并行（FSDP / 张量并行）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.1-并行处理原理介绍">进阶 03_JAX分布式计算 › 3.1 并行处理原理介绍</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#动手练习">进阶 03_JAX分布式计算 › 动手练习</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.5-集合通信原语-(psum,-pmean-等)">进阶 03_JAX分布式计算 › 3.5 集合通信原语 (psum, pmean 等)</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.8-动手实践：并行计算">入门 05_多设备并行pmap › 5.8 动手实践：并行计算</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.1-大型模型训练中的挑战概述">进阶 06_大规模模型训练 › 6.1 大型模型训练中的挑战概述</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></li>
+</ul>
+<h3>多主机</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.8-多主机编程简介">进阶 03_JAX分布式计算 › 3.8 多主机编程简介</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5.6-多进程：为每个进程派生-key">进阶 10_随机数与分片 › 5.6 多进程：为每个进程派生 key</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🧭-后续学习路线">进阶 06_大规模模型训练 › 🧭 后续学习路线</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.8-动手实践：并行计算">入门 05_多设备并行pmap › 5.8 动手实践：并行计算</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.7-含分片、shard_map、pmap-的函数怎么导出">进阶 09_导出与部署 › §2.7 含分片、<code>shard_map</code>、<code>pmap</code> 的函数怎么导出</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#练习">进阶 10_随机数与分片 › 练习</a></li>
+</ul>
+<h3>PyTree</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#7.2-旧-→-新迁移表（0.12-实测）">入门 07_实战专题 › 7.2 旧 → 新迁移表（0.12 实测）</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.6-例子：简单的优化器状态">入门 06_状态管理 › 6.6 例子：简单的优化器状态</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.2-精通-lax.scan-处理序列操作">进阶 01_高级变换与控制流 › 1.2 精通 lax.scan 处理序列操作</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.3-对特定参数进行映射（in_axes，out_axes）">入门 04_自动向量化vmap › 4.3 对特定参数进行映射（<code>in_axes</code>，<code>out_axes</code>）</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.3-将数据映射到设备（in_axes、out_axes）">入门 05_多设备并行pmap › 5.3 将数据映射到设备（<code>in_axes</code>、<code>out_axes</code>）</a></li>
+</ul>
+<h3>随机数与 key</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#3　PRNG-算法：threefry、philox、rbg、unsafe_rbg">进阶 10_随机数与分片 › 3　PRNG 算法：threefry、philox、rbg、unsafe_rbg</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#练习">进阶 10_随机数与分片 › 练习</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#4.1-默认值">进阶 10_随机数与分片 › 4.1 默认值</a></li>
+<li><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.5-示例：有状态计数器">入门 06_状态管理 › 6.5 示例：有状态计数器</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#4.5-「随机数不保证跨版本一致」，以及第-1-章的-10.81">进阶 10_随机数与分片 › 4.5 「随机数不保证跨版本一致」，以及第 1 章的 10.81</a></li>
+</ul>
+<h3>状态管理与优化器</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.6-例子：简单的优化器状态">入门 06_状态管理 › 6.6 例子：简单的优化器状态</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#5.2-原理：GradientTransformation-与各个组件">入门 07_实战专题 › 5.2 原理：<code>GradientTransformation</code> 与各个组件</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.5-梯度累积">进阶 06_大规模模型训练 › 6.5 梯度累积</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#5.2-用-Optax-的-L-BFGS-优化">进阶 11_科学计算与可微分仿真 › 5.2 用 Optax 的 L-BFGS 优化</a></li>
+</ul>
+<h3>梯度检查点（remat）</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.10-实践：实现梯度检查点">进阶 06_大规模模型训练 › 6.10 实践：实现梯度检查点</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.8-通过控制流原语求导">进阶 04_进阶自动微分 › 4.8 通过控制流原语求导</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#6.3-长时间积分的内存：checkpoint-与-$O(\sqrt{T})$-分段">进阶 11_科学计算与可微分仿真 › 6.3 长时间积分的内存：<code>checkpoint</code> 与 $O(\sqrt{T})$ 分段</a></li>
+<li><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.5-结合控制流与变换">进阶 01_高级变换与控制流 › 1.5 结合控制流与变换</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🧭-后续学习路线">进阶 06_大规模模型训练 › 🧭 后续学习路线</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></li>
+</ul>
+<h3>梯度累积</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.5-梯度累积">进阶 06_大规模模型训练 › 6.5 梯度累积</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.1-并行处理原理介绍">进阶 03_JAX分布式计算 › 3.1 并行处理原理介绍</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#✍️-动手练习">进阶 06_大规模模型训练 › ✍️ 动手练习</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.6-例子：简单的优化器状态">入门 06_状态管理 › 6.6 例子：简单的优化器状态</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></li>
+</ul>
+<h3>混合精度</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#4.1′-用-scratch-累加器：bf16-输入、float32-累加">进阶 07_Pallas自定义内核 › 4.1′ 用 scratch 累加器：bf16 输入、float32 累加</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.1-大型模型训练中的挑战概述">进阶 06_大规模模型训练 › 6.1 大型模型训练中的挑战概述</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#✍️-动手练习">进阶 06_大规模模型训练 › ✍️ 动手练习</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.1-并行处理原理介绍">进阶 03_JAX分布式计算 › 3.1 并行处理原理介绍</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#6.2-compiler_params：后端专属参数">进阶 07_Pallas自定义内核 › 6.2 <code>compiler_params</code>：后端专属参数</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#6.3-调优思路：块大小、算术强度与-VMEM-预算">进阶 07_Pallas自定义内核 › 6.3 调优思路：块大小、算术强度与 VMEM 预算</a></li>
+</ul>
+<h3>内存与 donate</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/06_state/#6.6-例子：简单的优化器状态">入门 06_状态管理 › 6.6 例子：简单的优化器状态</a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#6.2-原理：输入-输出别名（aliasing）">入门 07_实战专题 › 6.2 原理：输入-输出别名（aliasing）</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#7.1-memory_analysis()：运行之前就知道要多少内存">进阶 08_调试工具链 › 7.1 <code>memory_analysis()</code>：运行之前就知道要多少内存</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.4-内存布局及其对性能的影响">进阶 02_JAX代码性能优化 › 2.4 内存布局及其对性能的影响</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#6.5-❌-常见错误与实测">入门 07_实战专题 › 6.5 ❌ 常见错误与实测</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.1-大型模型训练中的挑战概述">进阶 06_大规模模型训练 › 6.1 大型模型训练中的挑战概述</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></li>
+</ul>
+<h3>性能分析与融合</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.3-XLA-编译的作用">进阶 02_JAX代码性能优化 › 2.3 XLA 编译的作用</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.6-算子合并与操作优化">进阶 02_JAX代码性能优化 › 2.6 算子合并与操作优化</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.1-速度提升：为何需要编译？">入门 02_JIT编译 › 2.1 速度提升：为何需要编译？</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#1.3-三条「自定义操作」路线的对照">进阶 07_Pallas自定义内核 › 1.3 三条「自定义操作」路线的对照</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§4.1-StableHLO-文本-/-字节码-→-C++-运行时（IREE、PJRT）">进阶 09_导出与部署 › §4.1 StableHLO 文本 / 字节码 → C++ 运行时（IREE、PJRT）</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.8-实践：优化数值计算——两两距离矩阵">进阶 02_JAX代码性能优化 › 2.8 实践：优化数值计算——两两距离矩阵</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.7-异步调度">进阶 02_JAX代码性能优化 › 2.7 异步调度</a></li>
+</ul>
+<h3>调试工具</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.6-jit-的常见问题">入门 02_JIT编译 › 2.6 <code>jit</code> 的常见问题</a></li>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1.4-jax.disable_jit()：既是调试手段，也是二分工具">进阶 08_调试工具链 › 1.4 <code>jax.disable_jit()</code>：既是调试手段，也是二分工具</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1.1-jax.debug.print">进阶 08_调试工具链 › 1.1 <code>jax.debug.print</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1.3-jax.debug.breakpoint">进阶 08_调试工具链 › 1.3 <code>jax.debug.breakpoint</code></a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a></li>
+</ul>
+<h3>回调与外部代码</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.4-使用-jax.pure_callback-进行无副作用调用">进阶 05_互操作性与自定义操作 › 5.4 使用 jax.pure_callback 进行无副作用调用</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.10-实践：整合-C++-函数">进阶 05_互操作性与自定义操作 › 5.10 实践：整合 C++ 函数</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1.2-jax.debug.callback">进阶 08_调试工具链 › 1.2 <code>jax.debug.callback</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§4.4-用-pure_callback-把模型包成服务函数：取舍">进阶 09_导出与部署 › §4.4 用 <code>pure_callback</code> 把模型包成服务函数：取舍</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#1.1-jax.debug.print">进阶 08_调试工具链 › 1.1 <code>jax.debug.print</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.7-jax.custom_jvp-自定义求导规则">进阶 04_进阶自动微分 › 4.7 jax.custom_jvp 自定义求导规则</a></li>
+</ul>
+<h3>自定义原语与 FFI</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.10-实践：整合-C++-函数">进阶 05_互操作性与自定义操作 › 5.10 实践：整合 C++ 函数</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.5-JAX-原语简介">进阶 05_互操作性与自定义操作 › 5.5 JAX 原语简介</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.6-定义自定义原语">进阶 05_互操作性与自定义操作 › 5.6 定义自定义原语</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.9-制定自定义原语的求导规则">进阶 05_互操作性与自定义操作 › 5.9 制定自定义原语的求导规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.8-为后端实现转换规则">进阶 05_互操作性与自定义操作 › 5.8 为后端实现转换规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.8-通过控制流原语求导">进阶 04_进阶自动微分 › 4.8 通过控制流原语求导</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></li>
+</ul>
+<h3>DLPack 与零拷贝</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.2-使用-DLPack-实现零拷贝数据共享">进阶 05_互操作性与自定义操作 › 5.2 使用 DLPack 实现零拷贝数据共享</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></li>
+<li><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.1-JAX-与-NumPy-的集成">进阶 05_互操作性与自定义操作 › 5.1 JAX 与 NumPy 的集成</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#6.5-❌-常见错误与实测">入门 07_实战专题 › 6.5 ❌ 常见错误与实测</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#💡-实战规则">入门 07_实战专题 › 💡 实战规则</a></li>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.4-内存布局及其对性能的影响">进阶 02_JAX代码性能优化 › 2.4 内存布局及其对性能的影响</a></li>
+</ul>
+<h3>Pallas 内核</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#1.3-三条「自定义操作」路线的对照">进阶 07_Pallas自定义内核 › 1.3 三条「自定义操作」路线的对照</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">进阶 07_Pallas自定义内核 › 5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#与已学章节的关系">进阶 07_Pallas自定义内核 › 与已学章节的关系</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#§0-探针：确认-0.12-的-Pallas-API">进阶 07_Pallas自定义内核 › §0 探针：确认 0.12 的 Pallas API</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#2.2-grid、BlockSpec-与-pl.program_id">进阶 07_Pallas自定义内核 › 2.2 <code>grid</code>、<code>BlockSpec</code> 与 <code>pl.program_id</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#6.3-调优思路：块大小、算术强度与-VMEM-预算">进阶 07_Pallas自定义内核 › 6.3 调优思路：块大小、算术强度与 VMEM 预算</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.6-版本兼容性：三层版本号">进阶 09_导出与部署 › §2.6 版本兼容性：三层版本号</a></li>
+<li><a href="/teaching/jax/zh/advanced/07_pallas/#2.1-kernel、Ref-与-out_shape">进阶 07_Pallas自定义内核 › 2.1 kernel、Ref 与 <code>out_shape</code></a></li>
+</ul>
+<h3>导出与部署</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§5-综合实践：训练-→-checkpoint-→-导出-→-全新子进程独立推理">进阶 09_导出与部署 › §5 综合实践：训练 → checkpoint → 导出 → 全新子进程独立推理</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.3-形状多态：一次导出，适配任意-batch">进阶 09_导出与部署 › §2.3 形状多态：一次导出，适配任意 batch</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.6-版本兼容性：三层版本号">进阶 09_导出与部署 › §2.6 版本兼容性：三层版本号</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.1-基本用法：Exported-对象里有什么">进阶 09_导出与部署 › §2.1 基本用法：<code>Exported</code> 对象里有什么</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.7-含分片、shard_map、pmap-的函数怎么导出">进阶 09_导出与部署 › §2.7 含分片、<code>shard_map</code>、<code>pmap</code> 的函数怎么导出</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.5-导出可求导的函数：vjp_order">进阶 09_导出与部署 › §2.5 导出可求导的函数：<code>vjp_order</code></a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§4.4-用-pure_callback-把模型包成服务函数：取舍">进阶 09_导出与部署 › §4.4 用 <code>pure_callback</code> 把模型包成服务函数：取舍</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.2-序列化到文件，在全新子进程中运行">进阶 09_导出与部署 › §2.2 序列化到文件，在全新子进程中运行</a></li>
+</ul>
+<h3>Flax NNX</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a></li>
+<li><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></li>
+<li><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a></li>
+<li><a href="/teaching/jax/zh/advanced/10_random_sharding/#5.7-dropout-的-key-管理，以及-Flax-nnx.Rngs-的设计">进阶 10_随机数与分片 › 5.7 dropout 的 key 管理，以及 Flax <code>nnx.Rngs</code> 的设计</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></li>
+<li><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></li>
+</ul>
+<h3>科学计算与 PDE</h3>
+<ul>
+<li><a href="/teaching/jax/zh/basics/05_pmap/#5.4-设备网格与轴名称">入门 05_多设备并行pmap › 5.4 设备网格与轴名称</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#7.3-两种平滑能量">进阶 11_科学计算与可微分仿真 › 7.3 两种平滑能量</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.1-用三元组组装五点差分矩阵，与-SciPy-CSR-对拍">进阶 11_科学计算与可微分仿真 › 3.1 用三元组组装五点差分矩阵，与 SciPy CSR 对拍</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.3-BCOO-+-CG，以及稀疏直接求解器的现状">进阶 11_科学计算与可微分仿真 › 3.3 BCOO + CG，以及稀疏直接求解器的现状</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.2-sparse.sparsify：让「稠密写法」的函数接受稀疏矩阵">进阶 11_科学计算与可微分仿真 › 3.2 <code>sparse.sparsify</code>：让「稠密写法」的函数接受稀疏矩阵</a></li>
+<li><a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#2.2-无矩阵（matrix-free）算子">进阶 11_科学计算与可微分仿真 › 2.2 无矩阵（matrix-free）算子</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#7.5-Winslow-优化：从翻转的-TFI-网格出发">进阶 11_科学计算与可微分仿真 › 7.5 Winslow 优化：从翻转的 TFI 网格出发</a></li>
+</ul>
+<h3>本环境已知问题</h3>
+<ul>
+<li><a href="/teaching/jax/zh/advanced/02_performance/#2.3-XLA-编译的作用">进阶 02_JAX代码性能优化 › 2.3 XLA 编译的作用</a></li>
+<li><a href="/teaching/jax/zh/advanced/11_scientific_computing/#9.1-先实测：闭包常量-bug-在-float64-下是否存在">进阶 11_科学计算与可微分仿真 › 9.1 先实测：闭包常量 bug 在 float64 下是否存在</a></li>
+<li><a href="/teaching/jax/zh/basics/03_grad/#3.3-自动微分的工作方式：反向模式">入门 03_自动微分grad › 3.3 自动微分的工作方式：反向模式</a></li>
+<li><a href="/teaching/jax/zh/basics/02_jit/#2.6-jit-的常见问题">入门 02_JIT编译 › 2.6 <code>jit</code> 的常见问题</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#0　公共设置">入门 07_实战专题 › 0　公共设置</a></li>
+<li><a href="/teaching/jax/zh/basics/07_practical_topics/#2.4-用-jax_debug_nans-定位-NaN（0.12-实测行为）">入门 07_实战专题 › 2.4 用 <code>jax_debug_nans</code> 定位 NaN（0.12 实测行为）</a></li>
+<li><a href="/teaching/jax/zh/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">进阶 08_调试工具链 › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></li>
+<li><a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a></li>
+</ul>
+<h2>API 索引</h2>
+<p>按命名空间分组；每个 API 列出讲到它的 notebook（最多 6 个，链接到首次出现的小节）。</p>
+<h3><code>jax.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jax.Array</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.7-动手实践：应用-jit">入门 02_JIT编译 › 2.7 动手实践：应用 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.2-介绍-jax.pmap">入门 05_多设备并行pmap › 5.2 介绍 <code>jax.pmap</code></a>；<a href="/teaching/jax/zh/basics/06_state/#🧭-全课程总结与后续学习路线">入门 06_状态管理 › 🧭 全课程总结与后续学习路线</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.7-了解闭包和-JAX-暂存">进阶 01_高级变换与控制流 › 1.7 了解闭包和 JAX 暂存</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.4-内存布局及其对性能的影响">进阶 02_JAX代码性能优化 › 2.4 内存布局及其对性能的影响</a></td>
+</tr>
+<tr>
+<td><code>jax.Array.__repr__</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.7-异步调度">进阶 02_JAX代码性能优化 › 2.7 异步调度</a></td>
+</tr>
+<tr>
+<td><code>jax.ShapeDtypeStruct</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#1.5-✅-治理手段">入门 07_实战专题 › 1.5 ✅ 治理手段</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.4-使用-jax.pure_callback-进行无副作用调用">进阶 05_互操作性与自定义操作 › 5.4 使用 jax.pure_callback 进行无副作用调用</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#2.1-kernel、Ref-与-out_shape">进阶 07_Pallas自定义内核 › 2.1 kernel、Ref 与 <code>out_shape</code></a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§0-环境说明与通用工具">进阶 09_导出与部署 › §0 环境说明与通用工具</a></td>
+</tr>
+<tr>
+<td><code>jax.__version__</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.6-版本兼容性：三层版本号">进阶 09_导出与部署 › §2.6 版本兼容性：三层版本号</a></td>
+</tr>
+<tr>
+<td><code>jax._src.debugging</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#1.1-jax.debug.print">进阶 08_调试工具链 › 1.1 <code>jax.debug.print</code></a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint.checkpoint_name</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint.print_saved_residuals</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#速查表">进阶 04_进阶自动微分 › 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#速查表">进阶 11_科学计算与可微分仿真 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.ad_checkpoint.xxx</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>jax.block_until_ready</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.7-动手实践：应用-jit">入门 02_JIT编译 › 2.7 动手实践：应用 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#0　公共设置">入门 07_实战专题 › 0　公共设置</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.7-异步调度">进阶 02_JAX代码性能优化 › 2.7 异步调度</a></td>
+</tr>
+<tr>
+<td><code>jax.check_tracer_leaks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#速查表">进阶 08_调试工具链 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.checking_leaks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.checkpoint</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🧭-全课程总结与后续学习路线">入门 06_状态管理 › 🧭 全课程总结与后续学习路线</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#7.1-memory_analysis()：运行之前就知道要多少内存">进阶 08_调试工具链 › 7.1 <code>memory_analysis()</code>：运行之前就知道要多少内存</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶 11_科学计算与可微分仿真 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jax.checkpoint_policies</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>jax.checkpoint_policies.dots_saveable</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.clear_caches</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#2.4-用-jax_debug_nans-定位-NaN（0.12-实测行为）">入门 07_实战专题 › 2.4 用 <code>jax_debug_nans</code> 定位 NaN（0.12 实测行为）</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.7-了解闭包和-JAX-暂存">进阶 01_高级变换与控制流 › 1.7 了解闭包和 JAX 暂存</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.config</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.9-动手实践：计算梯度">入门 03_自动微分grad › 3.9 动手实践：计算梯度</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.config.jax_debug_nans</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#6.2-检查-jax.config-的当前取值">进阶 08_调试工具链 › 6.2 检查 <code>jax.config</code> 的当前取值</a></td>
+</tr>
+<tr>
+<td><code>jax.config.jax_threefry_partitionable</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.config.read</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#6.2-检查-jax.config-的当前取值">进阶 08_调试工具链 › 6.2 检查 <code>jax.config</code> 的当前取值</a></td>
+</tr>
+<tr>
+<td><code>jax.config.update</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.2-JAX-对比-NumPy">入门 01_JAX简介 › 1.2 JAX 对比 NumPy</a>；<a href="/teaching/jax/zh/basics/02_jit/#速查表">入门 02_JIT编译 › 速查表</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#1.4-诊断手段">入门 07_实战专题 › 1.4 诊断手段</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.5-避免重复编译">进阶 02_JAX代码性能优化 › 2.5 避免重复编译</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.9-实践：分布式数据并行训练">进阶 03_JAX分布式计算 › 3.9 实践：分布式数据并行训练</a></td>
+</tr>
+<tr>
+<td><code>jax.config.values</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#6.2-检查-jax.config-的当前取值">进阶 08_调试工具链 › 6.2 检查 <code>jax.config</code> 的当前取值</a></td>
+</tr>
+<tr>
+<td><code>jax.core</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.6-定义自定义原语">进阶 05_互操作性与自定义操作 › 5.6 定义自定义原语</a></td>
+</tr>
+<tr>
+<td><code>jax.core.ShapedArray</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>jax.core.get_aval</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.9-制定自定义原语的求导规则">进阶 05_互操作性与自定义操作 › 5.9 制定自定义原语的求导规则</a></td>
+</tr>
+<tr>
+<td><code>jax.custom_jvp</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.custom_vjp</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#练习-3：分段-softmax（图注意力的基本操作）">进阶 01_高级变换与控制流 › 练习 3：分段 softmax（图注意力的基本操作）</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">进阶 07_Pallas自定义内核 › 5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.breakpoint</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.callback</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.inspect_array_sharding</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#8　多设备：看清数组在哪、各设备算出了什么">进阶 08_调试工具链 › 8　多设备：看清数组在哪、各设备算出了什么</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.log</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#1.1-jax.debug.print">进阶 08_调试工具链 › 1.1 <code>jax.debug.print</code></a></td>
+</tr>
+<tr>
+<td><code>jax.debug.print</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.3-核心设计理念：函数变换">入门 01_JAX简介 › 1.3 核心设计理念：函数变换</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.6-jit-的常见问题">入门 02_JIT编译 › 2.6 <code>jit</code> 的常见问题</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a>；<a href="/teaching/jax/zh/basics/06_state/#6.1-函数纯粹性与副作用">入门 06_状态管理 › 6.1 函数纯粹性与副作用</a></td>
+</tr>
+<tr>
+<td><code>jax.debug.visualize_array_sharding</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.4-设备网格与轴名称">入门 05_多设备并行pmap › 5.4 设备网格与轴名称</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#8　多设备：看清数组在哪、各设备算出了什么">进阶 08_调试工具链 › 8　多设备：看清数组在哪、各设备算出了什么</a></td>
+</tr>
+<tr>
+<td><code>jax.debug_infs</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">进阶 08_调试工具链 › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></td>
+</tr>
+<tr>
+<td><code>jax.debug_nans</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.6-使用-jax.custom_vjp-的自定义微分规则">进阶 04_进阶自动微分 › 4.6 使用 jax.custom_vjp 的自定义微分规则</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">进阶 08_调试工具链 › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></td>
+</tr>
+<tr>
+<td><code>jax.debug_nans.value</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#6.2-检查-jax.config-的当前取值">进阶 08_调试工具链 › 6.2 检查 <code>jax.config</code> 的当前取值</a></td>
+</tr>
+<tr>
+<td><code>jax.default_backend</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#速查表">入门 01_JAX简介 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.device_count</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.8-动手实践：并行计算">入门 05_多设备并行pmap › 5.8 动手实践：并行计算</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a></td>
+</tr>
+<tr>
+<td><code>jax.device_get</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.6-设备管理：CPU、GPU、TPU">入门 01_JAX简介 › 1.6 设备管理：CPU、GPU、TPU</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#6.5-❌-常见错误与实测">入门 07_实战专题 › 6.5 ❌ 常见错误与实测</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.7-异步调度">进阶 02_JAX代码性能优化 › 2.7 异步调度</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.1-JAX-与-NumPy-的集成">进阶 05_互操作性与自定义操作 › 5.1 JAX 与 NumPy 的集成</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.6-设备管理：CPU、GPU、TPU">入门 01_JAX简介 › 1.6 设备管理：CPU、GPU、TPU</a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.2-介绍-jax.pmap">入门 05_多设备并行pmap › 5.2 介绍 <code>jax.pmap</code></a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.1-JAX-与-NumPy-的集成">进阶 05_互操作性与自定义操作 › 5.1 JAX 与 NumPy 的集成</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put_replicate</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#本章更新说明">进阶 06_大规模模型训练 › 本章更新说明</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put_replicated</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.8-动手实践：并行计算">入门 05_多设备并行pmap › 5.8 动手实践：并行计算</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>jax.device_put_sharded</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>jax.devices</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.6-设备管理：CPU、GPU、TPU">入门 01_JAX简介 › 1.6 设备管理：CPU、GPU、TPU</a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.2-介绍-jax.pmap">入门 05_多设备并行pmap › 5.2 介绍 <code>jax.pmap</code></a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#7.1-memory_analysis()：运行之前就知道要多少内存">进阶 08_调试工具链 › 7.1 <code>memory_analysis()</code>：运行之前就知道要多少内存</a></td>
+</tr>
+<tr>
+<td><code>jax.disable_jit</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.6-jit-的常见问题">入门 02_JIT编译 › 2.6 <code>jit</code> 的常见问题</a>；<a href="/teaching/jax/zh/basics/05_pmap/#速查表">入门 05_多设备并行pmap › 速查表</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.distributed.initialize</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.8-多主机编程简介">进阶 03_JAX分布式计算 › 3.8 多主机编程简介</a></td>
+</tr>
+<tr>
+<td><code>jax.dlpack.from_dlpack</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>jax.dlpack.is_supported_dtype</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.2-使用-DLPack-实现零拷贝数据共享">进阶 05_互操作性与自定义操作 › 5.2 使用 DLPack 实现零拷贝数据共享</a></td>
+</tr>
+<tr>
+<td><code>jax.dlpack.to_dlpack</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.2-使用-DLPack-实现零拷贝数据共享">进阶 05_互操作性与自定义操作 › 5.2 使用 DLPack 实现零拷贝数据共享</a></td>
+</tr>
+<tr>
+<td><code>jax.dtypes.float0</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.2-雅可比向量积-(JVPs)-与-jax.jvp">进阶 04_进阶自动微分 › 4.2 雅可比向量积 (JVPs) 与 jax.jvp</a></td>
+</tr>
+<tr>
+<td><code>jax.dtypes.prng_key</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/">进阶 10_随机数与分片 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jax.effects_barrier</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#速查表">进阶 08_调试工具链 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.enable_x64</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#§7-实战规则清单">进阶 07_Pallas自定义内核 › §7 实战规则清单</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#1.2-float64-为什么关键">进阶 11_科学计算与可微分仿真 › 1.2 float64 为什么关键</a></td>
+</tr>
+<tr>
+<td><code>jax.errors</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.ConcretizationTypeError</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#速查表">入门 02_JIT编译 › 速查表</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#📝-测验（6-题）">进阶 08_调试工具链 › 📝 测验（6 题）</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.JAXTypeError</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/advanced/08_debugging/#4　Tracer-类错误大全">进阶 08_调试工具链 › 4　Tracer 类错误大全</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.KeyReuseError</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#9.3-隐藏的-bug-3：随机-key-复用">进阶 08_调试工具链 › 9.3 隐藏的 bug 3：随机 key 复用</a></td>
+</tr>
+<tr>
+<td><code>jax.errors.TracerBoolConversionError</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#速查表">进阶 08_调试工具链 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.eval_shape</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#1.4-诊断手段">入门 07_实战专题 › 1.4 诊断手段</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.7-实现抽象求值规则">进阶 05_互操作性与自定义操作 › 5.7 实现抽象求值规则</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.3-用-jax.eval_shape-得到抽象模板">进阶 09_导出与部署 › §3.3 用 <code>jax.eval_shape</code> 得到抽象模板</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.checkify</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#2.4-用-jax_debug_nans-定位-NaN（0.12-实测行为）">入门 07_实战专题 › 2.4 用 <code>jax_debug_nans</code> 定位 NaN（0.12 实测行为）</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.checkify.checkify</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.host_callback</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.io_callback</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jax2tf</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§4.2-jax2tf-的现状">进阶 09_导出与部署 › §4.2 <code>jax2tf</code> 的现状</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jax2tf.convert</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#🗂️-速查表">进阶 09_导出与部署 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jet</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.jet.jet</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#速查表">进阶 04_进阶自动微分 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.maps</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.4-设备网格与轴名称">入门 05_多设备并行pmap › 5.4 设备网格与轴名称</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#速查表">进阶 03_JAX分布式计算 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.maps.Mesh</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.4-设备网格与轴名称">入门 05_多设备并行pmap › 5.4 设备网格与轴名称</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.multihost_utils.process_allgather</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.8-多主机编程简介">进阶 03_JAX分布式计算 › 3.8 多主机编程简介</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.pallas</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#与已学章节的关系">进阶 07_Pallas自定义内核 › 与已学章节的关系</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.shard_map</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.10-本章小结">入门 05_多设备并行pmap › 5.10 本章小结</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.sparse</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.1-用三元组组装五点差分矩阵，与-SciPy-CSR-对拍">进阶 11_科学计算与可微分仿真 › 3.1 用三元组组装五点差分矩阵，与 SciPy CSR 对拍</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.sparse.BCOO</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.5-计算完整的雅可比矩阵和海森矩阵">进阶 04_进阶自动微分 › 4.5 计算完整的雅可比矩阵和海森矩阵</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶 11_科学计算与可微分仿真 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jax.experimental.sparse.linalg.spsolve</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.3-BCOO-+-CG，以及稀疏直接求解器的现状">进阶 11_科学计算与可微分仿真 › 3.3 BCOO + CG，以及稀疏直接求解器的现状</a></td>
+</tr>
+<tr>
+<td><code>jax.export</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#目录">进阶 09_导出与部署 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.export.deserialize</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§0-环境说明与通用工具">进阶 09_导出与部署 › §0 环境说明与通用工具</a></td>
+</tr>
+<tr>
+<td><code>jax.export.export</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#目录">进阶 09_导出与部署 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.6-定义自定义原语">进阶 05_互操作性与自定义操作 › 5.6 定义自定义原语</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.ClosedJaxpr</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.7-了解闭包和-JAX-暂存">进阶 01_高级变换与控制流 › 1.7 了解闭包和 JAX 暂存</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.Primitive</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.jaxpr_as_fun</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.core.jaxprs_in_params</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.mlir.dialects.stablehlo</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.8-为后端实现转换规则">进阶 05_互操作性与自定义操作 › 5.8 为后端实现转换规则</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.mlir.dialects.stablehlo.get_current_version</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#🗂️-速查表">进阶 09_导出与部署 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.random</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#4.3-为什么不同：计数器的分配方式">进阶 10_随机数与分片 › 4.3 为什么不同：计数器的分配方式</a></td>
+</tr>
+<tr>
+<td><code>jax.extend.random.threefry_2x32</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#与已学章节的关系">进阶 07_Pallas自定义内核 › 与已学章节的关系</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.ffi_call</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.5-JAX-原语简介">进阶 05_互操作性与自定义操作 › 5.5 JAX 原语简介</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§4.4-用-pure_callback-把模型包成服务函数：取舍">进阶 09_导出与部署 › §4.4 用 <code>pure_callback</code> 把模型包成服务函数：取舍</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.ffi_lowering</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.8-为后端实现转换规则">进阶 05_互操作性与自定义操作 › 5.8 为后端实现转换规则</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.include_dir</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.10-实践：整合-C++-函数">进阶 05_互操作性与自定义操作 › 5.10 实践：整合 C++ 函数</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.pycapsule</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.10-实践：整合-C++-函数">进阶 05_互操作性与自定义操作 › 5.10 实践：整合 C++ 函数</a></td>
+</tr>
+<tr>
+<td><code>jax.ffi.register_ffi_target</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.10-实践：整合-C++-函数">进阶 05_互操作性与自定义操作 › 5.10 实践：整合 C++ 函数</a></td>
+</tr>
+<tr>
+<td><code>jax.get_device</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#第-1-章测验">入门 01_JAX简介 › 第 1 章测验</a></td>
+</tr>
+<tr>
+<td><code>jax.grad</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/">入门 03_自动微分grad › 开头</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.6-将-pmap-与其他变换结合使用">入门 05_多设备并行pmap › 5.6 将 pmap 与其他变换结合使用</a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.hessian</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.3-自动微分的工作方式：反向模式">入门 03_自动微分grad › 3.3 自动微分的工作方式：反向模式</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#3.3-计时实验：扫描输入/输出维度">入门 07_实战专题 › 3.3 计时实验：扫描输入/输出维度</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.4-高阶导数">进阶 04_进阶自动微分 › 4.4 高阶导数</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.4-使用-jax.pure_callback-进行无副作用调用">进阶 05_互操作性与自定义操作 › 5.4 使用 jax.pure_callback 进行无副作用调用</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#2.2-无矩阵（matrix-free）算子">进阶 11_科学计算与可微分仿真 › 2.2 无矩阵（matrix-free）算子</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.ad</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#速查表">进阶 05_互操作性与自定义操作 › 速查表</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">进阶 07_Pallas自定义内核 › 5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.mlir</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#速查表">进阶 05_互操作性与自定义操作 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.mlir.register_lowering</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.8-为后端实现转换规则">进阶 05_互操作性与自定义操作 › 5.8 为后端实现转换规则</a></td>
+</tr>
+<tr>
+<td><code>jax.interpreters.xla</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.8-为后端实现转换规则">进阶 05_互操作性与自定义操作 › 5.8 为后端实现转换规则</a></td>
+</tr>
+<tr>
+<td><code>jax.jacfwd</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.2-介绍-jax.grad">入门 03_自动微分grad › 3.2 介绍 <code>jax.grad</code></a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#3.4-❌-常见错误：只需要-$Jv$-却先构造-$J$">入门 07_实战专题 › 3.4 ❌ 常见错误：只需要 $Jv$ 却先构造 $J$</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.1-核心转换回顾：jit,-grad,-vmap">进阶 01_高级变换与控制流 › 1.1 核心转换回顾：jit, grad, vmap</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.2-雅可比向量积-(JVPs)-与-jax.jvp">进阶 04_进阶自动微分 › 4.2 雅可比向量积 (JVPs) 与 jax.jvp</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.5-导出可求导的函数：vjp_order">进阶 09_导出与部署 › §2.5 导出可求导的函数：<code>vjp_order</code></a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#练习-2：对源项的灵敏度就是伴随解">进阶 11_科学计算与可微分仿真 › 练习 2：对源项的灵敏度就是伴随解</a></td>
+</tr>
+<tr>
+<td><code>jax.jacobian</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.2-介绍-jax.grad">入门 03_自动微分grad › 3.2 介绍 <code>jax.grad</code></a></td>
+</tr>
+<tr>
+<td><code>jax.jacrev</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.2-介绍-jax.grad">入门 03_自动微分grad › 3.2 介绍 <code>jax.grad</code></a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#📝-第-7-章测验">入门 07_实战专题 › 📝 第 7 章测验</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.1-核心转换回顾：jit,-grad,-vmap">进阶 01_高级变换与控制流 › 1.1 核心转换回顾：jit, grad, vmap</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.5-计算完整的雅可比矩阵和海森矩阵">进阶 04_进阶自动微分 › 4.5 计算完整的雅可比矩阵和海森矩阵</a></td>
+</tr>
+<tr>
+<td><code>jax.jit</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/02_jit/">入门 02_JIT编译 › 开头</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.6-值和梯度（jax.value_and_grad）">入门 03_自动微分grad › 3.6 值和梯度（<code>jax.value_and_grad</code>）</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a>；<a href="/teaching/jax/zh/basics/05_pmap/">入门 05_多设备并行pmap › 开头</a>；<a href="/teaching/jax/zh/basics/06_state/#6.1-函数纯粹性与副作用">入门 06_状态管理 › 6.1 函数纯粹性与副作用</a></td>
+</tr>
+<tr>
+<td><code>jax.jvp</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.2-介绍-jax.grad">入门 03_自动微分grad › 3.2 介绍 <code>jax.grad</code></a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.9-制定自定义原语的求导规则">进阶 05_互操作性与自定义操作 › 5.9 制定自定义原语的求导规则</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#测验">进阶 07_Pallas自定义内核 › 测验</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.5-导出可求导的函数：vjp_order">进阶 09_导出与部署 › §2.5 导出可求导的函数：<code>vjp_order</code></a></td>
+</tr>
+<tr>
+<td><code>jax.lax</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.5-集合通信原语-(psum,-pmean-等)">进阶 03_JAX分布式计算 › 3.5 集合通信原语 (psum, pmean 等)</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.3-使用-jax.experimental.host_callback-调用外部-CPU/GPU-代码">进阶 05_互操作性与自定义操作 › 5.3 使用 jax.experimental.host_callback 调用外部 CPU/GPU 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.lib.xla_client</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.8-为后端实现转换规则">进阶 05_互操作性与自定义操作 › 5.8 为后端实现转换规则</a></td>
+</tr>
+<tr>
+<td><code>jax.linear_transpose</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#4.2-变系数扩散算子">进阶 11_科学计算与可微分仿真 › 4.2 变系数扩散算子</a></td>
+</tr>
+<tr>
+<td><code>jax.linearize</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#3.3-计时实验：扫描输入/输出维度">入门 07_实战专题 › 3.3 计时实验：扫描输入/输出维度</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jax.live_arrays</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.local_device_count</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a></td>
+</tr>
+<tr>
+<td><code>jax.local_devices</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a></td>
+</tr>
+<tr>
+<td><code>jax.log_compiles</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#0.-环境与通用工具">进阶 02_JAX代码性能优化 › 0. 环境与通用工具</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#5.1-jax_log_compiles：一次编译-=-4-条日志">进阶 08_调试工具链 › 5.1 <code>jax_log_compiles</code>：一次编译 = 4 条日志</a></td>
+</tr>
+<tr>
+<td><code>jax.make_array_from_process_local_data</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.8-多主机编程简介">进阶 03_JAX分布式计算 › 3.8 多主机编程简介</a></td>
+</tr>
+<tr>
+<td><code>jax.make_jaxpr</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.3-JIT-工作原理：追踪与编译">入门 02_JIT编译 › 2.3 JIT 工作原理：追踪与编译</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.3-自动微分的工作方式：反向模式">入门 03_自动微分grad › 3.3 自动微分的工作方式：反向模式</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a>；<a href="/teaching/jax/zh/basics/06_state/#🧭-全课程总结与后续学习路线">入门 06_状态管理 › 🧭 全课程总结与后续学习路线</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#1.4-诊断手段">入门 07_实战专题 › 1.4 诊断手段</a></td>
+</tr>
+<tr>
+<td><code>jax.make_mesh</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.1-数据并行-(SPMD)-介绍">入门 05_多设备并行pmap › 5.1 数据并行 (SPMD) 介绍</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.6-pmap-中轴名称的处理">进阶 03_JAX分布式计算 › 3.6 pmap 中轴名称的处理</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.7-含分片、shard_map、pmap-的函数怎么导出">进阶 09_导出与部署 › §2.7 含分片、<code>shard_map</code>、<code>pmap</code> 的函数怎么导出</a></td>
+</tr>
+<tr>
+<td><code>jax.monitoring</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#0　公共设置">入门 07_实战专题 › 0　公共设置</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#公共设置">进阶 08_调试工具链 › 公共设置</a></td>
+</tr>
+<tr>
+<td><code>jax.monitoring.register_event_duration_secs_listener</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#速查表">进阶 08_调试工具链 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.monitoring.unregister_event_duration_listener</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.named_scope</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.nn</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">入门 07_实战专题 › 2.3 logsumexp / softmax / log_softmax 的稳定写法</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.log_sigmoid</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#补充练习">入门 03_自动微分grad › 补充练习</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.log_softmax</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#★.3-损失与训练函数">入门 07_实战专题 › ★.3 损失与训练函数</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.logsumexp</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">入门 07_实战专题 › 2.3 logsumexp / softmax / log_softmax 的稳定写法</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.relu</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.4-高阶导数">进阶 04_进阶自动微分 › 4.4 高阶导数</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.sigmoid</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.10-实践：实现自定义梯度">进阶 04_进阶自动微分 › 4.10 实践：实现自定义梯度</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.silu</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#动手练习">进阶 05_互操作性与自定义操作 › 动手练习</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.softmax</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.6-高级掩码技术">进阶 01_高级变换与控制流 › 1.6 高级掩码技术</a></td>
+</tr>
+<tr>
+<td><code>jax.nn.softplus</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.6-使用-jax.custom_vjp-的自定义微分规则">进阶 04_进阶自动微分 › 4.6 使用 jax.custom_vjp 的自定义微分规则</a></td>
+</tr>
+<tr>
+<td><code>jax.numpy</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/">入门 01_JAX简介 › 开头</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.9-动手实践：计算梯度">入门 03_自动微分grad › 3.9 动手实践：计算梯度</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a>；<a href="/teaching/jax/zh/basics/06_state/#🧭-全课程总结与后续学习路线">入门 06_状态管理 › 🧭 全课程总结与后续学习路线</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.1-JAX-与-NumPy-的集成">进阶 05_互操作性与自定义操作 › 5.1 JAX 与 NumPy 的集成</a></td>
+</tr>
+<tr>
+<td><code>jax.ops</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.6-高级掩码技术">进阶 01_高级变换与控制流 › 1.6 高级掩码技术</a></td>
+</tr>
+<tr>
+<td><code>jax.ops.segment_sum</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>jax.pmap</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/05_pmap/">入门 05_多设备并行pmap › 开头</a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/advanced/03_distributed/">进阶 03_JAX分布式计算 › 开头</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a></td>
+</tr>
+<tr>
+<td><code>jax.print_environment_info</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.4-安装与设置">入门 01_JAX简介 › 1.4 安装与设置</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.process_count</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.8-多主机编程简介">进阶 03_JAX分布式计算 › 3.8 多主机编程简介</a></td>
+</tr>
+<tr>
+<td><code>jax.process_index</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.8-动手实践：并行计算">入门 05_多设备并行pmap › 5.8 动手实践：并行计算</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.8-多主机编程简介">进阶 03_JAX分布式计算 › 3.8 多主机编程简介</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🧭-全课程总结与后续学习路线">入门 06_状态管理 › 🧭 全课程总结与后续学习路线</a>；<a href="/teaching/jax/zh/advanced/02_performance/">进阶 02_JAX代码性能优化 › 开头</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#🧭-后续学习路线">进阶 06_大规模模型训练 › 🧭 后续学习路线</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#6.3-调优思路：块大小、算术强度与-VMEM-预算">进阶 07_Pallas自定义内核 › 6.3 调优思路：块大小、算术强度与 VMEM 预算</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.ProfileData.from_file</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#速查表">进阶 02_JAX代码性能优化 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.StepTraceAnnotation</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.TraceAnnotation</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#速查表">进阶 02_JAX代码性能优化 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.device_memory_profile</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#7.2-jax.profiler.save_device_memory_profile：谁在占内存">进阶 08_调试工具链 › 7.2 <code>jax.profiler.save_device_memory_profile</code>：谁在占内存</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.save_device_memory_profile</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#7.2-jax.profiler.save_device_memory_profile：谁在占内存">进阶 08_调试工具链 › 7.2 <code>jax.profiler.save_device_memory_profile</code>：谁在占内存</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.start_trace</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.stop_trace</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a></td>
+</tr>
+<tr>
+<td><code>jax.profiler.trace</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#5.5-速度慢：排查顺序">进阶 08_调试工具链 › 5.5 速度慢：排查顺序</a></td>
+</tr>
+<tr>
+<td><code>jax.pure_callback</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.7-jax.custom_jvp-自定义求导规则">进阶 04_进阶自动微分 › 4.7 jax.custom_jvp 自定义求导规则</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#与入门课的关联">进阶 05_互操作性与自定义操作 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#1.2-jax.debug.callback">进阶 08_调试工具链 › 1.2 <code>jax.debug.callback</code></a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.3-BCOO-+-CG，以及稀疏直接求解器的现状">进阶 11_科学计算与可微分仿真 › 3.3 BCOO + CG，以及稀疏直接求解器的现状</a></td>
+</tr>
+<tr>
+<td><code>jax.random</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#★.1-数据：三臂螺旋">入门 07_实战专题 › ★.1 数据：三臂螺旋</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#2.2-互转与序列化：key_data-/-wrap_key_data-要带上-impl">进阶 10_随机数与分片 › 2.2 互转与序列化：<code>key_data</code> / <code>wrap_key_data</code> 要带上 <code>impl</code></a></td>
+</tr>
+<tr>
+<td><code>jax.random.PRNGKey</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.2-介绍-jax.jit">入门 02_JIT编译 › 2.2 介绍 <code>jax.jit</code></a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#本章更新说明">进阶 01_高级变换与控制流 › 本章更新说明</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.4-使用-pmap-实现数据并行">进阶 03_JAX分布式计算 › 3.4 使用 pmap 实现数据并行</a></td>
+</tr>
+<tr>
+<td><code>jax.random.bits</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.random.fold_in</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/06_state/#📝-第-6-章测验">入门 06_状态管理 › 📝 第 6 章测验</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.random.gumbel</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#速查表">进阶 04_进阶自动微分 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.random.key</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.4-安装与设置">入门 01_JAX简介 › 1.4 安装与设置</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.2-介绍-jax.jit">入门 02_JIT编译 › 2.2 介绍 <code>jax.jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#3.9-动手实践：计算梯度">入门 03_自动微分grad › 3.9 动手实践：计算梯度</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/05_pmap/#本章更新说明">入门 05_多设备并行pmap › 本章更新说明</a>；<a href="/teaching/jax/zh/basics/06_state/#6.5-示例：有状态计数器">入门 06_状态管理 › 6.5 示例：有状态计数器</a></td>
+</tr>
+<tr>
+<td><code>jax.random.key_data</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#9.3-隐藏的-bug-3：随机-key-复用">进阶 08_调试工具链 › 9.3 隐藏的 bug 3：随机 key 复用</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#测验">进阶 10_随机数与分片 › 测验</a></td>
+</tr>
+<tr>
+<td><code>jax.random.key_impl</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.random.normal</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#速查表">入门 01_JAX简介 › 速查表</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#本章更新说明">进阶 01_高级变换与控制流 › 本章更新说明</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#本章更新说明">进阶 05_互操作性与自定义操作 › 本章更新说明</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#测验">进阶 10_随机数与分片 › 测验</a></td>
+</tr>
+<tr>
+<td><code>jax.random.permutation</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a></td>
+</tr>
+<tr>
+<td><code>jax.random.randint</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a></td>
+</tr>
+<tr>
+<td><code>jax.random.split</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.2-介绍-jax.jit">入门 02_JIT编译 › 2.2 介绍 <code>jax.jit</code></a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/06_state/#🗂️-速查表">入门 06_状态管理 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.random.uniform</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#练习">进阶 10_随机数与分片 › 练习</a></td>
+</tr>
+<tr>
+<td><code>jax.random.wrap_key_data</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.readthedocs.io</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a></td>
+</tr>
+<tr>
+<td><code>jax.remat</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.8-通过控制流原语求导">进阶 04_进阶自动微分 › 4.8 通过控制流原语求导</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>jax.reshard</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#速查表">入门 05_多设备并行pmap › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.sparse.linalg.cg</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶 11_科学计算与可微分仿真 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.sparse.linalg.gmres</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#速查表">进阶 11_科学计算与可微分仿真 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.special.gammaln</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#动手练习">进阶 05_互操作性与自定义操作 › 动手练习</a></td>
+</tr>
+<tr>
+<td><code>jax.scipy.special.logsumexp</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jax.set_mesh</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#速查表">入门 05_多设备并行pmap › 速查表</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#速查表">进阶 03_JAX分布式计算 › 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.7-含分片、shard_map、pmap-的函数怎么导出">进阶 09_导出与部署 › §2.7 含分片、<code>shard_map</code>、<code>pmap</code> 的函数怎么导出</a></td>
+</tr>
+<tr>
+<td><code>jax.shard_map</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/05_pmap/">入门 05_多设备并行pmap › 开头</a>；<a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a>；<a href="/teaching/jax/zh/advanced/03_distributed/">进阶 03_JAX分布式计算 › 开头</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding.Mesh</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.4-设备网格与轴名称">入门 05_多设备并行pmap › 5.4 设备网格与轴名称</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#速查表">进阶 03_JAX分布式计算 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding.reshard</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.sharding.use_abstract_mesh</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#6.2-compiler_params：后端专属参数">进阶 07_Pallas自定义内核 › 6.2 <code>compiler_params</code>：后端专属参数</a></td>
+</tr>
+<tr>
+<td><code>jax.stages</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#学习目标">入门 07_实战专题 › 学习目标</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.stages.Traced</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#速查表">进阶 08_调试工具链 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.test_util</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.6-使用-jax.custom_vjp-的自定义微分规则">进阶 04_进阶自动微分 › 4.6 使用 jax.custom_vjp 的自定义微分规则</a></td>
+</tr>
+<tr>
+<td><code>jax.test_util.check_grads</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.6-使用-jax.custom_vjp-的自定义微分规则">进阶 04_进阶自动微分 › 4.6 使用 jax.custom_vjp 的自定义微分规则</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.9-制定自定义原语的求导规则">进阶 05_互操作性与自定义操作 › 5.9 制定自定义原语的求导规则</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#速查表">进阶 07_Pallas自定义内核 › 速查表</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">进阶 08_调试工具链 › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></td>
+</tr>
+<tr>
+<td><code>jax.transfer_guard</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#5.5-速度慢：排查顺序">进阶 08_调试工具链 › 5.5 速度慢：排查顺序</a></td>
+</tr>
+<tr>
+<td><code>jax.tree</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/">入门 06_状态管理 › 开头</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#学习目标">入门 07_实战专题 › 学习目标</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.all</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#速查表">入门 01_JAX简介 › 速查表</a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.broadcast</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.flatten</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.leaves</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.leaves_with_path</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.map</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#速查表">入门 01_JAX简介 › 速查表</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.4-关于参数求导">入门 03_自动微分grad › 3.4 关于参数求导</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#7.4-❌-常见错误与实测">入门 07_实战专题 › 7.4 ❌ 常见错误与实测</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.map_with_path</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.reduce</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.static</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#7.5-TrainState：register_dataclass-与-NamedTuple">入门 07_实战专题 › 7.5 TrainState：<code>register_dataclass</code> 与 <code>NamedTuple</code></a></td>
+</tr>
+<tr>
+<td><code>jax.tree.structure</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.transpose</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree.unflatten</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_flatten</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_leaves</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#7.2-旧-→-新迁移表（0.12-实测）">入门 07_实战专题 › 7.2 旧 → 新迁移表（0.12 实测）</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_map</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#7.2-旧-→-新迁移表（0.12-实测）">入门 07_实战专题 › 7.2 旧 → 新迁移表（0.12 实测）</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.6-pmap-中轴名称的处理">进阶 03_JAX分布式计算 › 3.6 pmap 中轴名称的处理</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_reduce</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_structure</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_transpose</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_unflatten</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#7.2-旧-→-新迁移表（0.12-实测）">入门 07_实战专题 › 7.2 旧 → 新迁移表（0.12 实测）</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.keystr</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🗂️-速查表">入门 06_状态管理 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.register_dataclass</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.register_pytree_node_class</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.register_static</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#1.5-✅-治理手段">入门 07_实战专题 › 1.5 ✅ 治理手段</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_all</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_broadcast</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_flatten</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_leaves</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_map</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#速查表">进阶 01_高级变换与控制流 › 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#本章更新说明">进阶 06_大规模模型训练 › 本章更新说明</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_map_with_path</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_multimap</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.tree_util.tree_transpose</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a></td>
+</tr>
+<tr>
+<td><code>jax.typeof</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a>；<a href="/teaching/jax/zh/advanced/03_distributed/">进阶 03_JAX分布式计算 › 开头</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#目录">进阶 08_调试工具链 › 目录</a></td>
+</tr>
+<tr>
+<td><code>jax.value_and_grad</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.3-核心设计理念：函数变换">入门 01_JAX简介 › 1.3 核心设计理念：函数变换</a>；<a href="/teaching/jax/zh/basics/03_grad/">入门 03_自动微分grad › 开头</a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.6-将-pmap-与其他变换结合使用">入门 05_多设备并行pmap › 5.6 将 pmap 与其他变换结合使用</a>；<a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>jax.vjp</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.2-介绍-jax.grad">入门 03_自动微分grad › 3.2 介绍 <code>jax.grad</code></a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/">进阶 04_进阶自动微分 › 开头</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.9-制定自定义原语的求导规则">进阶 05_互操作性与自定义操作 › 5.9 制定自定义原语的求导规则</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#动手练习">进阶 07_Pallas自定义内核 › 动手练习</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.5-导出可求导的函数：vjp_order">进阶 09_导出与部署 › §2.5 导出可求导的函数：<code>vjp_order</code></a></td>
+</tr>
+<tr>
+<td><code>jax.vmap</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.1-JAX-是什么？">入门 01_JAX简介 › 1.1 JAX 是什么？</a>；<a href="/teaching/jax/zh/basics/04_vmap/#小节目录">入门 04_自动向量化vmap › 小节目录</a>；<a href="/teaching/jax/zh/basics/05_pmap/">入门 05_多设备并行pmap › 开头</a>；<a href="/teaching/jax/zh/basics/06_state/#6.4-使用-PyTree-管理分层状态">入门 06_状态管理 › 6.4 使用 PyTree 管理分层状态</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.1-核心转换回顾：jit,-grad,-vmap">进阶 01_高级变换与控制流 › 1.1 核心转换回顾：jit, grad, vmap</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>lax.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lax.all_gather</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.5-集合通信原语-(psum,-pmean-等)">进阶 03_JAX分布式计算 › 3.5 集合通信原语 (psum, pmean 等)</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#✍️-动手练习">进阶 06_大规模模型训练 › ✍️ 动手练习</a></td>
+</tr>
+<tr>
+<td><code>lax.all_to_all</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#速查表">进阶 03_JAX分布式计算 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>lax.associative_scan</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.2-精通-lax.scan-处理序列操作">进阶 01_高级变换与控制流 › 1.2 精通 lax.scan 处理序列操作</a></td>
+</tr>
+<tr>
+<td><code>lax.axis_index</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.5-集合通信原语-(psum,-pmean-等)">进阶 03_JAX分布式计算 › 3.5 集合通信原语 (psum, pmean 等)</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#8.3-「多设备结果不一致」：检查副本、看每个设备的局部值">进阶 08_调试工具链 › 8.3 「多设备结果不一致」：检查副本、看每个设备的局部值</a></td>
+</tr>
+<tr>
+<td><code>lax.axis_size</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#速查表">入门 05_多设备并行pmap › 速查表</a></td>
+</tr>
+<tr>
+<td><code>lax.broadcasted_iota</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#速查表">进阶 07_Pallas自定义内核 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>lax.cond</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/">入门 02_JIT编译 › 开头</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.7-求导与控制流">入门 03_自动微分grad › 3.7 求导与控制流</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>lax.custom_linear_solve</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶 11_科学计算与可微分仿真 › 开头</a></td>
+</tr>
+<tr>
+<td><code>lax.custom_root</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/">进阶 11_科学计算与可微分仿真 › 开头</a></td>
+</tr>
+<tr>
+<td><code>lax.dynamic_slice</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#4　Tracer-类错误大全">进阶 08_调试工具链 › 4　Tracer 类错误大全</a></td>
+</tr>
+<tr>
+<td><code>lax.fori_loop</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#3.7-求导与控制流">入门 03_自动微分grad › 3.7 求导与控制流</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a>；<a href="/teaching/jax/zh/basics/06_state/#6.5-示例：有状态计数器">入门 06_状态管理 › 6.5 示例：有状态计数器</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#练习-3：牛顿-CG——只用-HVP-做二阶优化">入门 07_实战专题 › 练习 3：牛顿-CG——只用 HVP 做二阶优化</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.4-使用-lax.while_loop-进行循环">进阶 01_高级变换与控制流 › 1.4 使用 lax.while_loop 进行循环</a></td>
+</tr>
+<tr>
+<td><code>lax.linalg.tridiagonal_solve</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#6.1-显式与-Crank–Nicolson-格式">进阶 11_科学计算与可微分仿真 › 6.1 显式与 Crank–Nicolson 格式</a></td>
+</tr>
+<tr>
+<td><code>lax.map</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#4.6-结合-vmap-与-jit-和-grad">入门 04_自动向量化vmap › 4.6 结合 <code>vmap</code> 与 <code>jit</code> 和 <code>grad</code></a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#4.2-vmap(grad)-与循环实现对拍">入门 07_实战专题 › 4.2 <code>vmap(grad)</code> 与循环实现对拍</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.8-实践：优化数值计算——两两距离矩阵">进阶 02_JAX代码性能优化 › 2.8 实践：优化数值计算——两两距离矩阵</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#4.5-「随机数不保证跨版本一致」，以及第-1-章的-10.81">进阶 10_随机数与分片 › 4.5 「随机数不保证跨版本一致」，以及第 1 章的 10.81</a></td>
+</tr>
+<tr>
+<td><code>lax.optimization_barrier</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.6-算子合并与操作优化">进阶 02_JAX代码性能优化 › 2.6 算子合并与操作优化</a></td>
+</tr>
+<tr>
+<td><code>lax.p</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></td>
+</tr>
+<tr>
+<td><code>lax.pcast</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#速查表">入门 05_多设备并行pmap › 速查表</a></td>
+</tr>
+<tr>
+<td><code>lax.pmax</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a></td>
+</tr>
+<tr>
+<td><code>lax.pmean</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/">入门 05_多设备并行pmap › 开头</a>；<a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.6-pmap-中轴名称的处理">进阶 03_JAX分布式计算 › 3.6 pmap 中轴名称的处理</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a></td>
+</tr>
+<tr>
+<td><code>lax.pmin</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a></td>
+</tr>
+<tr>
+<td><code>lax.ppermute</code></td>
+<td><a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.5-集合通信原语-(psum,-pmean-等)">进阶 03_JAX分布式计算 › 3.5 集合通信原语 (psum, pmean 等)</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></td>
+</tr>
+<tr>
+<td><code>lax.psum</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#速查表">入门 04_自动向量化vmap › 速查表</a>；<a href="/teaching/jax/zh/basics/05_pmap/">入门 05_多设备并行pmap › 开头</a>；<a href="/teaching/jax/zh/basics/06_state/#6.7-将状态管理与变换结合">入门 06_状态管理 › 6.7 将状态管理与变换结合</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.6-pmap-中轴名称的处理">进阶 03_JAX分布式计算 › 3.6 pmap 中轴名称的处理</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></td>
+</tr>
+<tr>
+<td><code>lax.psum_scatter</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#速查表">进阶 03_JAX分布式计算 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>lax.scan</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#3.7-求导与控制流">入门 03_自动微分grad › 3.7 求导与控制流</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a>；<a href="/teaching/jax/zh/basics/06_state/">入门 06_状态管理 › 开头</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#4.5-DP-SGD：裁剪-+-加噪的完整实现">入门 07_实战专题 › 4.5 DP-SGD：裁剪 + 加噪的完整实现</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>lax.select_n</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a></td>
+</tr>
+<tr>
+<td><code>lax.stop_gradient</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">入门 07_实战专题 › 2.3 logsumexp / softmax / log_softmax 的稳定写法</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.2-雅可比向量积-(JVPs)-与-jax.jvp">进阶 04_进阶自动微分 › 4.2 雅可比向量积 (JVPs) 与 jax.jvp</a></td>
+</tr>
+<tr>
+<td><code>lax.switch</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.8-通过控制流原语求导">进阶 04_进阶自动微分 › 4.8 通过控制流原语求导</a></td>
+</tr>
+<tr>
+<td><code>lax.top_k</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#★.6-逐样本梯度：找出-top-5「难样本」">入门 07_实战专题 › ★.6 逐样本梯度：找出 top-5「难样本」</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.9-处理不可微分函数">进阶 04_进阶自动微分 › 4.9 处理不可微分函数</a></td>
+</tr>
+<tr>
+<td><code>lax.while_loop</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#3.7-求导与控制流">入门 03_自动微分grad › 3.7 求导与控制流</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.7-vmap-的性能考量">入门 04_自动向量化vmap › 4.7 <code>vmap</code> 的性能考量</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#与入门课的关联">进阶 01_高级变换与控制流 › 与入门课的关联</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.5-避免重复编译">进阶 02_JAX代码性能优化 › 2.5 避免重复编译</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.8-通过控制流原语求导">进阶 04_进阶自动微分 › 4.8 通过控制流原语求导</a></td>
+</tr>
+<tr>
+<td><code>lax.with_sharding_constraint</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>jnp.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jnp.abs</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jnp.add</code></td>
+<td><a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.5-JAX-原语简介">进阶 05_互操作性与自定义操作 › 5.5 JAX 原语简介</a></td>
+</tr>
+<tr>
+<td><code>jnp.allclose</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.2-介绍-jax.grad">入门 03_自动微分grad › 3.2 介绍 <code>jax.grad</code></a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.1-核心转换回顾：jit,-grad,-vmap">进阶 01_高级变换与控制流 › 1.1 核心转换回顾：jit, grad, vmap</a></td>
+</tr>
+<tr>
+<td><code>jnp.arange</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.7-嵌套-pmap-与进阶分区">进阶 03_JAX分布式计算 › 3.7 嵌套 pmap 与进阶分区</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.10-实践：整合-C++-函数">进阶 05_互操作性与自定义操作 › 5.10 实践：整合 C++ 函数</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#4　Tracer-类错误大全">进阶 08_调试工具链 › 4　Tracer 类错误大全</a>；<a href="/teaching/jax/zh/advanced/11_scientific_computing/#1.2-float64-为什么关键">进阶 11_科学计算与可微分仿真 › 1.2 float64 为什么关键</a></td>
+</tr>
+<tr>
+<td><code>jnp.array</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.2-JAX-对比-NumPy">入门 01_JAX简介 › 1.2 JAX 对比 NumPy</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.3-JIT-工作原理：追踪与编译">入门 02_JIT编译 › 2.3 JIT 工作原理：追踪与编译</a>；<a href="/teaching/jax/zh/basics/06_state/#6.5-示例：有状态计数器">入门 06_状态管理 › 6.5 示例：有状态计数器</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.1-JAX-与-NumPy-的集成">进阶 05_互操作性与自定义操作 › 5.1 JAX 与 NumPy 的集成</a></td>
+</tr>
+<tr>
+<td><code>jnp.asarray</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.2-JAX-对比-NumPy">入门 01_JAX简介 › 1.2 JAX 对比 NumPy</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#1.5-✅-治理手段">入门 07_实战专题 › 1.5 ✅ 治理手段</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.1-JAX-与-NumPy-的集成">进阶 05_互操作性与自定义操作 › 5.1 JAX 与 NumPy 的集成</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#4　Tracer-类错误大全">进阶 08_调试工具链 › 4　Tracer 类错误大全</a></td>
+</tr>
+<tr>
+<td><code>jnp.bfloat16</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></td>
+</tr>
+<tr>
+<td><code>jnp.bincount</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a></td>
+</tr>
+<tr>
+<td><code>jnp.broadcast_to</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#速查表">进阶 03_JAX分布式计算 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jnp.ceil</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jnp.clip</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.7-jax.custom_jvp-自定义求导规则">进阶 04_进阶自动微分 › 4.7 jax.custom_jvp 自定义求导规则</a></td>
+</tr>
+<tr>
+<td><code>jnp.cos</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.2-理解-JAX-计算图-(jaxpr)">进阶 02_JAX代码性能优化 › 2.2 理解 JAX 计算图 (jaxpr)</a></td>
+</tr>
+<tr>
+<td><code>jnp.dot</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.1-向量化的原理">入门 04_自动向量化vmap › 4.1 向量化的原理</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.7-了解闭包和-JAX-暂存">进阶 01_高级变换与控制流 › 1.7 了解闭包和 JAX 暂存</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#5.5-JAX-原语简介">进阶 05_互操作性与自定义操作 › 5.5 JAX 原语简介</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></td>
+</tr>
+<tr>
+<td><code>jnp.einsum</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#4.5-嵌套-vmap">入门 04_自动向量化vmap › 4.5 嵌套 <code>vmap</code></a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.4-内存布局及其对性能的影响">进阶 02_JAX代码性能优化 › 2.4 内存布局及其对性能的影响</a></td>
+</tr>
+<tr>
+<td><code>jnp.exp</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a></td>
+</tr>
+<tr>
+<td><code>jnp.finfo</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#2.3-logsumexp-/-softmax-/-log_softmax-的稳定写法">入门 07_实战专题 › 2.3 logsumexp / softmax / log_softmax 的稳定写法</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.6-高级掩码技术">进阶 01_高级变换与控制流 › 1.6 高级掩码技术</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></td>
+</tr>
+<tr>
+<td><code>jnp.float16</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></td>
+</tr>
+<tr>
+<td><code>jnp.float32</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#练习-3：重新编译侦探">入门 02_JIT编译 › 练习 3：重新编译侦探</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#练习-1：给服务函数写编译预算测试">入门 07_实战专题 › 练习 1：给服务函数写编译预算测试</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.5-避免重复编译">进阶 02_JAX代码性能优化 › 2.5 避免重复编译</a></td>
+</tr>
+<tr>
+<td><code>jnp.floor</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jnp.full</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#2.3-JIT-工作原理：追踪与编译">入门 02_JIT编译 › 2.3 JIT 工作原理：追踪与编译</a></td>
+</tr>
+<tr>
+<td><code>jnp.int32</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.2-精通-lax.scan-处理序列操作">进阶 01_高级变换与控制流 › 1.2 精通 lax.scan 处理序列操作</a></td>
+</tr>
+<tr>
+<td><code>jnp.issubdtype</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jnp.linalg.norm</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.1-向量化的原理">入门 04_自动向量化vmap › 4.1 向量化的原理</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#补充练习-D：在-0-处安全的向量范数（custom_jvp）">进阶 04_进阶自动微分 › 补充练习 D：在 0 处安全的向量范数（<code>custom_jvp</code>）</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#3.1-jax_debug_nans-/-jax_debug_infs">进阶 08_调试工具链 › 3.1 <code>jax_debug_nans</code> / <code>jax_debug_infs</code></a></td>
+</tr>
+<tr>
+<td><code>jnp.linalg.solve</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.3-BCOO-+-CG，以及稀疏直接求解器的现状">进阶 11_科学计算与可微分仿真 › 3.3 BCOO + CG，以及稀疏直接求解器的现状</a></td>
+</tr>
+<tr>
+<td><code>jnp.linspace</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a></td>
+</tr>
+<tr>
+<td><code>jnp.log</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#📝-第-7-章测验">入门 07_实战专题 › 📝 第 7 章测验</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.10-实践：实现自定义梯度">进阶 04_进阶自动微分 › 4.10 实践：实现自定义梯度</a></td>
+</tr>
+<tr>
+<td><code>jnp.logaddexp</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.4-高阶导数">进阶 04_进阶自动微分 › 4.4 高阶导数</a></td>
+</tr>
+<tr>
+<td><code>jnp.matmul</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.4-内存布局及其对性能的影响">进阶 02_JAX代码性能优化 › 2.4 内存布局及其对性能的影响</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#测验">进阶 03_JAX分布式计算 › 测验</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jnp.max</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a></td>
+</tr>
+<tr>
+<td><code>jnp.maximum</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/#2.8-实践：优化数值计算——两两距离矩阵">进阶 02_JAX代码性能优化 › 2.8 实践：优化数值计算——两两距离矩阵</a></td>
+</tr>
+<tr>
+<td><code>jnp.mean</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.9-第-5-章测验">入门 05_多设备并行pmap › 5.9 第 5 章测验</a>；<a href="/teaching/jax/zh/basics/06_state/#🏋️-补充练习（含参考答案）">入门 06_状态管理 › 🏋️ 补充练习（含参考答案）</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#✍️-动手练习">进阶 06_大规模模型训练 › ✍️ 动手练习</a></td>
+</tr>
+<tr>
+<td><code>jnp.nonzero</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#4　Tracer-类错误大全">进阶 08_调试工具链 › 4　Tracer 类错误大全</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§2.3-形状多态：一次导出，适配任意-batch">进阶 09_导出与部署 › §2.3 形状多态：一次导出，适配任意 batch</a></td>
+</tr>
+<tr>
+<td><code>jnp.ones</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.6-设备管理：CPU、GPU、TPU">入门 01_JAX简介 › 1.6 设备管理：CPU、GPU、TPU</a>；<a href="/teaching/jax/zh/advanced/03_distributed/#3.2-JAX-中的设备管理">进阶 03_JAX分布式计算 › 3.2 JAX 中的设备管理</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#5.1-jax_log_compiles：一次编译-=-4-条日志">进阶 08_调试工具链 › 5.1 <code>jax_log_compiles</code>：一次编译 = 4 条日志</a></td>
+</tr>
+<tr>
+<td><code>jnp.pad</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#2.2-无矩阵（matrix-free）算子">进阶 11_科学计算与可微分仿真 › 2.2 无矩阵（matrix-free）算子</a></td>
+</tr>
+<tr>
+<td><code>jnp.promote_types</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#5.3-grad：默认不可微，用-custom_vjp-+-Pallas-反向-kernel">进阶 07_Pallas自定义内核 › 5.3 <code>grad</code>：默认不可微，用 <code>custom_vjp</code> + Pallas 反向 kernel</a></td>
+</tr>
+<tr>
+<td><code>jnp.randn</code></td>
+<td><a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#本章更新说明">进阶 01_高级变换与控制流 › 本章更新说明</a></td>
+</tr>
+<tr>
+<td><code>jnp.reshape</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#速查表">入门 01_JAX简介 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>jnp.roll</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#2.2-无矩阵（matrix-free）算子">进阶 11_科学计算与可微分仿真 › 2.2 无矩阵（matrix-free）算子</a></td>
+</tr>
+<tr>
+<td><code>jnp.round</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jnp.select</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#练习-1：分段函数（lax.switch-/-jnp.select）">入门 02_JIT编译 › 练习 1：分段函数（<code>lax.switch</code> / <code>jnp.select</code>）</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#练习-4：用-lax.switch-写一个分段函数，并说明它在-vmap-下的代价">进阶 01_高级变换与控制流 › 练习 4：用 <code>lax.switch</code> 写一个分段函数，并说明它在 vmap 下的代价</a></td>
+</tr>
+<tr>
+<td><code>jnp.sign</code></td>
+<td><a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a></td>
+</tr>
+<tr>
+<td><code>jnp.sin</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/03_grad/#第-3-章测验">入门 03_自动微分grad › 第 3 章测验</a>；<a href="/teaching/jax/zh/advanced/02_performance/#2.1-在-CPU、GPU-和-TPU-上分析-JAX-代码">进阶 02_JAX代码性能优化 › 2.1 在 CPU、GPU 和 TPU 上分析 JAX 代码</a></td>
+</tr>
+<tr>
+<td><code>jnp.sqrt</code></td>
+<td><a href="/teaching/jax/zh/basics/02_jit/#练习-2：用-lax.while_loop-实现牛顿法开平方">入门 02_JIT编译 › 练习 2：用 <code>lax.while_loop</code> 实现牛顿法开平方</a>；<a href="/teaching/jax/zh/basics/03_grad/#3.8-局限性与注意事项">入门 03_自动微分grad › 3.8 局限性与注意事项</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#练习-2：可以反向求导的「有上限的-while」——牛顿法开平方">进阶 01_高级变换与控制流 › 练习 2：可以反向求导的「有上限的 while」——牛顿法开平方</a>；<a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.7-jax.custom_jvp-自定义求导规则">进阶 04_进阶自动微分 › 4.7 jax.custom_jvp 自定义求导规则</a></td>
+</tr>
+<tr>
+<td><code>jnp.stack</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#4.9-第-4-章测验">入门 04_自动向量化vmap › 4.9 第 4 章测验</a></td>
+</tr>
+<tr>
+<td><code>jnp.sum</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.7-动手实践：应用-jit">入门 02_JIT编译 › 2.7 动手实践：应用 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#补充练习">入门 03_自动微分grad › 补充练习</a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.5-集体操作（lax.psum、lax.pmean-等）">入门 05_多设备并行pmap › 5.5 集体操作（<code>lax.psum</code>、<code>lax.pmean</code> 等）</a>；<a href="/teaching/jax/zh/advanced/05_interop_custom_ops/#动手练习">进阶 05_互操作性与自定义操作 › 动手练习</a>；<a href="/teaching/jax/zh/advanced/07_pallas/#测验">进阶 07_Pallas自定义内核 › 测验</a></td>
+</tr>
+<tr>
+<td><code>jnp.tensordot</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>jnp.transpose</code></td>
+<td><a href="/teaching/jax/zh/advanced/02_performance/">进阶 02_JAX代码性能优化 › 开头</a></td>
+</tr>
+<tr>
+<td><code>jnp.var</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🏋️-补充练习（含参考答案）">入门 06_状态管理 › 🏋️ 补充练习（含参考答案）</a></td>
+</tr>
+<tr>
+<td><code>jnp.vectorize</code></td>
+<td><a href="/teaching/jax/zh/basics/04_vmap/#4.8-动手实践：函数向量化">入门 04_自动向量化vmap › 4.8 动手实践：函数向量化</a></td>
+</tr>
+<tr>
+<td><code>jnp.where</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.5-使用-JAX-数组">入门 01_JAX简介 › 1.5 使用 JAX 数组</a>；<a href="/teaching/jax/zh/basics/02_jit/#2.4-Python-控制流与-jit">入门 02_JIT编译 › 2.4 Python 控制流与 <code>jit</code></a>；<a href="/teaching/jax/zh/basics/03_grad/#3.7-求导与控制流">入门 03_自动微分grad › 3.7 求导与控制流</a>；<a href="/teaching/jax/zh/basics/04_vmap/#4.2-介绍-jax.vmap">入门 04_自动向量化vmap › 4.2 介绍 <code>jax.vmap</code></a>；<a href="/teaching/jax/zh/basics/05_pmap/#5.7-调试-pmap-化的函数">入门 05_多设备并行pmap › 5.7 调试 pmap 化的函数</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#2.1-问题动机">入门 07_实战专题 › 2.1 问题动机</a></td>
+</tr>
+<tr>
+<td><code>jnp.zeros</code></td>
+<td><a href="/teaching/jax/zh/basics/01_introduction/#1.7-动手练习：基本数组操作">入门 01_JAX简介 › 1.7 动手练习：基本数组操作</a>；<a href="/teaching/jax/zh/advanced/01_transformations_control_flow/#1.2-精通-lax.scan-处理序列操作">进阶 01_高级变换与控制流 › 1.2 精通 lax.scan 处理序列操作</a>；<a href="/teaching/jax/zh/advanced/08_debugging/#4　Tracer-类错误大全">进阶 08_调试工具链 › 4　Tracer 类错误大全</a></td>
+</tr>
+<tr>
+<td><code>jnp.zeros_like</code></td>
+<td><a href="/teaching/jax/zh/advanced/04_advanced_autodiff/#4.2-雅可比向量积-(JVPs)-与-jax.jvp">进阶 04_进阶自动微分 › 4.2 雅可比向量积 (JVPs) 与 jax.jvp</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>nnx.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nnx.BatchStat</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a></td>
+</tr>
+<tr>
+<td><code>nnx.Dict</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a></td>
+</tr>
+<tr>
+<td><code>nnx.Dropout</code></td>
+<td><a href="/teaching/jax/zh/advanced/10_random_sharding/#速查表">进阶 10_随机数与分片 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>nnx.Linear</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>nnx.List</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a></td>
+</tr>
+<tr>
+<td><code>nnx.Module</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a></td>
+</tr>
+<tr>
+<td><code>nnx.Optimizer</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a></td>
+</tr>
+<tr>
+<td><code>nnx.Param</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>nnx.RngState</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>nnx.Rngs</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/">进阶 10_随机数与分片 › 开头</a></td>
+</tr>
+<tr>
+<td><code>nnx.State</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§5-综合实践：训练-→-checkpoint-→-导出-→-全新子进程独立推理">进阶 09_导出与部署 › §5 综合实践：训练 → checkpoint → 导出 → 全新子进程独立推理</a></td>
+</tr>
+<tr>
+<td><code>nnx.Variable</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>nnx.eval_shape</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#目录">进阶 09_导出与部署 › 目录</a></td>
+</tr>
+<tr>
+<td><code>nnx.get_partition_spec</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.4-将-pmap-与训练框架结合使用">进阶 06_大规模模型训练 › 6.4 将 pmap 与训练框架结合使用</a></td>
+</tr>
+<tr>
+<td><code>nnx.grad</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a></td>
+</tr>
+<tr>
+<td><code>nnx.jit</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a>；<a href="/teaching/jax/zh/advanced/10_random_sharding/#5.7-dropout-的-key-管理，以及-Flax-nnx.Rngs-的设计">进阶 10_随机数与分片 › 5.7 dropout 的 key 管理，以及 Flax <code>nnx.Rngs</code> 的设计</a></td>
+</tr>
+<tr>
+<td><code>nnx.logical_axis_rules</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.8-模型并行策略">进阶 06_大规模模型训练 › 6.8 模型并行策略</a></td>
+</tr>
+<tr>
+<td><code>nnx.merge</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>nnx.remat</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a></td>
+</tr>
+<tr>
+<td><code>nnx.replace_by_pure_dict</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#🗂️-速查表">进阶 09_导出与部署 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>nnx.scan</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>nnx.split</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>nnx.state</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.2-JAX-生态系统库（Flax,-Haiku）简介">进阶 06_大规模模型训练 › 6.2 JAX 生态系统库（Flax, Haiku）简介</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>nnx.to_pure_dict</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#🗂️-速查表">进阶 09_导出与部署 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>nnx.update</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/09_export_deploy/#目录">进阶 09_导出与部署 › 目录</a></td>
+</tr>
+<tr>
+<td><code>nnx.value_and_grad</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#🗂️-速查表">进阶 06_大规模模型训练 › 🗂️ 速查表</a></td>
+</tr>
+<tr>
+<td><code>nnx.vmap</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.6-梯度检查点（再物化）">进阶 06_大规模模型训练 › 6.6 梯度检查点（再物化）</a></td>
+</tr>
+<tr>
+<td><code>nnx.with_partitioning</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/">进阶 06_大规模模型训练 › 开头</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>optax.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>optax.MultiSteps</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>optax.adafactor</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.adam</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>optax.adamw</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.apply_if_finite</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></td>
+</tr>
+<tr>
+<td><code>optax.chain</code></td>
+<td><a href="/teaching/jax/zh/basics/06_state/#🔍-补充：生态库如何管理状态-——-Optax-与-Flax">入门 06_状态管理 › 🔍 补充：生态库如何管理状态 —— Optax 与 Flax</a>；<a href="/teaching/jax/zh/basics/07_practical_topics/#🗂️-速查表">入门 07_实战专题 › 🗂️ 速查表</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+<tr>
+<td><code>optax.clip_by_global_norm</code></td>
+<td><a href="/teaching/jax/zh/advanced/03_distributed/#动手练习">进阶 03_JAX分布式计算 › 动手练习</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.contrib</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.lamb</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.lars</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.lbfgs</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#5.2-用-Optax-的-L-BFGS-优化">进阶 11_科学计算与可微分仿真 › 5.2 用 Optax 的 L-BFGS 优化</a></td>
+</tr>
+<tr>
+<td><code>optax.lion</code></td>
+<td><a href="/teaching/jax/zh/basics/07_practical_topics/#学习目标">入门 07_实战专题 › 学习目标</a>；<a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.sgd</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.skip_not_finite</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.7-混合精度训练">进阶 06_大规模模型训练 › 6.7 混合精度训练</a></td>
+</tr>
+<tr>
+<td><code>optax.sm3</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.9-大规模优化算法">进阶 06_大规模模型训练 › 6.9 大规模优化算法</a></td>
+</tr>
+<tr>
+<td><code>optax.value_and_grad_from_state</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#5.2-用-Optax-的-L-BFGS-优化">进阶 11_科学计算与可微分仿真 › 5.2 用 Optax 的 L-BFGS 优化</a></td>
+</tr>
+<tr>
+<td><code>optax.warmup_cosine_decay_schedule</code></td>
+<td><a href="/teaching/jax/zh/advanced/06_large_scale_training/#6.3-模型参数和状态的处理">进阶 06_大规模模型训练 › 6.3 模型参数和状态的处理</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>ocp.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ocp.CheckpointManager</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.2-CheckpointManager：多步保存与保留策略">进阶 09_导出与部署 › §3.2 <code>CheckpointManager</code>：多步保存与保留策略</a></td>
+</tr>
+<tr>
+<td><code>ocp.StandardCheckpointer</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.1-基础回顾（详见进阶/06-§6.3）">进阶 09_导出与部署 › §3.1 基础回顾（详见进阶/06 §6.3）</a></td>
+</tr>
+<tr>
+<td><code>ocp.args.Composite</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#§3.4-与-Flax-NNX-配合：保存、恢复、继续训练">进阶 09_导出与部署 › §3.4 与 Flax NNX 配合：保存、恢复、继续训练</a></td>
+</tr>
+<tr>
+<td><code>ocp.checkpoint_managers.AnyPreservationPolicy</code></td>
+<td><a href="/teaching/jax/zh/advanced/09_export_deploy/#🗂️-速查表">进阶 09_导出与部署 › 🗂️ 速查表</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>pl.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pl.BlockSpec</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#速查表">进阶 07_Pallas自定义内核 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>pl.CostEstimate</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#速查表">进阶 07_Pallas自定义内核 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>pl.InterpretParams</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#§0-探针：确认-0.12-的-Pallas-API">进阶 07_Pallas自定义内核 › §0 探针：确认 0.12 的 Pallas API</a></td>
+</tr>
+<tr>
+<td><code>pl.cdiv</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#3.2-越界的块：读到的是「垃圾」，interpret-模式下是-NaN">进阶 07_Pallas自定义内核 › 3.2 越界的块：读到的是「垃圾」，interpret 模式下是 NaN</a></td>
+</tr>
+<tr>
+<td><code>pl.debug_print</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#3.4-TPU-模拟器能多查出哪些问题">进阶 07_Pallas自定义内核 › 3.4 TPU 模拟器能多查出哪些问题</a></td>
+</tr>
+<tr>
+<td><code>pl.load</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#§0-探针：确认-0.12-的-Pallas-API">进阶 07_Pallas自定义内核 › §0 探针：确认 0.12 的 Pallas API</a></td>
+</tr>
+<tr>
+<td><code>pl.num_programs</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#与已学章节的关系">进阶 07_Pallas自定义内核 › 与已学章节的关系</a></td>
+</tr>
+<tr>
+<td><code>pl.pallas_call</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#与已学章节的关系">进阶 07_Pallas自定义内核 › 与已学章节的关系</a></td>
+</tr>
+<tr>
+<td><code>pl.program_id</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#与已学章节的关系">进阶 07_Pallas自定义内核 › 与已学章节的关系</a></td>
+</tr>
+<tr>
+<td><code>pl.squeezed</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#速查表">进阶 07_Pallas自定义内核 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>pl.store</code></td>
+<td><a href="/teaching/jax/zh/advanced/07_pallas/#§0-探针：确认-0.12-的-Pallas-API">进阶 07_Pallas自定义内核 › §0 探针：确认 0.12 的 Pallas API</a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>checkify.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkify.all_checks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.check</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.checkify</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#速查表">进阶 08_调试工具链 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>checkify.debug_check</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.div_checks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.float_checks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.index_checks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.nan_checks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+<tr>
+<td><code>checkify.user_checks</code></td>
+<td><a href="/teaching/jax/zh/advanced/08_debugging/#3.2-jax.experimental.checkify">进阶 08_调试工具链 › 3.2 <code>jax.experimental.checkify</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3><code>sparse.*</code></h3>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>出现位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sparse.BCOO</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#速查表">进阶 11_科学计算与可微分仿真 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>sparse.BCOO.from_scipy_sparse</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#速查表">进阶 11_科学计算与可微分仿真 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>sparse.BCSR.from_bcoo</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#速查表">进阶 11_科学计算与可微分仿真 › 速查表</a></td>
+</tr>
+<tr>
+<td><code>sparse.grad</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.2-sparse.sparsify：让「稠密写法」的函数接受稀疏矩阵">进阶 11_科学计算与可微分仿真 › 3.2 <code>sparse.sparsify</code>：让「稠密写法」的函数接受稀疏矩阵</a></td>
+</tr>
+<tr>
+<td><code>sparse.linalg.lobpcg_standard</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.3-BCOO-+-CG，以及稀疏直接求解器的现状">进阶 11_科学计算与可微分仿真 › 3.3 BCOO + CG，以及稀疏直接求解器的现状</a></td>
+</tr>
+<tr>
+<td><code>sparse.linalg.spsolve</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.3-BCOO-+-CG，以及稀疏直接求解器的现状">进阶 11_科学计算与可微分仿真 › 3.3 BCOO + CG，以及稀疏直接求解器的现状</a></td>
+</tr>
+<tr>
+<td><code>sparse.sparsify</code></td>
+<td><a href="/teaching/jax/zh/advanced/11_scientific_computing/#3.2-sparse.sparsify：让「稠密写法」的函数接受稀疏矩阵">进阶 11_科学计算与可微分仿真 › 3.2 <code>sparse.sparsify</code>：让「稠密写法」的函数接受稀疏矩阵</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

@@ -1,0 +1,198 @@
+---
+layout: single
+title: "Core learning path (first pass)"
+permalink: /teaching/jax/en/core-path/
+author_profile: false
+share: false
+comments: false
+jax_lang: en
+jax_alt: /teaching/jax/zh/core-path/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "en", alt: "/teaching/jax/zh/core-path/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← Tutorial contents</a></nav><div class="jax-nb jax-doc">
+<p><strong>119</strong> must-read extras in total; <strong>243</strong> optional sections can be skipped on the first pass.</p>
+<p><strong>How to use it</strong>: work through the <strong>main text</strong> of each notebook in order (every unmarked explanation and code cell is part of the main path), plus the 🟢 Must-read extras listed below. Sections marked ⚪ Optional can wait until you need them. Try at least the first two exercises in each notebook: write your code in ✍️ Your answer, check it with 🧪 Self-check, and find reference solutions in the appendix at the end of the chapter.</p>
+<h2>Stage 1: Basics</h2>
+<h3><a href="/teaching/jax/en/basics/01_introduction/">basics/01_introduction</a>　(3 must-read · 4 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/01_introduction/#🔍-Extra-(1.2):-Three-more-behavior-differences-that-trip-people-up">🔍 Extra (1.2): Three more behavior differences that trip people up</a></li>
+<li><a href="/teaching/jax/en/basics/01_introduction/#🔍-Extra-(1.3)">🔍 Extra (1.3)</a></li>
+<li><a href="/teaching/jax/en/basics/01_introduction/#🔍-Extra-(1.5-a):-The-number-one-random-number-mistake:-reusing-a-key">🔍 Extra (1.5-a): The number one random-number mistake: reusing a key</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/basics/02_jit/">basics/02_jit</a>　(5 must-read · 9 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/02_jit/#🔍-Extra:-Ways-to-write-jit,-and-a-very-common-trap">🔍 Extra: Ways to write <code>jit</code>, and a very common trap</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#🔍-Extra:-Prefer-jnp.where-for-element-wise-conditions,-but-watch-out-for-NaN-in-gradients">🔍 Extra: Prefer <code>jnp.where</code> for element-wise conditions, but watch out for NaN in gradients</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#🔍-Extra:-Hard-requirements-and-details-for-static-arguments">🔍 Extra: Hard requirements and details for static arguments</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#🔍-Extra:-Use-jax.debug.print-for-debug-printing-and-jax.disable_jit()-for-debugging-logic">🔍 Extra: Use <code>jax.debug.print</code> for debug printing and <code>jax.disable_jit()</code> for debugging logic</a></li>
+<li><a href="/teaching/jax/en/basics/02_jit/#🔍-Extra:-Old-and-new-values-of-a-global-coexisting,-and-passing-large-arrays-as-arguments-too">🔍 Extra: Old and new values of a global coexisting, and passing large arrays as arguments too</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/basics/03_grad/">basics/03_grad</a>　(4 must-read · 7 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/03_grad/#🔍-Extra:-look-at-the-jaxpr-yourself,-and-how-jvp/vjp-relate-to-the-two-modes">🔍 Extra: look at the jaxpr yourself, and how <code>jvp</code>/<code>vjp</code> relate to the two modes</a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#🔍-Extra:-has_aux=True-for-functions-that-return-more-than-the-loss">🔍 Extra: <code>has_aux=True</code> for functions that return more than the loss</a></li>
+<li><a href="/teaching/jax/en/basics/03_grad/#🔍-Extra:-the-return-structure-when-combined-with-has_aux">🔍 Extra: the return structure when combined with <code>has_aux</code></a></li>
+<li><a href='/teaching/jax/en/basics/03_grad/#🔍-Extra-(special-topic):-NaN-gradients-and-the-"double-where"-trick'>🔍 Extra (special topic): NaN gradients and the "double where" trick</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/basics/04_vmap/">basics/04_vmap</a>　(7 must-read · 13 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Extra:-where-manual-vectorization-most-often-goes-wrong">🔍 Extra: where manual vectorization most often goes wrong</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Extra:-Python-print-vs.-jax.debug.print">🔍 Extra: Python <code>print</code> vs. <code>jax.debug.print</code></a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Extra:-no-Python-if-on-batched-data-inside-vmap">🔍 Extra: no Python <code>if</code> on batched data inside vmap</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Special-topic:-per-example-gradients">🔍 Special topic: per-example gradients</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Extra:-vmap-and-random-numbers,-mapping-over-keys">🔍 Extra: vmap and random numbers, mapping over keys</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Extra-(measured-in-this-environment):-pass-large-arrays-as-arguments;-don't-let-a-jit-function-capture-them-in-a-closure">🔍 Extra (measured in this environment): pass large arrays as arguments; don't let a jit function capture them in a closure</a></li>
+<li><a href="/teaching/jax/en/basics/04_vmap/#🔍-Extra:-under-batching,-lax.cond-becomes-select,-and-both-branches-run">🔍 Extra: under batching, <code>lax.cond</code> becomes <code>select</code>, and both branches run</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/basics/05_pmap/">basics/05_pmap</a>　(2 must-read · 3 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/05_pmap/#🔍-Extra:-the-actual-status-of-pmap-in-JAX-0.12">🔍 Extra: the actual status of <code>pmap</code> in JAX 0.12</a></li>
+<li><a href="/teaching/jax/en/basics/05_pmap/#⚠️-Special-topic:-gradients-become-N-times-larger-in-shard_map-(the-top-pmap-→-shard_map-migration-pitfall)">⚠️ Special topic: gradients become N times larger in shard_map (the top pmap → shard_map migration pitfall)</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/basics/06_state/">basics/06_state</a>　(4 must-read · 6 optional to skip)</h3>
+<ul>
+<li><a href='/teaching/jax/en/basics/06_state/#🔍-Extra:-the-"runs-only-once-during-tracing"-trap-when-modifying/reading-globals-inside-jit'>🔍 Extra: the "runs only once during tracing" trap when modifying/reading globals inside jit</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-lax.scan's-carry-is-the-state;-record-a-trajectory-with-per-step-outputs">🔍 Extra: <code>lax.scan</code>'s carry is the state; record a trajectory with per-step outputs</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-a-random-key-is-itself-a-piece-of-state-that-must-be-passed-explicitly">🔍 Extra: a random key is itself a piece of state that must be passed explicitly</a></li>
+<li><a href="/teaching/jax/en/basics/06_state/#🔍-Extra:-use-out_axes-to-avoid-needlessly-copying-shared-state">🔍 Extra: use <code>out_axes</code> to avoid needlessly copying shared state</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/basics/07_practical_topics/">basics/07_practical_topics</a>　(16 must-read · 41 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#Topic-1-Recompilation:-triggers,-diagnosis,-and-fixes">Topic 1 Recompilation: triggers, diagnosis, and fixes</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#1.2-How-it-works:-what's-in-the-jit-cache-key">1.2 How it works: what's in the jit cache key</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#1.5-✅-Fixes">1.5 ✅ Fixes</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#💡-Practical-rule">💡 Practical rule</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.2-Double-where:-how-it-works-and-a-general-pattern">2.2 Double <code>where</code>: how it works and a general pattern</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.3-Stable-logsumexp-/-softmax-/-log_softmax">2.3 Stable logsumexp / softmax / log_softmax</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#2.4-Locating-NaNs-with-jax_debug_nans-(measured-behavior-in-0.12)">2.4 Locating NaNs with <code>jax_debug_nans</code> (measured behavior in 0.12)</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#Topic-3-Choosing-between-jacfwd-/-jacrev-/-jvp-/-vjp">Topic 3 Choosing between jacfwd / jacrev / jvp / vjp</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#3.4-❌-Common-mistake:-building-$J$-when-you-only-need-$Jv$">3.4 ❌ Common mistake: building $J$ when you only need $Jv$</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#4.3-❌-Common-mistakes">4.3 ❌ Common mistakes</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#5.4-❌-Common-mistakes,-measured">5.4 ❌ Common mistakes, measured</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#6.5-❌-Common-mistakes,-measured">6.5 ❌ Common mistakes, measured</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#6.6-✅-A-standard-template-for-the-training-step">6.6 ✅ A standard template for the training step</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#7.4-❌-Common-mistakes,-measured">7.4 ❌ Common mistakes, measured</a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#7.5-TrainState:-register_dataclass-vs.-NamedTuple">7.5 TrainState: <code>register_dataclass</code> vs. <code>NamedTuple</code></a></li>
+<li><a href="/teaching/jax/en/basics/07_practical_topics/#✔-Practical-rules-checklist">✔ Practical rules checklist</a></li>
+</ul>
+<h2>Stage 2: Debugging and random numbers (Advanced 08 and 10, right after Basics)</h2>
+<h3><a href="/teaching/jax/en/advanced/08_debugging/">advanced/08_debugging</a>　(14 must-read · 36 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#0-Symptom-lookup-table">0 Symptom lookup table</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1-Seeing-values:-runtime-numbers-inside-compiled-code">1 Seeing values: runtime numbers inside compiled code</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#1.4-jax.disable_jit():-a-debugging-aid-and-a-bisection-tool">1.4 <code>jax.disable_jit()</code>: a debugging aid and a bisection tool</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#2-Seeing-the-program:-what-JAX-actually-traced-and-compiled">2 Seeing the program: what JAX actually traced and compiled</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#3-Numerical-problems:-NaN,-inf,-out-of-bounds,-division-by-zero-and-wrong-gradients">3 Numerical problems: NaN, inf, out-of-bounds, division by zero and wrong gradients</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#3.2-jax.experimental.checkify">3.2 <code>jax.experimental.checkify</code></a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#4.1-TracerBoolConversionError">4.1 <code>TracerBoolConversionError</code></a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#4.5-Tracers-in-boolean-mask-indexing,-shapes-and-slices">4.5 Tracers in boolean mask indexing, shapes and slices</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#4.6-UnexpectedTracerError:-tracer-leaks">4.6 <code>UnexpectedTracerError</code>: tracer leaks</a></li>
+<li><a href='/teaching/jax/en/advanced/08_debugging/#5.2-jax_explain_cache_misses:-three-explanations,-and-one-case-where-it-"goes-quiet"'>5.2 <code>jax_explain_cache_misses</code>: three explanations, and one case where it "goes quiet"</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#5.5-Slow-code:-what-to-check,-in-order">5.5 Slow code: what to check, in order</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#7.3-jax.live_arrays():-finding-arrays-that-weren't-freed">7.3 <code>jax.live_arrays()</code>: finding arrays that weren't freed</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#9.4-Hands-on-recap">9.4 Hands-on recap</a></li>
+<li><a href="/teaching/jax/en/advanced/08_debugging/#Chapter-summary">Chapter summary</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/10_random_sharding/">advanced/10_random_sharding</a>　(12 must-read · 20 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#1-Design:-why-there's-no-global-state">1 Design: why there's no global state</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#4.5-&quot;Random-numbers-aren't-guaranteed-to-match-across-versions&quot;,-and-the-10.81-from-Chapter-1">4.5 "Random numbers aren't guaranteed to match across versions", and the 10.81 from Chapter 1</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5-Key-management-patterns">5 Key management patterns</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.2-split(key,-n)-makes-several-at-once">5.2 <code>split(key, n)</code> makes several at once</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.3-fold_in(key,-step):-deriving-keys-for-training-steps-/-data-indices">5.3 <code>fold_in(key, step)</code>: deriving keys for training steps / data indices</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.4-Putting-the-key-in-the-carry-of-lax.scan">5.4 Putting the key in the carry of <code>lax.scan</code></a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#5.5-Mapping-over-a-key-array-with-vmap">5.5 Mapping over a key array with <code>vmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#6-Common-pitfalls">6 Common pitfalls</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#6.2-Capturing-a-key-in-a-closure-inside-jit:-the-random-numbers-become-constants">6.2 Capturing a key in a closure inside jit: the random numbers become constants</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#6.4-Python-random-/-NumPy-random-numbers-run-only-once-in-jit,-during-tracing">6.4 Python <code>random</code> / NumPy random numbers run only once in jit, during tracing</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#8-Practical-rules-checklist">8 Practical rules checklist</a></li>
+<li><a href="/teaching/jax/en/advanced/10_random_sharding/#Chapter-summary">Chapter summary</a></li>
+</ul>
+<h2>Stage 3: Advanced chapters 1–6</h2>
+<h3><a href="/teaching/jax/en/advanced/01_transformations_control_flow/">advanced/01_transformations_control_flow</a>　(6 must-read · 10 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#🔍-Extra:-reading-carry-type-mismatch-errors">🔍 Extra: reading carry-type mismatch errors</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#🔍-Extra:-lax.switch-and-lax.select_n">🔍 Extra: <code>lax.switch</code> and <code>lax.select_n</code></a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#🔍-Extra:-cond-turns-into-select-under-vmap">🔍 Extra: <code>cond</code> turns into <code>select</code> under <code>vmap</code></a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#1.6-Advanced-masking-techniques">1.6 Advanced masking techniques</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#Course-code:-masking-attention-scores">Course code: masking attention scores</a></li>
+<li><a href="/teaching/jax/en/advanced/01_transformations_control_flow/#🔍-Extra:-four-problems-with-capturing-large-arrays-in-closures">🔍 Extra: four problems with capturing large arrays in closures</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/02_performance/">advanced/02_performance</a>　(2 must-read · 6 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/02_performance/#🔍-Extra">🔍 Extra</a></li>
+<li><a href="/teaching/jax/en/advanced/02_performance/#Why-v2/v3-are-faster">Why v2/v3 are faster</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/03_distributed/">advanced/03_distributed</a>　(6 must-read · 11 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#🔍-Extra:-memory-and-communication-budgets-for-the-three-kinds-of-parallelism">🔍 Extra: memory and communication budgets for the three kinds of parallelism</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#Device-data-residency">Device data residency</a></li>
+<li><a href='/teaching/jax/en/advanced/03_distributed/#🔍-Extra:-three-"views"-of-the-same-SPMD-program'>🔍 Extra: three "views" of the same SPMD program</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#Other-collectives">Other collectives</a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#🔍-Extra:-combining-a-2D-mesh-with-PartitionSpec">🔍 Extra: combining a 2D mesh with <code>PartitionSpec</code></a></li>
+<li><a href="/teaching/jax/en/advanced/03_distributed/#🔍-Extra:-AxisType-—-Explicit-/-Auto-/-Manual">🔍 Extra: <code>AxisType</code> — Explicit / Auto / Manual</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/04_advanced_autodiff/">advanced/04_advanced_autodiff</a>　(6 must-read · 9 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#🔍-Extra:-reverse-mode-=-linearize-+-transpose">🔍 Extra: reverse mode = linearize + transpose</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#🔍-Extra:-signature-details,-residuals,-and-nondiff_argnums">🔍 Extra: signature details, residuals, and <code>nondiff_argnums</code></a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#🔍-Extra:-verifying-custom-rules-with-jax.test_util.check_grads">🔍 Extra: verifying custom rules with <code>jax.test_util.check_grads</code></a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#🔍-Extra:-JVP-rules-must-be-linear-in-the-tangent">🔍 Extra: JVP rules must be linear in the tangent</a></li>
+<li><a href="/teaching/jax/en/advanced/04_advanced_autodiff/#🔍-Extra:-differentiability-of-each-control-flow-primitive-at-a-glance-(tested)">🔍 Extra: differentiability of each control-flow primitive at a glance (tested)</a></li>
+<li><a href='/teaching/jax/en/advanced/04_advanced_autodiff/#🔍-Extra:-tested-gradient-behavior-of-common-"non-differentiable"-ops'>🔍 Extra: tested gradient behavior of common "non-differentiable" ops</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/05_interop_custom_ops/">advanced/05_interop_custom_ops</a>　(1 must-read · 7 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/05_interop_custom_ops/#🔍-Extra">🔍 Extra</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/06_large_scale_training/">advanced/06_large_scale_training</a>　(5 must-read · 8 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#🔍-Extra:-how-many-bytes-does-each-parameter-really-need?-And-how-big-are-activations?">🔍 Extra: how many bytes does each parameter really need? And how big are activations?</a></li>
+<li><a href='/teaching/jax/en/advanced/06_large_scale_training/#🔍-Extra:-a-few-"new-rules"-for-NNX-in-Flax-0.12'>🔍 Extra: a few "new rules" for NNX in Flax 0.12</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#🔍-Extra:-when-is-accumulation-not-equal-to-a-large-batch?">🔍 Extra: when is accumulation <strong>not equal</strong> to a large batch?</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#🔍-Extra:-stacking-layers-with-lax.scan-+-checkpointing-is-the-standard-structure-for-large-models">🔍 Extra: stacking layers with <code>lax.scan</code> + checkpointing is the standard structure for large models</a></li>
+<li><a href="/teaching/jax/en/advanced/06_large_scale_training/#Things-to-keep-in-mind">Things to keep in mind</a></li>
+</ul>
+<h2>Stage 4: Pick what you need (Advanced 07, 09, 11)</h2>
+<h3><a href="/teaching/jax/en/advanced/09_export_deploy/">advanced/09_export_deploy</a>　(6 must-read · 12 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2-jax.export:-exporting-the-computation-graph-as-a-portable-program">§2 <code>jax.export</code>: exporting the computation graph as a portable program</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.2-Serialize-to-a-file-and-run-it-in-a-brand-new-subprocess">§2.2 Serialize to a file and run it in a brand-new subprocess</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.3-Shape-polymorphism:-export-once,-handle-any-batch-size">§2.3 Shape polymorphism: export once, handle any batch size</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§2.6-Version-compatibility:-three-layers-of-version-numbers">§2.6 Version compatibility: three layers of version numbers</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.2-CheckpointManager:-multi-step-saving-and-retention-policies">§3.2 <code>CheckpointManager</code>: multi-step saving and retention policies</a></li>
+<li><a href="/teaching/jax/en/advanced/09_export_deploy/#§3.4-Working-with-Flax-NNX:-save,-restore,-keep-training">§3.4 Working with Flax NNX: save, restore, keep training</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/07_pallas/">advanced/07_pallas</a>　(9 must-read · 17 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#§1-Why-Pallas">§1 Why Pallas</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#§2-Programming-model">§2 Programming model</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#2.2-grid,-BlockSpec-and-pl.program_id">2.2 <code>grid</code>, <code>BlockSpec</code> and <code>pl.program_id</code></a></li>
+<li><a href='/teaching/jax/en/advanced/07_pallas/#3.2-Out-of-bounds-blocks:-you-read-"garbage",-which-is-NaN-in-interpret-mode'>3.2 Out-of-bounds blocks: you read "garbage", which is NaN in interpret mode</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#§4-Advanced-kernels">§4 Advanced kernels</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#4.3-Handling-boundaries-with-masks">4.3 Handling boundaries with masks</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#4.4-Reductions-across-the-grid">4.4 Reductions across the grid</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#5.3-grad:-not-differentiable-by-default;-use-custom_vjp-+-a-Pallas-backward-kernel">5.3 <code>grad</code>: not differentiable by default; use <code>custom_vjp</code> + a Pallas backward kernel</a></li>
+<li><a href="/teaching/jax/en/advanced/07_pallas/#§6-Notes-on-GPU/TPU">§6 Notes on GPU/TPU</a></li>
+</ul>
+<h3><a href="/teaching/jax/en/advanced/11_scientific_computing/">advanced/11_scientific_computing</a>　(11 must-read · 24 optional to skip)</h3>
+<ul>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#1-Why-use-JAX-for-scientific-computing">1 Why use JAX for scientific computing</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#2-The-finite-difference-Poisson-equation">2 The finite-difference Poisson equation</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#2.3-Solving-with-jax.scipy.sparse.linalg.cg">2.3 Solving with <code>jax.scipy.sparse.linalg.cg</code></a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#4-Implicit-differentiation-of-solvers">4 Implicit differentiation of solvers</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#4.3-The-two-ways-to-differentiate:-implementation-and-cross-check">4.3 The two ways to differentiate: implementation and cross-check</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#4.4-symmetric-and-transpose_solve:-the-pitfall-with-nonsymmetric-operators">4.4 <code>symmetric</code> and <code>transpose_solve</code>: the pitfall with nonsymmetric operators</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#4.5-jax.scipy.sparse.linalg.cg-is-itself-implicit-differentiation">4.5 <code>jax.scipy.sparse.linalg.cg</code> is itself implicit differentiation</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#5-Inverse-problem:-recovering-the-diffusion-coefficient-$k(x)$">5 Inverse problem: recovering the diffusion coefficient $k(x)$</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#6-Time-dependent-problems:-the-heat-equation">6 Time-dependent problems: the heat equation</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#6.2-Sensitivities:-gradients-with-respect-to-physical-parameters-and-initial-conditions">6.2 Sensitivities: gradients with respect to physical parameters and initial conditions</a></li>
+<li><a href="/teaching/jax/en/advanced/11_scientific_computing/#9.2-The-checklist">9.2 The checklist</a></li>
+</ul>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

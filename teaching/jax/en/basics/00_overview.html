@@ -1,0 +1,418 @@
+---
+layout: single
+title: "Basics · Overview"
+permalink: /teaching/jax/en/basics/00_overview/
+author_profile: false
+share: false
+comments: false
+jax_lang: en
+jax_alt: /teaching/jax/zh/basics/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/jax-notebook.css">
+<script>window.JAX_PAGE = {lang: "en", alt: "/teaching/jax/zh/basics/00_overview/"};</script>
+<script src="/assets/js/jax-notebook.js"></script>
+{% raw %}
+<nav class="jax-bar"><a class="jax-bar__home" href="/teaching/jax/">← Tutorial contents</a><span class="jax-bar__part">Basics</span><span class="jax-bar__actions"><a class="jax-btn jax-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/jax/en/basics/00_overview.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="jax-btn" href="/files/jax/en/basics/00_overview.ipynb" download>Download .ipynb</a></span></nav><div class="jax-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=b90fe8fe"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>These notes follow the apxml.com course <a href="https://apxml.com/courses/getting-started-with-jax" rel="noopener" target="_blank">Getting Started with JAX</a>. There are 6 chapters, plus one extra chapter of practical topics at the end. Each chapter is one notebook. All code was run on JAX 0.12.0.1 / Python 3.14 / CPU, and the outputs are saved in the files, so you can read the results without running anything.</p>
+<p>The tutorial has two parts: <strong>Basics</strong> (this part, Chapters 0–7) and <strong><a href="/teaching/jax/en/advanced/00_overview/">Advanced</a></strong> (Chapters 0–11, where Chapters 7–11 are extra chapters).</p>
+<p><strong>How to use these notes</strong></p>
+<ol>
+<li>Open a notebook in VS Code or Jupyter and pick the <code>jax-study</code> kernel from <code>.venv</code>.</li>
+<li>Each chapter goes in this order: course explanation → course code → 🔍 Extra → exercises → quiz (answers folded) → version notes → summary and cheat sheet → appendix: reference solutions.</li>
+<li>To do an exercise, write your code in the "✍️ Your answer" cell under the question, then run the "🧪 Self-check" cell right after it. ✅ means you passed; ⏳ means a name the exercise asks for isn't defined yet; any other error tells you what's wrong. The self-check only checks whether your result is correct and never reveals the answer. Reference solutions are in the appendix at the end of each chapter.</li>
+</ol>
+<p><strong>Conventions</strong></p>
+<ul>
+<li>The main code uses the style recommended for JAX 0.12. Outdated code goes in <code># ❌ Old style</code> cells, followed right away by <code># ✅ Recommended</code>.</li>
+<li>Things that need extra attention are marked with <code>&gt; ⚠️ Note</code>.</li>
+<li>Important conclusions come with an <code>assert</code>. If a rerun raises no errors, those conclusions still hold in your environment.</li>
+</ul>
+<blockquote>
+<p>The explanations reorganize the course's key points in my own words, and each section starts with a link to the original course page. The quiz questions are written from the chapter content.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=51ad72dd"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Chapter-index">Chapter index<a class="anchor-link" href="#Chapter-index">¶</a></h2><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Notebook</th>
+<th>Core content</th>
+<th>Special topics</th>
+<th>Version notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/jax/en/basics/01_introduction/">01_introduction</a></td>
+<td>JAX vs. NumPy, function transformations, arrays, devices</td>
+<td><code>x.device()</code> → <code>x.device</code>; float32 by default; asynchronous dispatch; <code>.at[]</code> accumulates on repeated indices</td>
+<td><a href="/teaching/jax/en/basics/01_introduction/#Version-notes">24 items</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/jax/en/basics/02_jit/">02_jit</a></td>
+<td>Tracing and compilation, control flow, static arguments, common pitfalls</td>
+<td><strong>Table of recompilation triggers</strong> (8 kinds, each with an assertion on the compile count); bucketed padding</td>
+<td><a href="/teaching/jax/en/basics/02_jit/#Version-notes">18 items</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/jax/en/basics/03_grad/">03_grad</a></td>
+<td>grad, reverse mode, higher-order derivatives, value_and_grad</td>
+<td><strong>NaN gradients and the double <code>where</code></strong>; <strong>how to choose jacfwd vs. jacrev</strong>; <code>custom_jvp</code></td>
+<td><a href="/teaching/jax/en/basics/03_grad/#Version-notes">18 items</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/jax/en/basics/04_vmap/">04_vmap</a></td>
+<td>vmap, in_axes/out_axes, nesting, composing transformations</td>
+<td><strong>Per-example gradients</strong> (DP-SGD, finding hard examples, memory estimates); under batching, both branches of <code>cond</code> run</td>
+<td><a href="/teaching/jax/en/basics/04_vmap/#Version-notes">19 items</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/jax/en/basics/05_pmap/">05_pmap</a></td>
+<td>SPMD, pmap, collective operations, debugging</td>
+<td>Every pmap example comes with a <strong>modern-style</strong> version; <strong>the N× gradient in shard_map</strong>; migration checklist</td>
+<td><a href="/teaching/jax/en/basics/05_pmap/#Version-notes">23 items</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/jax/en/basics/06_state/">06_state</a></td>
+<td>Pure functions, explicit state passing, PyTrees, optimizer state</td>
+<td><strong>Migrating to the new PyTree API</strong>; hand-written momentum SGD / Adam (compared term by term with Optax in topic 5 of Chapter 07); <code>donate_argnums</code></td>
+<td><a href="/teaching/jax/en/basics/06_state/#Version-notes">21 items</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="/teaching/jax/en/basics/07_practical_topics/">07_practical_topics</a></td>
+<td>Cross-chapter review</td>
+<td>Keeping recompilation under control (with a compile-budget tool), numerical stability, choosing a Jacobian method, per-example gradients, hand-written optimizers, buffer donation, PyTrees; capstone project: train an MLP classifier from scratch, 99.72% test accuracy, compiled only once</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=bc857325"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Environment-check">Environment check<a class="anchor-link" href="#Environment-check">¶</a></h2><p>Run the cell below to confirm that the kernel uses the JAX from <code>.venv</code>.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=56ca5d12">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">jax</span><span class="o">,</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python :"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"JAX    :"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Backend:"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">default_backend</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Devices:"</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">devices</span><span class="p">())</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Example array:"</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"| dtype:"</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="s2">"| device:"</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python : 3.14.7
+JAX    : 0.12.0.1
+NumPy  : 2.5.4
+Backend: cpu
+Devices: [CpuDevice(id=0)]
+Example array: [0. 1. 2.] | dtype: float32 | device: cpu:0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=371dec04"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="⚠️-Known-issue-in-this-environment:-the-jaxlib-0.12.0.1-CPU-backend-silently-returns-wrong-results">⚠️ Known issue in this environment: the jaxlib 0.12.0.1 CPU backend silently returns wrong results<a class="anchor-link" href="#⚠️-Known-issue-in-this-environment:-the-jaxlib-0.12.0.1-CPU-backend-silently-returns-wrong-results">¶</a></h2><p>I found this while writing Chapter 4. If a <code>jit</code> function captures a constant matrix through a closure, multiplies it on the left of the data (<code>W @ x</code>), and then sums, the YNNPACK fusion in XLA:CPU compiles it into a <strong>wrong result</strong>, with no error and no warning.</p>
+<ul>
+<li>On this machine it goes wrong at n=128 and works at n≤64. The threshold depends on the shapes (Advanced Chapter 2 uses a different set of shapes, and there it already fails at n=64).</li>
+<li>So far it has only reproduced on macOS (Apple Silicon). In our Linux x86 test (Docker, close to a Colab environment) it did not show up, and the affected chapters automatically skip the "bug is present" assertions there.</li>
+<li>Writing <code>x @ W</code>, or multiplying without summing, gives correct results.</li>
+<li><strong>It happens without vmap too</strong>: <code>jit(lambda X: jnp.sum(W @ X, axis=0))</code> is wrong, and replacing <code>sum</code> with <code>max</code> is just as wrong.</li>
+<li><strong>float64 is not affected</strong>, but with x64 enabled, explicit float32 arrays still trigger it (see <a href="/teaching/jax/en/advanced/11_scientific_computing/">Advanced 11 §9.1</a>).</li>
+<li>The issue first appeared in jaxlib 0.10.2; 0.10.1 is fine (confirmed by bisection).</li>
+<li>The cause is that the constant gets pulled inside <code>__ynn_fusion</code>. <a href="/teaching/jax/en/advanced/02_performance/">Advanced Chapter 2</a> found this by comparing the HLO.</li>
+<li>Passing the matrix in as a function argument gives the correct result.</li>
+<li>Setting <code>XLA_FLAGS=--xla_cpu_experimental_ynn_fusion_type=-reduce</code> before <code>import jax</code> also fixes it.</li>
+</ul>
+<p>The comparison below runs in a subprocess (XLA flags must be set before JAX initializes, so we need a fresh process):</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=201e8682">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+<span class="s1">    import jax, jax.numpy as jnp, numpy as np</span>
+<span class="s1">    W = jax.random.normal(jax.random.key(1), (128, 128)) / jnp.sqrt(128.0)</span>
+<span class="s1">    X = jax.random.normal(jax.random.key(2), (50, 128))</span>
+<span class="s1">    ref = (np.asarray(W, np.float64) @ np.asarray(X, np.float64).T).sum(0)</span>
+<span class="s1">    closure = jax.jit(jax.vmap(lambda x: jnp.sum(W @ x)))(X)                          # W captured by the closure</span>
+<span class="s1">    as_arg  = jax.jit(jax.vmap(lambda W, x: jnp.sum(W @ x), in_axes=(None, 0)))(W, X)  # W passed as an argument</span>
+<span class="s1">    print(f"  W captured by closure: max error = {np.abs(closure - ref).max():.3g} | W as argument: max error = {np.abs(as_arg - ref).max():.3g}")</span>
+<span class="s1">'''</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">flags</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"--xla_cpu_experimental_ynn_fusion_type=-reduce"</span><span class="p">]:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="n">probe</span><span class="p">],</span> <span class="n">env</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="n">XLA_FLAGS</span><span class="o">=</span><span class="n">flags</span><span class="p">),</span>
+                       <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"XLA_FLAGS=</span><span class="si">{</span><span class="n">flags</span><span class="si">!r}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">r</span><span class="o">.</span><span class="n">stderr</span><span class="p">[</span><span class="o">-</span><span class="mi">400</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>XLA_FLAGS='':
+  W captured by closure: max error = 107 | W as argument: max error = 5.96e-06
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>XLA_FLAGS='--xla_cpu_experimental_ynn_fusion_type=-reduce':
+  W captured by closure: max error = 7.63e-06 | W as argument: max error = 7.63e-06
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=ad04f05b"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><strong>How to avoid it day to day</strong></p>
+<ul>
+<li>Pass large arrays such as model parameters and weights in as function arguments, and don't let <code>jit</code> capture them through a closure. That's a good habit anyway: arrays in a closure are baked into the program as constants, which slows compilation, and the program won't pick up new values when they change.</li>
+<li>Cross-check key numbers against a NumPy float64 reference.</li>
+<li>For a permanent fix, add <code>export XLA_FLAGS=--xla_cpu_experimental_ynn_fusion_type=-reduce</code> to <code>.venv/bin/activate</code>, or switch to another jax/jaxlib version and verify again.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=03d0e137"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="⚠️-Known-issue-2-in-this-environment:-a-globally-enabled-jax_debug_nans-misses-NaNs-after-vmap-has-been-used">⚠️ Known issue 2 in this environment: a globally enabled <code>jax_debug_nans</code> misses NaNs after <code>vmap</code> has been used<a class="anchor-link" href="#⚠️-Known-issue-2-in-this-environment:-a-globally-enabled-jax_debug_nans-misses-NaNs-after-vmap-has-been-used">¶</a></h2><p>I found this while writing Chapter 7. After turning it on globally with <code>jax.config.update("jax_debug_nans", True)</code>, once the process has called <code>vmap</code> even once (even somewhere completely unrelated), jit functions that already ran <strong>no longer raise</strong> when they produce a NaN. They just quietly return <code>nan</code>.</p>
+<ul>
+<li>Eager operations used earlier behave the same way. For example, if you called <code>jnp.log</code> before, calling it on a negative number afterwards no longer raises.</li>
+<li>Only newly compiled computations are still caught.</li>
+<li>You don't even need to execute the vmap; tracing it once is enough, e.g. <code>jax.make_jaxpr(jax.vmap(...))</code> (see <a href="/teaching/jax/en/advanced/08_debugging/">Advanced 08</a>).</li>
+<li>Turning it on with <code>with jax.debug_nans(True):</code> doesn't have this problem. NaNs are caught correctly even if a vmap was traced earlier inside the same <code>with</code> block.</li>
+</ul>
+<p><strong>How to avoid it</strong> (in order of preference): ① wrap the step you want to check in <code>with jax.debug_nans(True):</code>; ② if you must turn it on globally, call <code>jax.clear_caches()</code> once right after; ③ for checks that stay in the code long term, use <code>jax.experimental.checkify</code> instead. None of these three is affected. See topic 2 of <a href="/teaching/jax/en/basics/07_practical_topics/">07_practical_topics</a> and <a href="/teaching/jax/en/advanced/08_debugging/">Advanced 08: Debugging toolchain</a>. The issue first appeared in 0.8.0; 0.7.2 is fine (confirmed by bisection).</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=70a15a01">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+<span class="s1">    import sys, jax, jax.numpy as jnp</span>
+<span class="s1">    if sys.argv[3] == "1":</span>
+<span class="s1">        jax.debug_nans(True).__enter__()              # with style (same as putting the whole block inside a with)</span>
+<span class="s1">    else:</span>
+<span class="s1">        jax.config.update("jax_debug_nans", True)     # global style</span>
+<span class="s1">    f = jax.jit(lambda x: jnp.log(x))</span>
+<span class="s1">    f(jnp.array(2.0)).block_until_ready()            # run once normally first</span>
+<span class="s1">    if sys.argv[1] == "1":</span>
+<span class="s1">        jax.vmap(lambda x: x * 2)(jnp.ones(3))        # call an unrelated vmap once</span>
+<span class="s1">    if sys.argv[2] == "1":</span>
+<span class="s1">        jax.clear_caches()                            # workaround</span>
+<span class="s1">    try:</span>
+<span class="s1">        print("  no error, result =", f(jnp.array(-1.0)))</span>
+<span class="s1">    except FloatingPointError:</span>
+<span class="s1">        print("  caught FloatingPointError")</span>
+<span class="s1">'''</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">vm</span><span class="p">,</span> <span class="n">clr</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"vmap never used"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"vmap used"</span><span class="p">),</span>
+                            <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"vmap used + clear_caches()"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"vmap used, with style"</span><span class="p">)]:</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="n">probe</span><span class="p">,</span> <span class="n">vm</span><span class="p">,</span> <span class="n">clr</span><span class="p">,</span> <span class="n">ctx</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">results</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"caught"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"vmap never used"</span><span class="p">]</span> <span class="ow">and</span> <span class="s2">"no error"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"vmap used"</span><span class="p">]</span> <span class="ow">and</span> <span class="s2">"caught"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"vmap used + clear_caches()"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="s2">"caught"</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"vmap used, with style"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>vmap never used:
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+  caught FloatingPointError
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>vmap used:
+no error, result = nan
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>vmap used + clear_caches():
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+  caught FloatingPointError
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>vmap used, with style:
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+Invalid nan value encountered in the output of a jax.jit function. Calling the de-optimized version.
+  caught FloatingPointError
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=541f97f7"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Outdated-APIs:-old-vs.-new-cheat-sheet-(as-of-JAX-0.12)">Outdated APIs: old vs. new cheat sheet (as of JAX 0.12)<a class="anchor-link" href="#Outdated-APIs:-old-vs.-new-cheat-sheet-(as-of-JAX-0.12)">¶</a></h2><table>
+<thead>
+<tr>
+<th>Old style</th>
+<th>What happens in 0.12</th>
+<th>Current style</th>
+<th>Ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x.device()</code></td>
+<td><code>TypeError: 'Device' object is not callable</code></td>
+<td><code>x.device</code> (attribute), <code>x.devices()</code>, <code>x.sharding</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>DeviceArray</code> / <code>ShardedDeviceArray</code></td>
+<td>No longer exists</td>
+<td>Unified as <code>jax.Array</code></td>
+<td>1, 5</td>
+</tr>
+<tr>
+<td><code>pip install jaxlib[cuda11_cudnn82]</code></td>
+<td>No longer exists</td>
+<td><code>pip install "jax[cuda12]"</code> / <code>"jax[cuda13]"</code> / <code>"jax[tpu]"</code>, requires Python ≥ 3.12</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>jax.random.PRNGKey(0)</code></td>
+<td>Works, but it's the legacy interface</td>
+<td><code>jax.random.key(0)</code> (typed key)</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>from jax.config import config</code></td>
+<td><code>ModuleNotFoundError</code></td>
+<td><code>jax.config.update("jax_enable_x64", True)</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>jax.tree_map</code> / <code>jax.tree_leaves</code> …</td>
+<td>Removed</td>
+<td><code>jax.tree.map</code> / <code>jax.tree.leaves</code> … (or <code>jax.tree_util.*</code>)</td>
+<td>4, 6</td>
+</tr>
+<tr>
+<td><code>jax.pmap</code></td>
+<td>Works with no warning, but the docs call it the "Old way…"</td>
+<td><code>jax.jit</code> + <code>NamedSharding</code>, or <code>jax.shard_map</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.experimental.shard_map</code></td>
+<td>DeprecationWarning</td>
+<td><code>jax.shard_map</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.experimental.maps</code></td>
+<td><code>ModuleNotFoundError</code></td>
+<td><code>jax.make_mesh</code> + <code>jax.sharding</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>jax.device_put_replicated</code> / <code>device_put_sharded</code></td>
+<td><code>AttributeError</code></td>
+<td><code>jax.device_put(x, NamedSharding(mesh, P(...)))</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>dtype=jnp.float64</code> gives you 64-bit</td>
+<td>Truncated to float32 with a warning</td>
+<td>Enable <code>jax_enable_x64</code> at startup</td>
+<td>1, 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="The-most-common-pitfall-in-each-chapter">The most common pitfall in each chapter<a class="anchor-link" href="#The-most-common-pitfall-in-each-chapter">¶</a></h2><ul>
+<li><strong>Chapter 1</strong>: JAX defaults to float32 on every device. JAX uses asynchronous dispatch, not "lazy evaluation".</li>
+<li><strong>Chapter 2</strong>: if a Python <code>if</code> inside the function tests some argument, that argument must be marked static. Marking only other arguments still raises <code>TracerBoolConversionError</code>. When the value of a non-static argument changes, jit doesn't recompile; it raises an error.</li>
+<li><strong>Chapter 3</strong>: with plain <code>grad</code> and no <code>jit</code>, a Python <code>if</code> inside the function works fine. <code>grad(abs)(0.0)</code> is 1.0. <code>lax.while_loop</code> doesn't support reverse-mode differentiation.</li>
+<li><strong>Chapter 4</strong>: the default <code>in_axes=0</code> maps <strong>all</strong> positional arguments, not just the first one. A function with a data-dependent Python <code>if</code> can't be vmapped directly. You can't apply <code>grad</code> directly to a vector output. Generating uniform and normal numbers from the same key gives two highly correlated sets of random numbers.</li>
+<li><strong>Chapter 5</strong>: pmap puts one element of the mapped axis on each device; it doesn't automatically split the batch into N pieces. Moving <code>pmean(grad)</code> into shard_map unchanged makes the gradient N times too large.</li>
+<li><strong>Chapter 6</strong>: the <code>length</code> of <code>scan</code> must be a concrete integer; passing it a regular jit argument raises <code>ConcretizationTypeError</code>. Marking the learning rate as a static argument recompiles every time you change the learning rate.</li>
+</ul>
+<p>For a demo and the correct style for each item, see the "🔍 Extra" sections of the matching chapter and the "Version notes" at the end of each chapter.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0eeec0b8"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Suggested-learning-path">Suggested learning path<a class="anchor-link" href="#Suggested-learning-path">¶</a></h2><ol>
+<li><strong>Work through Chapters 1 → 6 in order.</strong> Chapter 2 (jit) and Chapter 3 (grad) are the core; Chapter 4 (vmap) combines the two; in Chapter 5, focus on the modern style; Chapter 6 ties everything together into a complete training loop.</li>
+<li><strong>Recommended official docs</strong>: <a href="https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html" rel="noopener" target="_blank">🔪 JAX – The Sharp Bits</a> and <a href="https://docs.jax.dev/en/latest/notebooks/Distributed_arrays_and_automatic_parallelization.html" rel="noopener" target="_blank">Distributed arrays and automatic parallelization</a>.</li>
+<li><strong>Ecosystem</strong>: Optax (optimizers) → Flax NNX (neural networks) → Orbax (checkpoints). See the roadmap at the end of Chapter 6.</li>
+<li><strong>After the Basics course</strong>: do <a href="/teaching/jax/en/basics/07_practical_topics/">Chapter 7: practical topics</a> first, then move on to the <strong><a href="/teaching/jax/en/advanced/00_overview/">Advanced course</a></strong>. Advanced Chapters 1–6 follow the original course (control flow, performance, distributed computing, advanced autodiff, custom operations, large-scale training); Chapters 7–11 are extras (Pallas kernels, debugging toolchain, export and deployment, random numbers and sharding, scientific computing). Of these, <a href="/teaching/jax/en/advanced/08_debugging/">Advanced 08: Debugging toolchain</a> and <a href="/teaching/jax/en/advanced/10_random_sharding/">Advanced 10: Random numbers</a> are worth reading right after Basics.</li>
+<li><strong>Tools</strong>: the <a href="/teaching/jax/en/keyword-index/">keyword index</a> lets you look up the chapter for a concept or API.</li>
+</ol>
+<blockquote>
+<p>💡 <strong>On your first pass, follow the <a href="/teaching/jax/en/core-path/">core learning path</a></strong>: study only the course material and the extras marked "🟢 Must-read", and skip the ones marked "⚪ Optional" for now. There's a lot of content in total, and the core path saves you well over half the time.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=e80d1406"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Maintenance:-how-to-update-these-notes-later">Maintenance: how to update these notes later<a class="anchor-link" href="#Maintenance:-how-to-update-these-notes-later">¶</a></h2><ul>
+<li><strong>Changing content</strong>: edit the notebook directly, then run <code>.venv/bin/python tools/run_all.py -k &lt;keyword&gt;</code>. If all asserts pass, the conclusions still hold in the current environment.</li>
+<li><strong>Upgrading JAX</strong>: first run <code>tools/run_all.py</code> once in the new environment. Every failing assert marks a place where behavior changed; update the matching explanation one by one. GitHub Actions also runs everything weekly against the latest JAX (see <code>.github/workflows/notebooks.yml</code>).</li>
+<li><strong>Regenerating indexes</strong>: <code>tools/build_index_*.py</code> (one per directory), <code>tools/build_core_path.py</code>, <code>tools/build_keyword_index.py</code>. After changing exercises or self-checks, run <code>tools/check_selfcheck.py</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div><nav class="jax-pager"><a class="jax-pager__next" href="/teaching/jax/en/basics/01_introduction/"><small>Next</small>Chapter 1: Introduction to JAX</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
