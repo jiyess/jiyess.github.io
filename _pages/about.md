@@ -1,8 +1,8 @@
 ---
 layout: archive
 permalink: /
-title: "Welcome to Ye Ji’s website."
-title_zh: "欢迎来到纪野的主页"
+title: "From CAD geometry to simulation with isogeometric analysis"
+title_zh: "以等几何分析连接 CAD 几何与仿真"
 excerpt: "About me"
 author_profile: true
 redirect_from: 
@@ -34,21 +34,21 @@ disable_badges: true
 
 <div class="lang lang--en" markdown="1">
 
-Ye Ji is a Postdoctoral Researcher in the <a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics/numerical-analysis" target="_blank">Numerical Analysis group</a> of the <a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics" target="_blank">Delft Institute of Applied Mathematics (DIAM)</a>, <a href="https://www.tudelft.nl/en/eemcs" target="_blank">Faculty of Electrical Engineering, Mathematics & Computer Science (EEMCS)</a>, at the <a href="https://www.tudelft.nl/en/" target="_blank">Delft University of Technology (TU Delft)</a>. Working at the interface of **computer-aided design (CAD)** and **computer-aided engineering (CAE)**, he develops **isogeometric analysis (IGA)** methods that turn a CAD model into a discretization that is geometrically exact, mathematically well-posed, and fast to solve. The core of his research is **analysis-suitable spline parameterization and mesh generation** — optimization- and PDE-based constructions of injective, high-quality parameterizations and boundary parameter matching — together with fast and robust solvers based on **preconditioned Anderson acceleration**.
+I am a Postdoctoral Researcher in the <a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics/numerical-analysis" target="_blank">Numerical Analysis group</a> of the <a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics" target="_blank">Delft Institute of Applied Mathematics (DIAM)</a>, <a href="https://www.tudelft.nl/en/eemcs" target="_blank">Faculty of Electrical Engineering, Mathematics & Computer Science (EEMCS)</a>, at the <a href="https://www.tudelft.nl/en/" target="_blank">Delft University of Technology (TU Delft)</a>. Working at the interface of **computer-aided design (CAD)** and **computer-aided engineering (CAE)**, I develop **isogeometric analysis (IGA)** methods that turn a CAD model into a discretization that is geometrically exact, mathematically well-posed, and fast to solve. The core of my research is **analysis-suitable spline parameterization and mesh generation** — optimization- and PDE-based constructions of injective, high-quality parameterizations and boundary parameter matching — together with fast and robust solvers based on **preconditioned Anderson acceleration**.
 
-These methods have moved from theory into practice. Ye leads the development of **DTATools** (Design-Through-Analysis Tools), an integrated isogeometric CAD–CAE platform that carries one spline model from design through simulation and optimization back to CAD, and of **SplineMesh**, spline-based structured mesh generation for twin-screw machines that feeds the deforming-geometry CFD workflow of the commercial **SCORG™** toolchain. His recent work extends IGA to **semi-analytical thermal simulation of laser powder bed fusion (LPBF)**, an **isogeometric lattice Boltzmann method (IGA-LBM)** for flows on CAD-exact geometries, and a **parameterization-driven arbitrary Lagrangian–Eulerian (ALE)** method for large-deformation fluid–structure interaction. He is a co-developer of the open-source C++ library [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) and a reviewer for *Mathematical Reviews*.
+These methods have moved from theory into practice. I lead the development of [**DTATools**](/software/dtatools/) (Design-Through-Analysis Tools), an integrated isogeometric CAD–CAE platform that carries one spline model from design through simulation and optimization back to CAD, and of **SplineMesh**, spline-based structured mesh generation for twin-screw machines that feeds the deforming-geometry CFD workflow of the commercial **SCORG™** toolchain. My recent work extends IGA to **semi-analytical thermal simulation of laser powder bed fusion (LPBF)**, an **isogeometric lattice Boltzmann method (IGA-LBM)** for flows on CAD-exact geometries, and a **parameterization-driven arbitrary Lagrangian–Eulerian (ALE)** method for large-deformation fluid–structure interaction. I am a co-developer of the open-source C++ library [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) and a reviewer for *Mathematical Reviews*.
 
-I am happy to discuss collaborations on spline parameterization, mesh generation, and isogeometric methods for engineering applications — feel free to reach out by [email](mailto:y.ji-1@tudelft.nl).
+I am happy to discuss collaborations on spline parameterization, mesh generation, and isogeometric methods for engineering applications — feel free to reach out by [email](mailto:y.ji-1@tudelft.nl). My [research agenda](/research/#agenda), [projects and supervision](/research/#projects) and [CV](/cv/) give a fuller picture of where this work is heading.
 
 </div>
 
 <div class="lang lang--zh" markdown="1">
 
-纪野是<a href="https://www.tudelft.nl/en/" target="_blank">代尔夫特理工大学（TU Delft）</a><a href="https://www.tudelft.nl/en/eemcs" target="_blank">电气工程、数学与计算机科学学院（EEMCS）</a><a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics" target="_blank">应用数学研究所（DIAM）</a><a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics/numerical-analysis" target="_blank">数值分析组</a>的博士后研究员。他的研究位于**计算机辅助设计（CAD）**与**计算机辅助工程（CAE）**的交叉领域，致力于发展**等几何分析（IGA）**方法，将 CAD 模型转化为几何精确、数学适定且可快速求解的离散模型。研究核心是**分析适用的样条参数化与网格生成**——包括基于优化和基于 PDE 的单射、高质量参数化构造以及边界参数匹配——以及基于**预处理 Anderson 加速**的快速、稳健求解器。
+我是<a href="https://www.tudelft.nl/en/" target="_blank">代尔夫特理工大学（TU Delft）</a><a href="https://www.tudelft.nl/en/eemcs" target="_blank">电气工程、数学与计算机科学学院（EEMCS）</a><a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics" target="_blank">应用数学研究所（DIAM）</a><a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics/numerical-analysis" target="_blank">数值分析组</a>的博士后研究员。我的研究位于**计算机辅助设计（CAD）**与**计算机辅助工程（CAE）**的交叉领域，致力于发展**等几何分析（IGA）**方法，将 CAD 模型转化为几何精确、数学适定且可快速求解的离散模型。研究核心是**分析适用的样条参数化与网格生成**——包括基于优化和基于 PDE 的单射、高质量参数化构造以及边界参数匹配——以及基于**预处理 Anderson 加速**的快速、稳健求解器。
 
-这些方法已从理论走向工程实践。他主导开发了等几何 CAD–CAE 一体化平台 **DTATools**（Design-Through-Analysis Tools），使同一个样条模型贯穿设计、仿真、优化并回到 CAD；以及 **SplineMesh**——面向双螺杆机械的基于样条的结构化网格生成模块，为商业 **SCORG™** 工具链中的变形几何 CFD 流程提供网格。近期，他将 IGA 拓展至**激光粉末床熔融（LPBF）的半解析热仿真**、面向 CAD 精确几何流动模拟的**等几何格子 Boltzmann 方法（IGA-LBM）**，以及面向大变形流固耦合的**参数化驱动任意拉格朗日–欧拉（ALE）方法**。他是开源 C++ 库 [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) 的联合开发者，并担任 *Mathematical Reviews* 评论员。
+这些方法已从理论走向工程实践。我主导开发了等几何 CAD–CAE 一体化平台 [**DTATools**](/software/dtatools/)（Design-Through-Analysis Tools），使同一个样条模型贯穿设计、仿真、优化并回到 CAD；以及 **SplineMesh**——面向双螺杆机械的基于样条的结构化网格生成模块，为商业 **SCORG™** 工具链中的变形几何 CFD 流程提供网格。近期，我将 IGA 拓展至**激光粉末床熔融（LPBF）的半解析热仿真**、面向 CAD 精确几何流动模拟的**等几何格子 Boltzmann 方法（IGA-LBM）**，以及面向大变形流固耦合的**参数化驱动任意拉格朗日–欧拉（ALE）方法**。我是开源 C++ 库 [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) 的联合开发者，并担任 *Mathematical Reviews* 评论员。
 
-欢迎就样条参数化、网格生成及等几何方法的工程应用等方向开展合作交流，请通过[邮件](mailto:y.ji-1@tudelft.nl)与我联系。
+欢迎就样条参数化、网格生成及等几何方法的工程应用等方向开展合作交流，请通过[邮件](mailto:y.ji-1@tudelft.nl)与我联系。更完整的介绍见[研究规划](/research/#agenda)、[项目与学生指导](/research/#projects)和[简历](/cv/)。
 
 </div>
 <div class="lang lang--en" markdown="1">
@@ -77,7 +77,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[09/2026]**: I presented "[SplineMesh v3.0: Robust spline-based structured mesh generation for positive-displacement rotary machines with sharp features](/talks/2026-09-08-icsm-dortmund)" at **ICSM 2026** (International Conference on Screw Machines), Dortmund, Germany, September 8–10, 2026. The new version adds automatic fold detection and corner-preserving local untangling, enabling robust meshing of the full working cycle of twin-screw dry vacuum pumps. Many thanks to Matthias, Dr. Sham Rane and Prof. Ahmed Kovačević!
 
-- **[07/2026]**: I gave an invited talk, "[CAD-CAE Integration: From Theory and Algorithms to Engineering Practice](/talks/2026-07-28-csiam-gdc-hohhot)", at **CSIAM GDC 2026** (18th CSIAM Conference on Geometric Design and Computing), Hohhot, China. Our paper on B-spline-based receding-horizon trajectory optimization for UAV obstacle avoidance received the **<font color=Red>Conference Best Paper Award</font>**, and our poster [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783) the **<font color=Red>Conference Best Poster Award</font>**.
+- **[07/2026]**: I gave an invited talk, "[CAD-CAE Integration: From Theory and Algorithms to Engineering Practice](/talks/2026-07-28-csiam-gdc-hohhot)", at **CSIAM GDC 2026** (18th CSIAM Conference on Geometric Design and Computing), Hohhot, China. Our paper on B-spline-based receding-horizon trajectory optimization for UAV obstacle avoidance received the **<span class="award">Conference Best Paper Award</span>**, and our poster [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783) the **<span class="award">Conference Best Poster Award</span>**.
 
 - **[07/2026]**: I presented "[An isogeometric formulation of the lattice Boltzmann method on CAD-exact geometries](/talks/2026-07-19-wccm-munich)" at **WCCM-ECCOMAS 2026** (17th World Congress on Computational Mechanics & 10th ECCOMAS Congress), Munich, Germany. Many thanks to Monica and Matthias!
 
@@ -107,7 +107,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[09/2026]**：我在 2026 年 9 月 8-10 日于德国多特蒙德举行的 **ICSM 2026**（国际螺杆机械会议）上报告了“[SplineMesh v3.0: Robust spline-based structured mesh generation for positive-displacement rotary machines with sharp features](/talks/2026-09-08-icsm-dortmund)”。新版本引入自动折叠检测与保持尖角特征的局部解缠算法，实现了双螺杆干式真空泵完整工作循环的稳健网格生成。感谢 Matthias、Sham Rane 博士和 Ahmed Kovačević 教授！
 
-- **[07/2026]**：我在中国呼和浩特举行的 **CSIAM GDC 2026**（第十八届中国工业与应用数学学会几何设计与计算大会）上作了特邀报告“[CAD-CAE 一体化：从理论、算法到工程实践](/talks/2026-07-28-csiam-gdc-hohhot)”。我们关于基于 B 样条的滚动时域无人机避障轨迹优化的论文荣获 **<font color=Red>大会最佳论文奖</font>**，海报 [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783) 荣获 **<font color=Red>大会最佳海报奖</font>**。
+- **[07/2026]**：我在中国呼和浩特举行的 **CSIAM GDC 2026**（第十八届中国工业与应用数学学会几何设计与计算大会）上作了特邀报告“[CAD-CAE 一体化：从理论、算法到工程实践](/talks/2026-07-28-csiam-gdc-hohhot)”。我们关于基于 B 样条的滚动时域无人机避障轨迹优化的论文荣获 **<span class="award">大会最佳论文奖</span>**，海报 [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783) 荣获 **<span class="award">大会最佳海报奖</span>**。
 
 - **[07/2026]**：我在德国慕尼黑举行的 **WCCM-ECCOMAS 2026**（第十七届世界计算力学大会暨第十届 ECCOMAS 大会）上报告了“[An isogeometric formulation of the lattice Boltzmann method on CAD-exact geometries](/talks/2026-07-19-wccm-munich)”。感谢 Monica 和 Matthias！
 
@@ -138,7 +138,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[09/2025]**: I delivered a [short course](/talks/2025-09-06-short-course-london) and gave an [oral presentation](/talks/2025-09-08-compressors-london) at the [**14th International Conference on Compressors and their Systems**](https://citycompressorsconference.london/), London, UK, on structured mesh generation for twin-screw machines.
 
-- **[08/2025]**: Our paper "The Regularity Determination of Spatial Coons Surface Patches and Its Applications" received the [**<font color=Red>Conference Best Paper Award</font>**](/images/talks/2025-08-22-csiam-gdc-yantai/best-paper-award.jpg) at **CSIAM GDC 2025**, Yantai, China. Many thanks to all the contributors! [Photo](/images/talks/2025-08-22-csiam-gdc-yantai/talk.jpg)
+- **[08/2025]**: Our paper "The Regularity Determination of Spatial Coons Surface Patches and Its Applications" received the [**<span class="award">Conference Best Paper Award</span>**](/images/talks/2025-08-22-csiam-gdc-yantai/best-paper-award.jpg) at **CSIAM GDC 2025**, Yantai, China. Many thanks to all the contributors! [Photo](/images/talks/2025-08-22-csiam-gdc-yantai/talk.jpg)
 
 - **[06/2025]**: I gave an oral presentation at the workshop [**Generative AI in engineering design optimization**](https://www.lorentzcenter.nl/generative-ai-in-engineering-design-optimization.html), Leiden, the Netherlands. [→ Talk](/talks/2025-06-23-lorentz-leiden)
 
@@ -152,7 +152,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[01/2025]**: I gave an oral presentation at the [**G+Smo Developer Days and COSMIC Meeting 2025**](https://github.com/gismo/gismo/wiki/GiSmo-Developer-days-and-COSMIC-meeting-2025), Florence, Italy, January 7–10, 2025. [→ Talk](/talks/2025-01-07-gismo-florence)
 
-- **[09/2024]**: I am excited that [our paper](https://iopscience.iop.org/article/10.1088/1757-899X/1322/1/012014) won the **<font color=Red>Conference Best Paper Award</font>** at **ICSM 2024** (International Conference on Screw Machines 2024), Dortmund, Germany, September 3–5, 2024.
+- **[09/2024]**: I am excited that [our paper](https://iopscience.iop.org/article/10.1088/1757-899X/1322/1/012014) won the **<span class="award">Conference Best Paper Award</span>** at **ICSM 2024** (International Conference on Screw Machines 2024), Dortmund, Germany, September 3–5, 2024.
 
 - **[09/2024]**: I gave an oral presentation at **ICSM 2024** (International Conference on Screw Machines 2024), Dortmund, Germany, September 3–5, 2024. [→ Talk](/talks/2024-09-04-icsm-dortmund)
 
@@ -176,7 +176,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[09/2023]**: I gave an oral presentation at the [**13th International Conference on Compressors and their Systems**](https://citycompressorsconference.london), London, UK, on September 11, 2023. [→ Talk](/talks/2023-09-11-compressors-london)
 
-- **[07/2023]**: I am excited that [our paper](https://www.sciencedirect.com/science/article/abs/pii/S0167839623000237) won the **<font color=Red>Conference Best Paper Award</font>** at the **International Conference on Geometric Modeling and Processing (GMP 2023)**, Genova, Italy, July 5–7, 2023. [→ Talk](/talks/2023-07-06-gmp-genova)
+- **[07/2023]**: I am excited that [our paper](https://www.sciencedirect.com/science/article/abs/pii/S0167839623000237) won the **<span class="award">Conference Best Paper Award</span>** at the **International Conference on Geometric Modeling and Processing (GMP 2023)**, Genova, Italy, July 5–7, 2023. [→ Talk](/talks/2023-07-06-gmp-genova)
 
 - **[06/2023]**: I gave an oral presentation at the **11th International Conference on IsoGeometric Analysis (IGA 2023)**, Lyon, France, June 18–21, 2023. [→ Talk](/talks/2023-06-18-iga-lyon)
 
@@ -212,7 +212,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[09/2025]**：我在英国伦敦举行的 [**14th International Conference on Compressors and their Systems**](https://citycompressorsconference.london/) 上讲授了一门[短课程](/talks/2025-09-06-short-course-london)并作了[口头报告](/talks/2025-09-08-compressors-london)，介绍双螺杆机械结构化网格生成的最新进展。
 
-- **[08/2025]**：我们的论文《The Regularity Determination of Spatial Coons Surface Patches and Its Applications》荣获 **CSIAM GDC 2025** [**<font color=Red>会议最佳论文奖</font>**](/images/talks/2025-08-22-csiam-gdc-yantai/best-paper-award.jpg)（中国烟台）。感谢所有合作者！[照片](/images/talks/2025-08-22-csiam-gdc-yantai/talk.jpg)
+- **[08/2025]**：我们的论文《The Regularity Determination of Spatial Coons Surface Patches and Its Applications》荣获 **CSIAM GDC 2025** [**<span class="award">会议最佳论文奖</span>**](/images/talks/2025-08-22-csiam-gdc-yantai/best-paper-award.jpg)（中国烟台）。感谢所有合作者！[照片](/images/talks/2025-08-22-csiam-gdc-yantai/talk.jpg)
 
 - **[06/2025]**：我在荷兰莱顿举行的 [**Generative AI in engineering design optimization**](https://www.lorentzcenter.nl/generative-ai-in-engineering-design-optimization.html) 研讨会上作了口头报告。[→ 报告](/talks/2025-06-23-lorentz-leiden)
 
@@ -226,7 +226,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[01/2025]**：我在 2025 年 1 月 7-10 日于意大利佛罗伦萨举行的 [**G+Smo Developer Days and COSMIC Meeting 2025**](https://github.com/gismo/gismo/wiki/GiSmo-Developer-days-and-COSMIC-meeting-2025) 上作了口头报告。[→ 报告](/talks/2025-01-07-gismo-florence)
 
-- **[09/2024]**：非常高兴[我们的论文](https://iopscience.iop.org/article/10.1088/1757-899X/1322/1/012014)荣获 2024 年 9 月 3-5 日在德国多特蒙德举行的 **ICSM 2024**（国际螺杆机械会议）**<font color=Red>会议最佳论文奖</font>**。
+- **[09/2024]**：非常高兴[我们的论文](https://iopscience.iop.org/article/10.1088/1757-899X/1322/1/012014)荣获 2024 年 9 月 3-5 日在德国多特蒙德举行的 **ICSM 2024**（国际螺杆机械会议）**<span class="award">会议最佳论文奖</span>**。
 
 - **[09/2024]**：我在 2024 年 9 月 3-5 日于德国多特蒙德举行的 **ICSM 2024**（国际螺杆机械会议）上作了口头报告。[→ 报告](/talks/2024-09-04-icsm-dortmund)
 
@@ -250,7 +250,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[09/2023]**：我在 2023 年 9 月 11 日于英国伦敦举行的 [**13th International Conference on Compressors and their Systems**](https://citycompressorsconference.london) 上作了口头报告。[→ 报告](/talks/2023-09-11-compressors-london)
 
-- **[07/2023]**：非常高兴[我们的论文](https://www.sciencedirect.com/science/article/abs/pii/S0167839623000237)荣获 2023 年 7 月 5-7 日在意大利热那亚举行的 **International Conference on Geometric Modeling and Processing (GMP 2023)** **<font color=Red>会议最佳论文奖</font>**。[→ 报告](/talks/2023-07-06-gmp-genova)
+- **[07/2023]**：非常高兴[我们的论文](https://www.sciencedirect.com/science/article/abs/pii/S0167839623000237)荣获 2023 年 7 月 5-7 日在意大利热那亚举行的 **International Conference on Geometric Modeling and Processing (GMP 2023)** **<span class="award">会议最佳论文奖</span>**。[→ 报告](/talks/2023-07-06-gmp-genova)
 
 - **[06/2023]**：我在 2023 年 6 月 18-21 日于法国里昂举行的 **11th International Conference on IsoGeometric Analysis (IGA 2023)** 上作了口头报告。[→ 报告](/talks/2023-06-18-iga-lyon)
 
@@ -268,18 +268,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 </details>
 
-<!-- <div style="text-align:center; margin:0; padding:0; width:256px;">
-  <script type="text/javascript" src="//rf.revolvermaps.com/0/0/1.js?i=5nnta91lqjn&amp;s=240&amp;m=8&amp;v=true&amp;r=false&amp;b=000000&amp;n=true&amp;c=ff0000" async="async"></script>
-</div> -->
-
 <div id="footer" style="text-align: center;">
-  <div id="footer-text"></div>
-
-  <div id="clustrmaps-widget" style="display: inline-block; width: 10%;">
-    <script type="text/javascript" id="clstr_globe"
-            src="//clustrmaps.com/globe.js?d=JeMd2-_KfDorS9xXcG81U4Ym48CMW1ZS5ZdTAh9ISAA"></script>
-  </div>
-
   <p style="margin-top: 1em;">
     &copy; Ye Ji | Last updated: {{ site.time | date: "%b. %Y" }}
   </p>

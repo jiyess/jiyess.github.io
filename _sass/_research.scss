@@ -101,3 +101,128 @@
 @media (max-width: 37.5em) {
   .sw-videos { flex-direction: column; }
 }
+
+/* Award highlight (replaces deprecated <font color=Red>) */
+.award { color: #c62828; }
+html[data-theme="dark"] .award { color: #ff8a80; }
+
+/* Research pipeline: CAD → parameterization → solve → applications */
+.pipeline {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5em;
+  margin: 0 0 0.6em;
+}
+.pipeline__stage {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid $border-color;
+  border-top: 3px solid $link-color;
+  border-radius: 6px;
+  padding: 0.7em 0.8em 0.6em;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.pipeline__stage h3 {
+  margin: 0 0 0.35em;
+  font-size: 1.05em;
+}
+.pipeline__stage ul { margin: 0; padding-left: 1.1em; }
+.pipeline__stage li { margin: 0 0 0.15em; }
+.pipeline__arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  color: $link-color;
+  font-size: 1.3em;
+}
+.pipeline__platform {
+  border: 1px dashed $link-color;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.45em 0.8em;
+  margin: 0 0 2.4em;
+}
+@media (max-width: 48em) {
+  .pipeline { flex-direction: column; }
+  .pipeline__arrow { transform: rotate(90deg); }
+}
+html[data-theme="dark"] .pipeline__stage { border-color: #383d43; border-top-color: #6cc2dd; }
+html[data-theme="dark"] .pipeline__arrow { color: #6cc2dd; }
+html[data-theme="dark"] .pipeline__platform { border-color: #6cc2dd; }
+
+.research-item { scroll-margin-top: 5em; }
+
+/* DTATools project page */
+.dta-hero { font-size: 1.08em; margin-bottom: 1.4em; }
+.dta-video { margin: 0 0 2em; }
+.dta-video video {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #000;
+  display: block;
+}
+.dta-video--portrait { max-width: 22em; margin-left: auto; margin-right: auto; }
+.dta-video figcaption,
+.dta-step figcaption {
+  margin-top: 0.4em;
+  font-size: 0.78em;
+  color: #888;
+  text-align: center;
+}
+.dta-step {
+  display: flex;
+  gap: 1.4em;
+  align-items: center;
+  margin: 0 0 2em;
+}
+.dta-step figure { flex: 0 0 52%; margin: 0; }
+.dta-step img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: block;
+}
+.dta-step__body { flex: 1 1 auto; }
+.dta-step__body h3 { margin-top: 0; }
+.dta-step__num {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+  color: #fff;
+  background: $link-color;
+  border-radius: 1em;
+  font-size: 0.85em;
+  margin-right: 0.3em;
+}
+.dta-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8em;
+  margin: 0 0 2em;
+}
+.dta-facts div {
+  border-left: 3px solid $link-color;
+  padding: 0.3em 0.8em;
+  font-size: 0.82em;
+  color: #777;
+}
+.dta-facts strong { display: block; font-size: 1.5em; color: $text-color; }
+.dta-contact {
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 1em 1.4em;
+  margin: 1.5em 0;
+}
+@media (max-width: 48em) {
+  .dta-step { flex-direction: column; }
+  .dta-step figure { flex-basis: auto; width: 100%; }
+  .dta-facts { grid-template-columns: repeat(2, 1fr); }
+}
+html[data-theme="dark"] {
+  .dta-step img, .dta-video video, .dta-contact { border-color: #383d43; }
+  .dta-facts div { color: #9aa0a6; border-left-color: #6cc2dd; }
+  .dta-facts strong { color: #e8eaed; }
+  .dta-step figcaption, .dta-video figcaption { color: #9aa0a6; }
+}
