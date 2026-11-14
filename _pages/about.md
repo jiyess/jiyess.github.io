@@ -3,7 +3,7 @@ layout: archive
 permalink: /
 title: "From CAD geometry to simulation with isogeometric analysis"
 title_zh: "以等几何分析连接 CAD 几何与仿真"
-excerpt: "About me"
+excerpt: "Ye Ji (纪野) is a postdoctoral researcher in numerical analysis at TU Delft, working on isogeometric analysis, analysis-suitable spline parameterization, mesh generation and CAD–CAE integration; lead developer of DTATools and SplineMesh."
 author_profile: true
 redirect_from: 
   - /about/
@@ -100,10 +100,10 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 - **[10/2026]**：我们课题组在 2026 年 10 月 11-14 日于日本东京早稻田大学举行的 **IGA 2026**（第十四届国际等几何分析会议）上作了四个报告。
   - “[A fast semi-analytical isogeometric framework for thermal problems with moving heat sources](/talks/2026-10-12-iga-tokyo)”——由我报告（10 月 12 日周一，MS 04）。
   - “Fast r-refinement in isogeometric analysis using low-rank approximations”——由 Angelos Mantzaflaris 报告（10 月 12 日周一，MS 04）。
-  - “Parameterization-driven isogeometric ALE for fluid–structure interaction under large deformations”——由 Jingya Li 报告（10 月 13 日周二，MS 03）。
+  - “Parameterization-driven isogeometric ALE for fluid–structure interaction under large deformations”——由李菁雅报告（10 月 13 日周二，MS 03）。
   - “A body-fitted isogeometric lattice Boltzmann method for complex geometries”——由 Monica Lacatus 报告（10 月 13 日周二，MS 03）。
 
-- **[09/2026]**：我们的论文 [**Parameterization-driven arbitrary Lagrangian–Eulerian method for large-deformation isogeometric fluid–structure interaction**](https://doi.org/10.1016/j.cma.2026.119358) 已发表于 *Computer Methods in Applied Mechanics and Engineering*，将网格运动重新表述为一系列区域参数化问题，支持长时间、大转动模拟。祝贺 Jingya，并感谢 Hugo、Henk 和 Matthias！
+- **[09/2026]**：我们的论文 [**Parameterization-driven arbitrary Lagrangian–Eulerian method for large-deformation isogeometric fluid–structure interaction**](https://doi.org/10.1016/j.cma.2026.119358) 已发表于 *Computer Methods in Applied Mechanics and Engineering*，将网格运动重新表述为一系列区域参数化问题，支持长时间、大转动模拟。祝贺李菁雅，并感谢 Hugo、Henk 和 Matthias！
 
 - **[09/2026]**：我在 2026 年 9 月 8-10 日于德国多特蒙德举行的 **ICSM 2026**（国际螺杆机械会议）上报告了“[SplineMesh v3.0: Robust spline-based structured mesh generation for positive-displacement rotary machines with sharp features](/talks/2026-09-08-icsm-dortmund)”。新版本引入自动折叠检测与保持尖角特征的局部解缠算法，实现了双螺杆干式真空泵完整工作循环的稳健网格生成。感谢 Matthias、Sham Rane 博士和 Ahmed Kovačević 教授！
 
@@ -111,7 +111,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[07/2026]**：我在德国慕尼黑举行的 **WCCM-ECCOMAS 2026**（第十七届世界计算力学大会暨第十届 ECCOMAS 大会）上报告了“[An isogeometric formulation of the lattice Boltzmann method on CAD-exact geometries](/talks/2026-07-19-wccm-munich)”。感谢 Monica 和 Matthias！
 
-- **[07/2026]**：Jingyi 在土耳其伊斯坦布尔举行的 **SPM/SMI 2026**（实体与物理建模研讨会暨形状建模国际会议）上报告了我们的论文 [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783)。感谢 Jingyi、Chungang 和 Matthias！[→ 报告](/talks/2026-07-06-spm-istanbul)
+- **[07/2026]**：曹静怡在土耳其伊斯坦布尔举行的 **SPM/SMI 2026**（实体与物理建模研讨会暨形状建模国际会议）上报告了我们的论文 [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783)。感谢曹静怡、朱春钢和 Matthias！[→ 报告](/talks/2026-07-06-spm-istanbul)
 
 - **[05/2026]**：我们的论文 [**Extended r-adaptive isogeometric analysis for weak-discontinuous problems**](https://www.sciencedirect.com/science/article/pii/S0010448526000783) 已发表于 *Computer-Aided Design*。
 

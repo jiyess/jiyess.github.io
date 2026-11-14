@@ -22,11 +22,11 @@
   <div class="author__urls-wrapper">
     <button class="btn btn--inverse"><span class="lang lang--en">Follow</span><span class="lang lang--zh">关注</span></button>
     <ul class="author__urls social-icons">
+      {% if author.employer %}
+        <li class="author__employer"><i class="fas fa-fw fa-university" aria-hidden="true"></i> <span class="lang lang--en">{{ author.employer }}</span><span class="lang lang--zh">{{ author.employer_zh | default: author.employer }}</span></li>
+      {% endif %}
       {% if author.location %}
         <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> <span class="lang lang--en">{{ author.location }}</span><span class="lang lang--zh">{{ author.location_zh | default: author.location }}</span></li>
-      {% endif %}
-      {% if author.employer %}
-        <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.employer }}</li>
       {% endif %}
       {% if author.uri %}
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>

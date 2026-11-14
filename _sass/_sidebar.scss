@@ -235,3 +235,9 @@
     }
   }
 }
+
+/* Position / employer line may wrap in the narrow sidebar */
+.author__urls li.author__employer {
+  white-space: normal;
+  line-height: 1.35;
+}

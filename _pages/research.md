@@ -103,13 +103,18 @@ author_profile: true
 
 <div id="twin-screw" class="research-item">
   <figure class="research-item__fig">
-    <img src="/images/research/research-twinscrew.jpg" alt="Structured spline mesh with quality field on the intermeshing rotors of a twin-screw machine">
-    <figcaption><span class="lang lang--en">Structured spline mesh on intermeshing twin-screw rotors</span><span class="lang lang--zh">双螺杆啮合转子上的结构化样条网格</span></figcaption>
+    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-twinscrew-mesh-poster.jpg" aria-label="SplineMesh structured mesh of a twin-screw rotor pair in SCORG, coloured by orthogonality, shown for successive rotor positions">
+      <source src="/videos/research-twinscrew-mesh.mp4" type="video/mp4">
+    </video>
+    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-twinscrew-cfd-poster.jpg" aria-label="Transient CFD simulation of an oil-injected twin-screw compressor: pressure on the rotors and oil volume fraction over three revolutions">
+      <source src="/videos/research-twinscrew-cfd.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="lang lang--en">SplineMesh rotor mesh in SCORG™, coloured by orthogonality, at every rotor position (top); transient CFD of an oil-injected screw compressor on this mesh: pressure and oil distribution (bottom)</span><span class="lang lang--zh">SCORG™ 中由 SplineMesh 生成的转子网格在各转子位置下的正交性分布（上）；基于该网格的喷油螺杆压缩机瞬态 CFD：压力与油相分布（下）</span></figcaption>
   </figure>
   <div class="research-item__body">
     <h2><span class="lang lang--en">Industrial Structured Meshing for Twin-Screw Machines</span><span class="lang lang--zh">双螺杆机械的工业结构化网格生成</span></h2>
-    <p class="lang lang--en">With industry, I generate <strong>fast, robust structured spline meshes</strong> for the intermeshing rotors of twin-screw compressors and expanders — geometry that deforms continuously as the rotors turn. This work received the <strong>ICSM 2024 Best Paper Award</strong> and underpins the <strong>SplineMesh / SCORG™</strong> toolchain.</p>
-    <p class="lang lang--zh">我与工业界合作，为双螺杆压缩机/膨胀机相互啮合的转子（随转动连续变形的几何）生成<strong>快速、稳健的结构化样条网格</strong>。该工作获 <strong>ICSM 2024 最佳论文奖</strong>，并支撑 <strong>SplineMesh / SCORG™</strong> 工具链。</p>
+    <p class="lang lang--en">With industry, I generate <strong>fast, robust structured spline meshes</strong> for the intermeshing rotors of twin-screw compressors and expanders — geometry that deforms continuously as the rotors turn. This work received the <strong>ICSM 2024 Best Paper Award</strong> and underpins the <strong>SplineMesh / SCORG™</strong> toolchain, whose meshes drive transient CFD of complete machines such as oil-injected screw compressors.</p>
+    <p class="lang lang--zh">我与工业界合作，为双螺杆压缩机/膨胀机相互啮合的转子（随转动连续变形的几何）生成<strong>快速、稳健的结构化样条网格</strong>。该工作获 <strong>ICSM 2024 最佳论文奖</strong>，并支撑 <strong>SplineMesh / SCORG™</strong> 工具链，其网格用于喷油螺杆压缩机等整机的瞬态 CFD 仿真。</p>
     <p class="research-item__links"><strong>↳</strong> <a href="https://iopscience.iop.org/article/10.1088/1757-899X/1322/1/012014" target="_blank">ICSM 2024</a> · <a href="https://doi.org/10.1007/s00366-024-02020-z" target="_blank">Engineering with Computers 2024</a></p>
   </div>
 </div>

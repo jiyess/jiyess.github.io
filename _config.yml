@@ -76,7 +76,8 @@ author:
   bio_zh           : "等几何分析（IGA） · 计算机辅助几何设计（CAGD） · 分析适用参数化"
   location         : "Delft, Netherlands"
   location_zh      : "代尔夫特，荷兰"
-  employer         : 
+  employer         : "Postdoctoral Researcher, TU Delft"
+  employer_zh      : "TU Delft 博士后研究员"
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=JvJCD64AAAAJ&hl=en"
   email            : "y.ji-1@tudelft.nl"
@@ -127,6 +128,11 @@ exclude:
   - Gruntfile.js
   - LICENSE
   - README
+  - README.md
+  - serve.sh
+  - Gemfile.lock
+  - Gemfile.local
+  - Gemfile.local.lock
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
