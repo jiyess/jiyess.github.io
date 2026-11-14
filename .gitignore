@@ -19,3 +19,9 @@ vendor/
 # Local-dev Jekyll lockfile
 Gemfile.local.lock
 Gemfile.lock
+
+# Originals — the site only uses .jpg / .mp4
+*.HEIC
+*.heic
+*.mov
+*.MOV

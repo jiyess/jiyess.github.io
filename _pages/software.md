@@ -7,9 +7,38 @@ author_profile: true
 ---
 
 <p class="research-intro">
-  <span class="lang lang--en">A large part of my work ships as software — an open-source research library and industrial meshing tools that turn the methods behind my papers into something others can build on.</span>
-  <span class="lang lang--zh">我的很大一部分工作以软件形式交付——一个开源研究库与若干工业网格工具，将论文背后的方法转化为他人可在其上继续构建的东西。</span>
+  <span class="lang lang--en">A large part of my work ships as software — an integrated design-through-analysis platform, an open-source research library and industrial meshing tools that turn the methods behind my papers into something others can build on.</span>
+  <span class="lang lang--zh">我的很大一部分工作以软件形式交付——一个设计—分析一体化平台、一个开源研究库与若干工业网格工具，将论文背后的方法转化为他人可在其上继续构建的东西。</span>
 </p>
+
+<div class="sw-card">
+  <span class="sw-role"><span class="lang lang--en">Lead developer</span><span class="lang lang--zh">主开发者</span></span>
+  <h2>DTATools <span style="font-weight:400; font-size:0.7em; color:#888;">(Design-Through-Analysis Tools)</span></h2>
+  <p class="lang lang--en">DTATools is an <strong>integrated isogeometric CAD–CAE environment</strong> that keeps one spline model from design to analysis: <strong>design → simulate → optimize → redesign → re-analyze</strong>. CAD geometry is turned into analysis-suitable spline models, or immersed directly in a spline background grid so that no meshing is needed; optimized shapes are rebuilt as watertight B-spline solids and exported back to CAD (STEP / IGES). Beyond structural analysis it covers flow problems, e.g. pulsatile blood flow in a patient-specific aorta on a multi-patch spline model, validated against the spectral-element solver Nek5000. I lead its development.</p>
+  <p class="lang lang--zh">DTATools 是一个<strong>等几何 CAD–CAE 一体化软件平台</strong>，从设计到分析始终使用同一个样条模型：<strong>设计 → 仿真 → 优化 → 重构 → 再分析</strong>。CAD 几何被转化为分析适用的样条模型，或直接浸入样条背景网格，无需划分网格；优化得到的形状可重建为水密的 B 样条实体，并导出回 CAD（STEP / IGES）。除结构分析外，它还支持流动问题，例如在多片样条模型上模拟患者特异性主动脉内的脉动血流，并与谱元求解器 Nek5000 进行了对比验证。我主导其开发。</p>
+  <div class="sw-videos">
+    <div class="sw-videos__col">
+      <figure>
+        <video controls preload="metadata" playsinline aria-labelledby="cap-dta1" poster="/images/research/poster-dtatools-workflow.jpg">
+          <source src="/videos/dtatools-workflow.mp4" type="video/mp4">
+        </video>
+        <figcaption id="cap-dta1"><span class="lang lang--en">Design-through-analysis workflow: from a CAD part to an optimized, re-analyzed design</span><span class="lang lang--zh">设计—分析一体化流程：从 CAD 零件到优化并再分析的设计</span></figcaption>
+      </figure>
+    </div>
+    <div class="sw-videos__col">
+      <figure>
+        <video controls preload="metadata" playsinline aria-labelledby="cap-dta2" poster="/images/research/poster-dtatools-aorta.jpg">
+          <source src="/videos/dtatools-aorta.mp4" type="video/mp4">
+        </video>
+        <figcaption id="cap-dta2"><span class="lang lang--en">Isogeometric simulation of pulsatile blood flow in an aorta</span><span class="lang lang--zh">主动脉脉动血流的等几何仿真</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="sw-links">
+    <a href="/talks/2026-10-19-dlut-dalian">Talk (Dalian, 2026)</a> ·
+    <a href="/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf" target="_blank">Slides</a>
+  </p>
+</div>
 
 <div class="sw-card">
   <span class="sw-role"><span class="lang lang--en">Core developer</span><span class="lang lang--zh">核心开发者</span></span>

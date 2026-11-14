@@ -36,7 +36,7 @@ disable_badges: true
 
 Ye Ji is a Postdoctoral Researcher in the <a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics/numerical-analysis" target="_blank">Numerical Analysis group</a> of the <a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics" target="_blank">Delft Institute of Applied Mathematics (DIAM)</a>, <a href="https://www.tudelft.nl/en/eemcs" target="_blank">Faculty of Electrical Engineering, Mathematics & Computer Science (EEMCS)</a>, at the <a href="https://www.tudelft.nl/en/" target="_blank">Delft University of Technology (TU Delft)</a>. Working at the interface of **computer-aided design (CAD)** and **computer-aided engineering (CAE)**, he develops **isogeometric analysis (IGA)** methods that turn a CAD model into a discretization that is geometrically exact, mathematically well-posed, and fast to solve. The core of his research is **analysis-suitable spline parameterization and mesh generation** — optimization- and PDE-based constructions of injective, high-quality parameterizations and boundary parameter matching — together with fast and robust solvers based on **preconditioned Anderson acceleration**.
 
-These methods have moved from theory into practice. Ye leads the development of **SplineMesh**, spline-based structured mesh generation for twin-screw machines that feeds the deforming-geometry CFD workflow of the commercial **SCORG™** toolchain. His recent work extends IGA to **semi-analytical thermal simulation of laser powder bed fusion (LPBF)**, an **isogeometric lattice Boltzmann method (IGA-LBM)** for flows on CAD-exact geometries, and a **parameterization-driven arbitrary Lagrangian–Eulerian (ALE)** method for large-deformation fluid–structure interaction. He is a co-developer of the open-source C++ library [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) and a reviewer for *Mathematical Reviews*.
+These methods have moved from theory into practice. Ye leads the development of **DTATools** (Design-Through-Analysis Tools), an integrated isogeometric CAD–CAE platform that carries one spline model from design through simulation and optimization back to CAD, and of **SplineMesh**, spline-based structured mesh generation for twin-screw machines that feeds the deforming-geometry CFD workflow of the commercial **SCORG™** toolchain. His recent work extends IGA to **semi-analytical thermal simulation of laser powder bed fusion (LPBF)**, an **isogeometric lattice Boltzmann method (IGA-LBM)** for flows on CAD-exact geometries, and a **parameterization-driven arbitrary Lagrangian–Eulerian (ALE)** method for large-deformation fluid–structure interaction. He is a co-developer of the open-source C++ library [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) and a reviewer for *Mathematical Reviews*.
 
 I am happy to discuss collaborations on spline parameterization, mesh generation, and isogeometric methods for engineering applications — feel free to reach out by [email](mailto:y.ji-1@tudelft.nl).
 
@@ -46,7 +46,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 纪野是<a href="https://www.tudelft.nl/en/" target="_blank">代尔夫特理工大学（TU Delft）</a><a href="https://www.tudelft.nl/en/eemcs" target="_blank">电气工程、数学与计算机科学学院（EEMCS）</a><a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics" target="_blank">应用数学研究所（DIAM）</a><a href="https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/applied-mathematics/numerical-analysis" target="_blank">数值分析组</a>的博士后研究员。他的研究位于**计算机辅助设计（CAD）**与**计算机辅助工程（CAE）**的交叉领域，致力于发展**等几何分析（IGA）**方法，将 CAD 模型转化为几何精确、数学适定且可快速求解的离散模型。研究核心是**分析适用的样条参数化与网格生成**——包括基于优化和基于 PDE 的单射、高质量参数化构造以及边界参数匹配——以及基于**预处理 Anderson 加速**的快速、稳健求解器。
 
-这些方法已从理论走向工程实践。他主导开发了 **SplineMesh**——面向双螺杆机械的基于样条的结构化网格生成模块，为商业 **SCORG™** 工具链中的变形几何 CFD 流程提供网格。近期，他将 IGA 拓展至**激光粉末床熔融（LPBF）的半解析热仿真**、面向 CAD 精确几何流动模拟的**等几何格子 Boltzmann 方法（IGA-LBM）**，以及面向大变形流固耦合的**参数化驱动任意拉格朗日–欧拉（ALE）方法**。他是开源 C++ 库 [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) 的联合开发者，并担任 *Mathematical Reviews* 评论员。
+这些方法已从理论走向工程实践。他主导开发了等几何 CAD–CAE 一体化平台 **DTATools**（Design-Through-Analysis Tools），使同一个样条模型贯穿设计、仿真、优化并回到 CAD；以及 **SplineMesh**——面向双螺杆机械的基于样条的结构化网格生成模块，为商业 **SCORG™** 工具链中的变形几何 CFD 流程提供网格。近期，他将 IGA 拓展至**激光粉末床熔融（LPBF）的半解析热仿真**、面向 CAD 精确几何流动模拟的**等几何格子 Boltzmann 方法（IGA-LBM）**，以及面向大变形流固耦合的**参数化驱动任意拉格朗日–欧拉（ALE）方法**。他是开源 C++ 库 [Geometry + Simulation Modules (G+Smo)](https://gismo.github.io/) 的联合开发者，并担任 *Mathematical Reviews* 评论员。
 
 欢迎就样条参数化、网格生成及等几何方法的工程应用等方向开展合作交流，请通过[邮件](mailto:y.ji-1@tudelft.nl)与我联系。
 
@@ -60,7 +60,14 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 <div class="lang lang--en" markdown="1">
 
-- **[10/2026]**: Our group presents four talks at **IGA 2026** (14th International Conference on Isogeometric Analysis), Waseda University, Tokyo, Japan, October 11–14, 2026. See you in Tokyo!
+- **[10/2026]**: Matthias Möller, Jingya Li and I visited the School of Mathematical Sciences, Dalian University of Technology, Dalian, China, on October 19, 2026, where we gave three talks:
+  - "IGANets: Isogeometric Analysis Networks" — Matthias Möller.
+  - "Isogeometric Methods for Partitioned Fluid–Structure Interaction with Large Deformations" — Jingya Li.
+  - "[From Geometric Design to Numerical Analysis: Isogeometric CAD-CAE Integration with DTATools](/talks/2026-10-19-dlut-dalian)" — presented by me, introducing **DTATools** (Design-Through-Analysis Tools), our isogeometric design-to-analysis platform.
+
+  Prof. Yang Xia, Prof. Xuefeng Zhu and Ph.D. student Jingyi Cao also gave talks. Many thanks to Prof. Chungang Zhu for organizing the event and for the warm hospitality!
+
+- **[10/2026]**: Our group presented four talks at **IGA 2026** (14th International Conference on Isogeometric Analysis), Waseda University, Tokyo, Japan, October 11–14, 2026.
   - "[A fast semi-analytical isogeometric framework for thermal problems with moving heat sources](/talks/2026-10-12-iga-tokyo)" — presented by me (Mon, Oct 12, MS 04).
   - "Fast r-refinement in isogeometric analysis using low-rank approximations" — presented by Angelos Mantzaflaris (Mon, Oct 12, MS 04).
   - "Parameterization-driven isogeometric ALE for fluid–structure interaction under large deformations" — presented by Jingya Li (Tue, Oct 13, MS 03).
@@ -83,7 +90,14 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 </div>
 <div class="lang lang--zh" markdown="1">
 
-- **[10/2026]**：我们课题组将在 2026 年 10 月 11-14 日于日本东京早稻田大学举行的 **IGA 2026**（第十四届国际等几何分析会议）上作四个报告，东京见！
+- **[10/2026]**：2026 年 10 月 19 日，Matthias Möller、李菁雅和我一行三人访问了大连理工大学数学科学学院，并作了三个报告：
+  - “IGANets: Isogeometric Analysis Networks”——Matthias Möller。
+  - “Isogeometric Methods for Partitioned Fluid–Structure Interaction with Large Deformations”——李菁雅。
+  - “[From Geometric Design to Numerical Analysis: Isogeometric CAD-CAE Integration with DTATools](/talks/2026-10-19-dlut-dalian)”——由我报告，介绍了我们的等几何设计—分析一体化平台 **DTATools**（Design-Through-Analysis Tools）。
+
+  夏阳教授、祝雪峰教授和博士生曹静怡也作了报告。衷心感谢朱春钢教授的精心组织与热情接待！
+
+- **[10/2026]**：我们课题组在 2026 年 10 月 11-14 日于日本东京早稻田大学举行的 **IGA 2026**（第十四届国际等几何分析会议）上作了四个报告。
   - “[A fast semi-analytical isogeometric framework for thermal problems with moving heat sources](/talks/2026-10-12-iga-tokyo)”——由我报告（10 月 12 日周一，MS 04）。
   - “Fast r-refinement in isogeometric analysis using low-rank approximations”——由 Angelos Mantzaflaris 报告（10 月 12 日周一，MS 04）。
   - “Parameterization-driven isogeometric ALE for fluid–structure interaction under large deformations”——由 Jingya Li 报告（10 月 13 日周二，MS 03）。
@@ -112,7 +126,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[01/2026]**: I gave a talk titled "[Parametric curve and surface intersections](/talks/2026-01-13-gismo-pilsen)" at the [**G+Smo Developer Days 2026**](https://github.com/gismo/gismo/wiki/GiSmo-Developer-days-2026), University of West Bohemia, Pilsen, Czech Republic, January 12–15, 2026.
 
-- **[10/2025]**: Invited talk "[Analysis-suitable parameterization for isogeometric analysis](/talks/2025-10-31-dlut-dalian)" at the Department of Mathematical Sciences, Dalian University of Technology.
+- **[10/2025]**: Invited talk "[Analysis-suitable parameterization for isogeometric analysis](/talks/2025-10-31-dlut-dalian)" at the School of Mathematical Sciences, Dalian University of Technology.
 
 - **[10/2025]**: I was honored to be invited by Prof. Stefanie Elgeti to visit her group, Team Lightweight Design, at the Institut für Leichtbau und Struktur-Biomechanik, TU Wien, Vienna, Austria. [→ Talk](/talks/2025-10-21-tuwien-vienna)
 
