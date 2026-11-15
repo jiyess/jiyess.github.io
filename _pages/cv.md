@@ -22,10 +22,10 @@ My full [academic CV](/files/pdf/Ye_Ji_CV.pdf) is available here!
 ## <span class="lang lang--en">Research Profile</span><span class="lang lang--zh">研究概况</span>
 
 <div class="lang lang--en" markdown="1">
-My research tackles a fundamental bottleneck in the design-through-analysis pipeline: turning a CAD model into a discretization that is geometrically faithful, mathematically well-posed, and fast to solve. Working at the interface of **computer-aided design (CAD)** and **computer-aided engineering (CAE)**, I develop **isogeometric analysis (IGA)** methods — provably injective and regular parameterizations, PDE-based construction, and accelerated solvers — that keep geometry, discretization, and simulation consistent throughout. This work has moved from theory into practice: it now underpins industrial-grade structured meshing for twin-screw compressors, semi-analytical thermal simulation for metal additive manufacturing, and, most recently, isogeometric formulations of physics solvers such as the lattice Boltzmann method.
+My research tackles a fundamental bottleneck in the design-through-analysis pipeline: turning a CAD model into a discretization that is geometrically faithful, mathematically well-posed, and fast to solve. Working at the interface of **computer-aided design (CAD)** and **computer-aided engineering (CAE)**, I develop **isogeometric analysis (IGA)** methods — provably injective and regular parameterizations, PDE-based construction, and accelerated solvers — that keep geometry, discretization, and simulation consistent throughout. This work has moved from theory into practice: it now underpins industrial-grade structured meshing for twin-screw compressors, semi-analytical thermal simulation for metal additive manufacturing, and isogeometric formulations of physics solvers such as the lattice Boltzmann method and large-deformation fluid–structure interaction. I integrate these methods in [**DTATools**](/software/dtatools/), an isogeometric CAD–CAE platform that carries one spline model from design through simulation and optimization back to CAD.
 </div>
 <div class="lang lang--zh" markdown="1">
-我的研究致力于解决从设计到仿真全流程中的一个关键瓶颈：如何将 CAD 几何模型转化为既忠实还原几何本身、数学上适定，又能快速求解的离散化表示。立足于**计算机辅助设计（CAD）**与**计算机辅助工程（CAE）**的交叉领域，我发展**等几何分析（IGA）**方法——包括可证明单射性与正则性的参数化、基于 PDE 的构造以及求解器加速——使几何、离散化与仿真分析在全流程中保持一致。这些方法已经从理论走向工程实践：目前已应用于双螺杆压缩机的工业级结构化网格生成、金属增材制造的半解析热仿真，以及近期拓展出的物理求解器等几何格式，例如格子玻尔兹曼方法。
+我的研究致力于解决从设计到仿真全流程中的一个关键瓶颈：如何将 CAD 几何模型转化为既忠实还原几何本身、数学上适定，又能快速求解的离散化表示。立足于**计算机辅助设计（CAD）**与**计算机辅助工程（CAE）**的交叉领域，我发展**等几何分析（IGA）**方法——包括可证明单射性与正则性的参数化、基于 PDE 的构造以及求解器加速——使几何、离散化与仿真分析在全流程中保持一致。这些方法已经从理论走向工程实践：目前已应用于双螺杆压缩机的工业级结构化网格生成、金属增材制造的半解析热仿真，以及物理求解器的等几何格式，例如格子玻尔兹曼方法和大变形流固耦合。我将这些方法集成于等几何 CAD–CAE 一体化平台 [**DTATools**](/software/dtatools/)，使同一个样条模型贯穿设计、仿真、优化并回到 CAD。
 </div>
 
 ## <span class="lang lang--en">Research Highlights</span><span class="lang lang--zh">研究亮点</span>
@@ -36,7 +36,8 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 - **Geometry-to-simulation pipelines:** boundary parameter matching (incl. Schwarz–Christoffel tools) and multi-sided domain parameterizations enabling reliable IGA workflows.
 - **Solver acceleration:** preconditioned Anderson acceleration to improve efficiency and robustness of parameterization PDE solvers.
 - **Industrial-grade spline meshing:** spline-based structured mesh generation for screw-machine simulations (**SplineMesh / SCORG™**).
-- **Extending IGA beyond structural/thermal analysis:** ongoing work on physics-based extensions, including an isogeometric lattice Boltzmann method (IGA-LBM) for body-fitted, CAD-exact fluid simulation on curved geometries (presented at WCCM-ECCOMAS 2026).
+- **Integrated design-through-analysis (DTATools):** lead developer of an isogeometric CAD–CAE platform closing the loop design → simulate → optimize → redesign → re-analyze on a single spline model: immersed and body-fitted analysis without mesh conversion, topology/shape optimization, and reconstruction of optimized parts as watertight CAD solids (STEP/IGES).
+- **Extending IGA beyond structural/thermal analysis:** a parameterization-driven arbitrary Lagrangian–Eulerian method for large-deformation fluid–structure interaction (CMAME 2027), and an isogeometric lattice Boltzmann method (IGA-LBM) for body-fitted, CAD-exact fluid simulation on curved geometries (presented at WCCM-ECCOMAS 2026).
 
 </div>
 <div class="lang lang--zh" markdown="1">
@@ -45,7 +46,8 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 - **几何到仿真的流程：** 边界参数匹配（含 Schwarz–Christoffel 工具）与多边区域参数化，支撑可靠的 IGA 工作流。
 - **求解器加速：** 预处理 Anderson 加速，提升参数化 PDE 求解器的效率与稳健性。
 - **工业级样条网格生成：** 面向螺杆机械仿真的基于样条的结构化网格生成（**SplineMesh / SCORG™**）。
-- **将等几何分析拓展至结构/热分析之外：** 正在开展面向物理场的拓展研究，包括面向曲面几何、CAD 精确贴体网格流体仿真的等几何格子玻尔兹曼方法（IGA-LBM）（已在 WCCM-ECCOMAS 2026 报告）。
+- **设计—分析一体化（DTATools）：** 等几何 CAD–CAE 一体化平台的主开发者，在同一个样条模型上打通“设计 → 仿真 → 优化 → 重构 → 再分析”闭环：无需网格转换的浸入式与贴体分析、拓扑/形状优化，以及将优化结果重建为水密 CAD 实体（STEP/IGES）。
+- **将等几何分析拓展至结构/热分析之外：** 面向大变形流固耦合的参数化驱动任意拉格朗日–欧拉方法（CMAME 2027），以及面向曲面几何、CAD 精确贴体网格流体仿真的等几何格子玻尔兹曼方法（IGA-LBM）（已在 WCCM-ECCOMAS 2026 报告）。
 
 </div>
 
@@ -96,12 +98,14 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 
 <div class="lang lang--en" markdown="1">
 
+- **[DTATools](/software/dtatools/) (Design-Through-Analysis Tools):** lead developer of an integrated isogeometric CAD–CAE platform covering spline/CAD modelling, immersed and body-fitted analysis (structures and incompressible flow), topology and shape optimization, and CAD reconstruction with STEP/IGES export; built on G+Smo.
 - **G+Smo (Geometry + Simulation Modules, https://github.com/gismo/gismo):** member of the core development team of the open-source C++ IGA library, supporting geometry processing, discretization, and simulation workflows.
 - **SplineMesh / SCORG™:** lead developer of spline-based structured mesh generation modules for industrial modeling (screw machines), focusing on robustness, quality, and integration with simulation pipelines.
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
+- **[DTATools](/software/dtatools/)（Design-Through-Analysis Tools）：** 等几何 CAD–CAE 一体化平台的主开发者，涵盖样条/CAD 建模、浸入式与贴体分析（结构与不可压缩流动）、拓扑与形状优化，以及带 STEP/IGES 导出的 CAD 重建；构建于 G+Smo 之上。
 - **G+Smo（Geometry + Simulation Modules, https://github.com/gismo/gismo）：** 开源 C++ 等几何分析库核心开发团队成员，支持几何处理、离散化与仿真工作流。
 - **SplineMesh / SCORG™：** 面向工业建模（螺杆机械）的基于样条的结构化网格生成模块主开发者，聚焦稳健性、网格质量及与仿真流程的集成。
 
@@ -131,12 +135,14 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 <div class="lang lang--en" markdown="1">
 
 - **Lecturer:** Co-developer and lecturer of a graduate special course on **Isogeometric Analysis** at TU Delft (Q3–Q4 2026), jointly prepared with Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien).
+- **Tutorial:** Author of an open, bilingual (English/Chinese) hands-on [JAX tutorial](/teaching/jax/) (40 executed Jupyter notebooks, from basics to advanced topics).
 - **Supervision:** Supervision/co-supervision of Ph.D. and Master's research in IGA and spline geometry (e.g., semi-analytical IGA for thermal/process simulation in metal additive manufacturing; multi-sided parameterization; extended IGA; spline approximation).
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
 - **授课：** 代尔夫特理工大学研究生专题课程**《等几何分析》**的共同开发者与讲师（2026 年 Q3–Q4），与 Matthias Möller 教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）共同筹备。
+- **教程：** 撰写并公开了中英双语的 [JAX 实践教程](/teaching/jax/)（40 个已完整运行的 Jupyter notebook，从入门到进阶）。
 - **指导：** 指导/协助指导 IGA 与样条几何方向的博士及硕士研究（如金属增材制造热/过程仿真的半解析 IGA、多边参数化、扩展 IGA、样条逼近等）。
 
 </div>

@@ -21,7 +21,7 @@
 %%    - Publications via \pub{year}{authors}{title}{venue}{details}{note}
 %%      with details = "vol(issue), pages-or-article-no. (year)".
 %%    - Entries in each section are listed newest first.
-%%  Last content update: October 2026.
+%%  Last content update: November 2026.
 %% =====================================================================
 
 \documentclass[11pt,a4paper,roman]{moderncv}
@@ -91,9 +91,12 @@ regular parameterizations, PDE-based construction, and accelerated
 solvers\,---\,that keep geometry, discretization, and simulation consistent
 throughout. This work has moved from theory into practice: it now underpins
 industrial-grade structured meshing for twin-screw compressors,
-semi-analytical thermal simulation for metal additive manufacturing, and, most
-recently, isogeometric formulations of physics solvers such as the lattice
-Boltzmann method.\par
+semi-analytical thermal simulation for metal additive manufacturing, and
+isogeometric formulations of physics solvers such as the lattice Boltzmann
+method and large-deformation fluid--structure interaction. I integrate these
+methods in \textbf{DTATools}, an isogeometric CAD--CAE platform that carries
+one spline model from design through simulation and optimization back to
+CAD.\par
 
 % =====================================================================
 \section{Research Highlights}
@@ -109,10 +112,17 @@ Boltzmann method.\par
   solvers.}
 \fullitem{\textbf{Industrial-grade spline meshing:} spline-based structured
   mesh generation for screw-machine simulations (SplineMesh\,/\,\scorg).}
+\fullitem{\textbf{Integrated design-through-analysis (DTATools):} lead
+  developer of an isogeometric CAD--CAE platform closing the loop
+  design\,$\to$\,simulate\,$\to$\,optimize\,$\to$\,redesign\,$\to$\,re-analyze
+  on a single spline model: immersed and body-fitted analysis without mesh
+  conversion, topology/shape optimization, and reconstruction of optimized
+  parts as watertight CAD solids (STEP/IGES).}
 \fullitem{\textbf{Extending IGA beyond structural/thermal analysis:}
-  ongoing work on physics-based extensions, including an isogeometric lattice
-  Boltzmann method (IGA-LBM) for body-fitted, CAD-exact fluid simulation on
-  curved geometries (presented at WCCM-ECCOMAS 2026).}
+  a parameterization-driven arbitrary Lagrangian--Eulerian method for
+  large-deformation fluid--structure interaction (CMAME 2027), and an
+  isogeometric lattice Boltzmann method (IGA-LBM) for body-fitted, CAD-exact
+  fluid simulation on curved geometries (presented at WCCM-ECCOMAS 2026).}
 
 % =====================================================================
 \section{Academic Positions}
@@ -222,6 +232,12 @@ Boltzmann method.\par
 % Source: _talks/*.md (only talks given by the owner himself).
 \cvitem{}{Delivered 30+ invited and conference presentations; selected
   highlights below.}
+\talk{Oct.\ 2026}{Invited Talk}{From geometric design to numerical analysis:
+  Isogeometric CAD-CAE integration with DTATools}
+  {School of Mathematical Sciences, Dalian University of Technology, Dalian,
+  China}
+\talk{Oct.\ 2026}{Oral}{A fast semi-analytical isogeometric framework for
+  thermal problems with moving heat sources}{IGA 2026, Tokyo, Japan}
 \talk{Sep.\ 2026}{Oral}{SplineMesh v3.0: Robust spline-based structured mesh
   generation for positive-displacement rotary machines with sharp features}
   {ICSM 2026, Dortmund, Germany}
@@ -251,6 +267,10 @@ Boltzmann method.\par
   \textbf{Isogeometric Analysis} at TU Delft (Q3--Q4 2026), jointly prepared
   with Prof.\ Matthias Möller (TU Delft) and Prof.\ Stefanie Elgeti
   (TU Wien).}
+\cvitem{Tutorial}{Author of an open, bilingual (English/Chinese) hands-on
+  \textbf{JAX tutorial} (40 executed Jupyter notebooks, from basics to
+  advanced topics), available at
+  \href{https://jiyess.github.io/teaching/jax/}{\texttt{jiyess.github.io/teaching/jax}}.}
 \cvitem{Supervision}{Supervision/co-supervision of Ph.D.\ and Master's
   research in IGA and spline geometry (e.g., semi-analytical IGA for
   thermal/process simulation in metal additive manufacturing; multi-sided
@@ -259,6 +279,12 @@ Boltzmann method.\par
 % =====================================================================
 \section{Research Software and Infrastructure}
 % =====================================================================
+\fullitem{\textbf{DTATools (Design-Through-Analysis Tools,
+  \url{https://jiyess.github.io/software/dtatools/}):} lead developer of an
+  integrated isogeometric CAD--CAE platform covering spline/CAD modelling,
+  immersed and body-fitted analysis (structures and incompressible flow),
+  topology and shape optimization, and CAD reconstruction with STEP/IGES
+  export; built on G+Smo.}
 \fullitem{\textbf{G+Smo (Geometry + Simulation Modules,
   \url{https://github.com/gismo/gismo}):} member of the core development
   team of the open-source C++ IGA library, supporting geometry processing,
