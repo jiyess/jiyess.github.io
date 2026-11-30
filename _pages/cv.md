@@ -168,6 +168,7 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 
 <div class="lang lang--en" markdown="1">
 
+- **[11/2026]**: Best Poster Award – Presentation + Visualization at the Dutch Computational Science Day (DUCOMS 2026), Utrecht, Netherlands.
 - **[07/2026]**: Conference Best Paper Award at CSIAM GDC 2026, Hohhot, China.
 - **[07/2026]**: Conference Best Poster Award at CSIAM GDC 2026, Hohhot, China.
 - **[08/2025]**: Conference Best Paper Award at CSIAM GDC 2025, Yantai, China.
@@ -191,6 +192,7 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 </div>
 <div class="lang lang--zh" markdown="1">
 
+- **[11/2026]**：荷兰计算科学日（DUCOMS 2026）最佳海报奖（Presentation + Visualization），荷兰乌得勒支。
 - **[07/2026]**：CSIAM GDC 2026 会议最佳论文奖，中国呼和浩特。
 - **[07/2026]**：CSIAM GDC 2026 会议最佳海报奖，中国呼和浩特。
 - **[08/2025]**：CSIAM GDC 2025 会议最佳论文奖，中国烟台。

@@ -60,6 +60,8 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 <div class="lang lang--en" markdown="1">
 
+- **[11/2026]**: I am delighted that our poster "[Bridging CAD and CAE through Isogeometric Analysis: DTATools](/talks/2026-11-30-ducoms-utrecht)" received the **<span class="award">Best Poster Award – Presentation + Visualization</span>** at [**DUCOMS 2026**](https://ducomsday.nl/) (Dutch Computational Science Day), Utrecht, the Netherlands, on November 30, 2026. [DTATools](/software/dtatools/) aims at something simple: one spline model from design to print. CAD solids are analysed directly without meshing, topology-optimized layouts turn back into CAD automatically, and the printing can then be simulated layer by layer. I was in Zurich and could not be there, so the good news reached me remotely. DTATools is a large software project, and this award belongs to the whole team. Many thanks to Jingya Li and Matthias Möller, and to all collaborators who have written code for, tested or given feedback on DTATools! [→ Poster](/talks/2026-11-30-ducoms-utrecht)
+
 - **[10/2026]**: Matthias Möller, Jingya Li and I visited the School of Mathematical Sciences, Dalian University of Technology, Dalian, China, on October 19, 2026, where we gave three talks:
   - "IGANets: Isogeometric Analysis Networks" — Matthias Möller.
   - "Isogeometric Methods for Partitioned Fluid–Structure Interaction with Large Deformations" — Jingya Li.
@@ -89,6 +91,8 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 </div>
 <div class="lang lang--zh" markdown="1">
+
+- **[11/2026]**：很开心我们的海报“[Bridging CAD and CAE through Isogeometric Analysis: DTATools](/talks/2026-11-30-ducoms-utrecht)”在 2026 年 11 月 30 日于荷兰乌得勒支举行的 [**DUCOMS 2026**](https://ducomsday.nl/)（Dutch Computational Science Day）上荣获 **<span class="award">最佳海报奖（Presentation + Visualization）</span>**！[DTATools](/software/dtatools/) 想做的事很简单：从设计到打印，只用一个样条模型。CAD 实体直接分析，不用划网格；拓扑优化完自动变回 CAD；最后还能模拟逐层打印。我人在苏黎世没能到现场，远程收到了这个好消息，很开心！DTATools 是一个很大的软件项目，这份荣誉属于整个团队。感谢李菁雅、Matthias Möller，也感谢所有为 DTATools 写过代码、做过测试、提过建议的合作者们！[→ 海报](/talks/2026-11-30-ducoms-utrecht)
 
 - **[10/2026]**：2026 年 10 月 19 日，Matthias Möller、李菁雅和我一行三人访问了大连理工大学数学科学学院，并作了三个报告：
   - “IGANets: Isogeometric Analysis Networks”——Matthias Möller。
