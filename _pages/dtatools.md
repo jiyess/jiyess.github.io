@@ -126,12 +126,12 @@ author_profile: true
 <div class="dta-contact">
 <h2 style="margin-top:0;"><span class="lang lang--en">Status and contact</span><span class="lang lang--zh">现状与联系方式</span></h2>
 <div class="lang lang--en" markdown="1">
-DTATools is under active development at TU Delft. An online version hosted on this site is planned. For a demonstration, a test case of your own, or a collaboration, please write to [y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools).
+DTATools is under active development at TU Delft. A demo version runs in the browser: [DTATools Web](/software/dtatools/app/). For a live demonstration, a test case of your own, or a collaboration, please write to [y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools).
 
 More: [slides of the Dalian talk (2026)](/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf) · [talk abstract](/talks/2026-10-19-dlut-dalian) · [all software](/software/)
 </div>
 <div class="lang lang--zh" markdown="1">
-DTATools 正在代尔夫特理工大学持续开发中，计划在本站提供在线版本。如需演示、想用自己的算例测试，或有合作意向，欢迎来信：[y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools)。
+DTATools 正在代尔夫特理工大学持续开发中，现在可以在浏览器里试用演示版：[DTATools 网页版](/software/dtatools/app/)。如需现场演示、想用自己的算例测试，或有合作意向，欢迎来信：[y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools)。
 
 更多资料：[大连报告幻灯片（2026）](/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf) · [报告摘要](/talks/2026-10-19-dlut-dalian) · [全部软件](/software/)
 </div>
