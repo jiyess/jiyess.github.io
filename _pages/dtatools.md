@@ -18,6 +18,11 @@ author_profile: true
   <figcaption><span class="lang lang--en">Two-minute walkthrough: a steel pillow block from a text description to an optimized, re-analysed CAD part</span><span class="lang lang--zh">两分钟演示：一个钢制轴承座从文字描述到优化并再分析的 CAD 零件</span></figcaption>
 </figure>
 
+<p class="dta-try">
+  <a class="btn btn--primary" href="/software/dtatools/app/"><span class="lang lang--en">Open DTATools Web</span><span class="lang lang--zh">打开 DTATools 网页版</span></a>
+  <span class="lang lang--en">The application's workspace in the browser: pick an example request, see the spline model the assistant built and the analysis results in 3D. The examples were computed beforehand with the DTATools solver.</span><span class="lang lang--zh">浏览器里的应用界面：选一条示例请求，查看助手建出的样条模型和三维分析结果。示例由 DTATools 求解器预先算好。</span>
+</p>
+
 <div class="dta-facts">
   <div><strong>65 %</strong><span class="lang lang--en">less material in the pillow-block example</span><span class="lang lang--zh">轴承座算例减少的材料</span></div>
   <div><strong>118</strong><span class="lang lang--en">CAD faces in the rebuilt solid (STEP / IGES)</span><span class="lang lang--zh">重建实体的 CAD 面数（STEP / IGES）</span></div>

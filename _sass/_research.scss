@@ -196,6 +196,10 @@ html[data-theme="dark"] .pipeline__platform { border-color: #6cc2dd; }
   font-size: 0.85em;
   margin-right: 0.3em;
 }
+.dta-try { display: flex; align-items: center; gap: 1em; flex-wrap: wrap; margin: 0 0 1.4em; font-size: 0.92em; }
+.dta-try .btn { margin: 0; white-space: nowrap; }
+.dta-try > span { flex: 1 1 18em; }
+
 .dta-facts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

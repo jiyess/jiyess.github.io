@@ -1,0 +1,86 @@
+{
+ "generated": "2026-11-21",
+ "dtatools_commit": "3a4e996d",
+ "examples": [
+  {
+   "id": "cantilever_en",
+   "title": "Steel cantilever, tip load",
+   "request": "A steel cantilever 200 mm long with a 20 mm x 20 mm section, fixed at the left end, 500 N downward at the right end. Find the tip deflection.",
+   "problem": "elasticity",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "ring_heat",
+   "title": "铜圆环导热",
+   "request": "做一个完整的铜圆环（整圈360度）：内半径10 mm，外半径15 mm，高5 mm，导热系数400。内圆柱面温度保持100，外圆柱面温度保持20，其余面绝热。求内圆柱面的热流。",
+   "problem": "poisson",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "plate_hole",
+   "title": "带孔板，内压",
+   "request": "二维平面应力问题：钢板中间有一个圆孔，孔半径10 mm，板的半宽40 mm（利用对称只建四分之一）。孔边受10 MPa的内压。求x=0对称边上的反力。",
+   "problem": "elasticity",
+   "dimension": 2,
+   "model": true
+  },
+  {
+   "id": "tube_lateral",
+   "title": "钢管受横向力",
+   "request": "钢管外径100 mm，内径80 mm，长1 m。一端固定，另一端受1 kN横向力（沿x方向）。求自由端的横向位移。",
+   "problem": "elasticity",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "ring_convection",
+   "title": "圆环，外表面对流",
+   "request": "钢制圆环（整圈），内半径20 mm，外半径40 mm，高10 mm，导热系数50。内圆柱面温度保持100 °C，外圆柱面对流换热，换热系数100 W/(m²K)，环境温度20 °C，上下端面绝热。求通过内圆柱面的热流。",
+   "problem": "poisson",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "plate_source",
+   "title": "板内均匀发热",
+   "request": "二维板，长0.1 m，高0.05 m，导热系数20，板内均匀发热，发热功率1e6 W/m³。左右两边温度保持0，上下边绝热。求板内的最高温度。",
+   "problem": "poisson",
+   "dimension": 2,
+   "model": true
+  },
+  {
+   "id": "column_self_weight",
+   "title": "钢柱自重",
+   "request": "一根竖直的方截面钢柱，截面50 mm × 50 mm，高1 m，底面固定，只受自重（密度7850 kg/m³，重力加速度9.81 m/s²）。求顶面的竖向位移。",
+   "problem": "elasticity",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "cantilever_inch",
+   "title": "Cantilever in inches and lbf",
+   "request": "A steel cantilever beam 10 in long with a 1 in x 1 in square section, clamped at one end, with a 100 lbf downward load at the free end. Find the tip deflection.",
+   "problem": "elasticity",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "column_de",
+   "title": "Stahlstütze unter Druck",
+   "request": "Eine quadratische Stahlstütze, Querschnitt 40 mm × 40 mm, Höhe 2 m, unten eingespannt, oben mit 50 kN Druckkraft belastet. Wie groß ist die vertikale Verschiebung am Kopf?",
+   "problem": "elasticity",
+   "dimension": 3,
+   "model": true
+  },
+  {
+   "id": "ask_formula",
+   "title": "只问公式，不建模",
+   "request": "悬臂梁端部受集中力时，挠度的公式是什么？不用建模。",
+   "problem": null,
+   "dimension": null,
+   "model": false
+  }
+ ]
+}

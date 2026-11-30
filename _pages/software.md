@@ -36,6 +36,7 @@ author_profile: true
   </div>
   <p class="sw-links">
     <a href="/software/dtatools/"><strong><span class="lang lang--en">Project page →</span><span class="lang lang--zh">项目主页 →</span></strong></a> ·
+    <a href="/software/dtatools/app/"><strong><span class="lang lang--en">Try it in the browser →</span><span class="lang lang--zh">在浏览器中试用 →</span></strong></a> ·
     <a href="/talks/2026-10-19-dlut-dalian">Talk (Dalian, 2026)</a> ·
     <a href="/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf" target="_blank">Slides</a>
   </p>

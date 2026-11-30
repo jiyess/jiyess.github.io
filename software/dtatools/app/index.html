@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTATools Web</title>
+<meta name="description" content="DTATools in the browser: describe a part, see the spline model and its analysis results. Examples computed with the DTATools solver.">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="/software/dtatools/" title="DTATools project page">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20 C7 20 8 4 12 4 C16 4 17 20 21 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>
+      <span>DTATools</span>
+    </a>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="design" data-i18n="tab.design">Design</button>
+      <button class="tab" role="tab" data-tab="analysis" data-i18n="tab.analysis">Analysis</button>
+    </nav>
+    <div class="topbar__right">
+      <span class="docname" id="docname"></span>
+      <span class="badge" id="badge" data-i18n="badge.demo">web demo</span>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="en">EN</button><button data-lang="zh">中文</button>
+      </div>
+      <button class="icon" id="settings" title="Server" aria-label="Server settings">
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="ribbon" id="ribbon">
+    <div class="group">
+      <div class="group__items">
+        <button class="big primary" id="open"><span class="glyph">▤</span><span data-i18n="ribbon.examples">Examples</span></button>
+      </div>
+      <div class="group__label" data-i18n="group.file">File</div>
+    </div>
+    <div class="group">
+      <div class="group__items">
+        <button class="big" id="run"><span class="glyph">▶</span><span data-i18n="ribbon.run">Run</span></button>
+      </div>
+      <div class="group__label" data-i18n="group.solve">Solve</div>
+    </div>
+    <div class="group" id="resultsgroup">
+      <div class="group__items col">
+        <label><span data-i18n="ribbon.field">Contour</span>
+          <select id="field" disabled></select></label>
+        <label><span data-i18n="ribbon.deformation">Deformation ×</span>
+          <input id="scale" type="number" step="any" min="0" value="0" disabled></label>
+      </div>
+      <div class="group__items col">
+        <label class="check"><input type="checkbox" id="probe" disabled> <span data-i18n="ribbon.probe">Probe</span></label>
+        <label class="check"><input type="checkbox" id="edges" checked> <span data-i18n="ribbon.edges">Patch edges</span></label>
+      </div>
+      <div class="group__label" data-i18n="group.results">Results</div>
+    </div>
+    <div class="group">
+      <div class="group__items">
+        <button class="small" data-view="fit" data-i18n="view.fit">Fit</button>
+        <button class="small" data-view="iso" data-i18n="view.iso">Iso</button>
+        <button class="small" data-view="x">X</button>
+        <button class="small" data-view="y">Y</button>
+        <button class="small" data-view="z">Z</button>
+        <button class="small" id="shot" data-i18n="view.image">Image</button>
+      </div>
+      <div class="group__label" data-i18n="group.view">View</div>
+    </div>
+  </div>
+
+  <aside class="panel tree">
+    <h2 id="treetitle">Design tree</h2>
+    <div class="tree__body" id="tree"></div>
+  </aside>
+
+  <main class="viewport" id="viewport">
+    <canvas id="canvas"></canvas>
+    <div class="legend" id="legend" hidden>
+      <div class="legend__title" id="legendtitle"></div>
+      <div class="legend__bar"><canvas id="legendbar" width="14" height="200"></canvas><div class="legend__ticks" id="legendticks"></div></div>
+    </div>
+    <div class="empty" id="empty">
+      <p data-i18n="empty.text">Choose an example to see how a request in plain language becomes a spline model and its analysis.</p>
+      <button class="primary" id="open2" data-i18n="ribbon.examples">Examples</button>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+  </main>
+
+  <aside class="panel props">
+    <h2 data-i18n="props.title">Properties</h2>
+    <div class="props__body" id="props"></div>
+  </aside>
+
+  <section class="output">
+    <div class="output__tabs" role="tablist">
+      <button class="otab" data-out="assistant" data-i18n="out.assistant">Assistant</button>
+      <button class="otab" data-out="log" data-i18n="out.log">Log</button>
+    </div>
+    <div class="output__body" id="out-assistant">
+      <div class="chat" id="chat"></div>
+      <form class="ask" id="ask">
+        <textarea id="request" rows="2" disabled></textarea>
+        <button class="primary" id="send" disabled data-i18n="ask.send">Send</button>
+      </form>
+    </div>
+    <pre class="output__body log" id="out-log" hidden></pre>
+  </section>
+
+  <footer class="status">
+    <span id="statusleft"></span>
+    <span id="statusright"></span>
+  </footer>
+</div>
+
+<dialog id="gallery">
+  <h2 data-i18n="gallery.title">Examples</h2>
+  <p class="note" data-i18n="gallery.note">Each example is a request to the modelling assistant. The model reply was recorded; DTATools built the model from it and solved it. Nothing is computed in your browser.</p>
+  <div class="cards" id="cards"></div>
+  <form method="dialog"><button data-i18n="close">Close</button></form>
+</dialog>
+
+<dialog id="server">
+  <h2 data-i18n="server.title">DTATools server</h2>
+  <p class="note" data-i18n="server.note">Without a server this page shows precomputed examples. With the address of a running DTATools service (tools/service in the repository) your own requests are built and solved there.</p>
+  <label><span data-i18n="server.url">Server address</span><input id="serverurl" type="url" placeholder="https://…"></label>
+  <label><span data-i18n="server.token">Access token</span><input id="servertoken" type="password" autocomplete="off"></label>
+  <p class="note" id="serverstate"></p>
+  <form method="dialog" class="row">
+    <button id="serversave" value="save" class="primary" data-i18n="server.save">Connect</button>
+    <button id="serverclear" value="clear" data-i18n="server.clear">Use the examples only</button>
+    <button value="cancel" data-i18n="close">Close</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
