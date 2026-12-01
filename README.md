@@ -38,12 +38,14 @@ the 中文/EN toggle shows one of them.
 
 ## Conventions
 
-- **Names:** lowercase, words separated by hyphens, no spaces or underscores: `2026-09-08-icsm-dortmund.md`,
+- **Names:** lowercase, words separated by hyphens, no spaces or underscores: `research-lbm.jpg`, `splinemesh-1.mp4`,
   `photo-1.jpg`, `group-photo.jpg`. Images as `.jpg` (≈1600 px wide, < 500 KB), videos as `.mp4` (H.264).
-- **Talk id:** `YYYY-MM-DD-<event>-<city>` (the date of the talk; `online` for online events). The same id names
+- **Talk id:** `YYYY-MM-DD-<event>-<City>`, e.g. `2026-09-08-icsm-Dortmund`: the date of the talk, the event in
+  lowercase, and the city as written in the talk's `location:` (capital first letter, spaces as hyphens:
+  `Sophia-Antipolis`; `Online` for online events). The same id names
   the talk file, its photo folder and its document folder, and is the page address `/talks/<talk id>`.
 - **Moving a file:** add the old and new address to `_data/moved_files.yml`; the 404 page then forwards old links.
-- **Links inside pages** start with `/`: `/images/talks/…`, `/files/pdf/…` (never `../`).
+- **Links inside pages** start with `/`: `/images/talks/…`, `/files/talks/…` (never `../`).
 - **Renaming a published page:** keep the old address working with `redirect_from:` in its front matter.
 - **Talk front matter:**
 
@@ -53,7 +55,7 @@ the 中文/EN toggle shows one of them.
   collection: talks
   type: "Conference talk"   # Conference talk | Invited talk | Workshop talk | Poster presentation |
                             # Lightning talk & poster | Webinar | Forum talk | Short course | PhD defence
-  permalink: /talks/2026-10-12-iga-tokyo
+  permalink: /talks/2026-10-12-iga-Tokyo
   venue: "Full event name (ACRONYM YEAR)"
   date: 2026-10-12          # the day of the talk
   location: "City, Country" # must match a key in _data/locations.yml, or "Online"

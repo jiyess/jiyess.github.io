@@ -162,7 +162,7 @@ author_profile: true
     <h2><span class="lang lang--en">Isogeometric Lattice Boltzmann Method (IGA-LBM)</span><span class="lang lang--zh">等几何格子 Boltzmann 方法（IGA-LBM）</span></h2>
     <p class="lang lang--en">The lattice Boltzmann method is fast and scalable, but its Cartesian lattice turns every curved wall into a staircase. <strong>IGA-LBM</strong> keeps the kinetic solver and replaces the lattice with a <strong>body-fitted spline discretization on the CAD-exact geometry</strong>, so that high-order accuracy holds right up to the wall. It is validated on Taylor–Green vortex, lid-driven cavity and NACA0012 flows, with first extensions to 3D and to moving boundaries.</p>
     <p class="lang lang--zh">格子 Boltzmann 方法快速且易于并行，但其笛卡尔格子会把所有曲壁面变成阶梯。<strong>IGA-LBM</strong> 保留动理学求解器，将格子替换为<strong>CAD 精确几何上的贴体样条离散</strong>，使高阶精度一直保持到壁面。该方法已在 Taylor–Green 涡、方腔驱动流和 NACA0012 绕流上得到验证，并初步拓展到三维与动边界问题。</p>
-    <p class="research-item__links"><strong>↳</strong> <a href="https://arxiv.org/abs/2509.11427" target="_blank">arXiv 2025</a> · <a href="/talks/2026-07-19-wccm-munich"><span class="lang lang--en">WCCM-ECCOMAS 2026 talk</span><span class="lang lang--zh">WCCM-ECCOMAS 2026 报告</span></a></p>
+    <p class="research-item__links"><strong>↳</strong> <a href="https://arxiv.org/abs/2509.11427" target="_blank">arXiv 2025</a> · <a href="/talks/2026-07-19-wccm-Munich"><span class="lang lang--en">WCCM-ECCOMAS 2026 talk</span><span class="lang lang--zh">WCCM-ECCOMAS 2026 报告</span></a></p>
   </div>
 </div>
 
@@ -175,7 +175,7 @@ author_profile: true
     <h2><span class="lang lang--en">DTATools — Closing the Design-Through-Analysis Loop</span><span class="lang lang--zh">DTATools —— 打通设计—分析闭环</span></h2>
     <p class="lang lang--en">The methods above only pay off when they work together. <strong>DTATools</strong> (Design-Through-Analysis Tools) is the software platform in which I integrate them: one spline model is designed, analysed, optimized, <strong>rebuilt as a watertight CAD solid</strong> and analysed again, without a mesh-conversion step in between. It is also where the open questions show up most clearly — trimmed solids, models without an interior, and the step from an optimized shape back to CAD.</p>
     <p class="lang lang--zh">上述方法只有协同工作才能真正发挥作用。<strong>DTATools</strong>（Design-Through-Analysis Tools）是我用来集成这些方法的软件平台：同一个样条模型依次经过设计、分析、优化、<strong>重建为水密 CAD 实体</strong>并再次分析，中间无需任何网格转换。它也最清楚地暴露出尚未解决的问题——裁剪实体、只有边界没有内部的模型，以及从优化形状回到 CAD 这一步。</p>
-    <p class="research-item__links"><strong>↳</strong> <a href="/software/dtatools/"><span class="lang lang--en">Project page</span><span class="lang lang--zh">项目主页</span></a> · <a href="/talks/2026-10-19-dlut-dalian"><span class="lang lang--en">Talk (Dalian, 2026)</span><span class="lang lang--zh">报告（大连，2026）</span></a></p>
+    <p class="research-item__links"><strong>↳</strong> <a href="/software/dtatools/"><span class="lang lang--en">Project page</span><span class="lang lang--zh">项目主页</span></a> · <a href="/talks/2026-10-19-dlut-Dalian"><span class="lang lang--en">Talk (Dalian, 2026)</span><span class="lang lang--zh">报告（大连，2026）</span></a></p>
   </div>
 </div>
 

@@ -37,8 +37,8 @@ author_profile: true
   <p class="sw-links">
     <a href="/software/dtatools/"><strong><span class="lang lang--en">Project page →</span><span class="lang lang--zh">项目主页 →</span></strong></a> ·
     <a href="/software/dtatools/app/"><strong><span class="lang lang--en">Try it in the browser →</span><span class="lang lang--zh">在浏览器中试用 →</span></strong></a> ·
-    <a href="/talks/2026-10-19-dlut-dalian">Talk (Dalian, 2026)</a> ·
-    <a href="/files/talks/2026-10-19-dlut-dalian/2026-10-19-dlut-dalian-slides.pdf" target="_blank">Slides</a>
+    <a href="/talks/2026-10-19-dlut-Dalian">Talk (Dalian, 2026)</a> ·
+    <a href="/files/talks/2026-10-19-dlut-Dalian/2026-10-19-dlut-Dalian-slides.pdf" target="_blank">Slides</a>
   </p>
 </div>
 

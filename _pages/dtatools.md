@@ -128,11 +128,11 @@ author_profile: true
 <div class="lang lang--en" markdown="1">
 DTATools is under active development at TU Delft. A demo version runs in the browser: [DTATools Web](/software/dtatools/app/). For a live demonstration, a test case of your own, or a collaboration, please write to [y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools).
 
-More: [slides of the Dalian talk (2026)](/files/talks/2026-10-19-dlut-dalian/2026-10-19-dlut-dalian-slides.pdf) · [talk abstract](/talks/2026-10-19-dlut-dalian) · [all software](/software/)
+More: [slides of the Dalian talk (2026)](/files/talks/2026-10-19-dlut-Dalian/2026-10-19-dlut-Dalian-slides.pdf) · [talk abstract](/talks/2026-10-19-dlut-Dalian) · [all software](/software/)
 </div>
 <div class="lang lang--zh" markdown="1">
 DTATools 正在代尔夫特理工大学持续开发中，现在可以在浏览器里试用演示版：[DTATools 网页版](/software/dtatools/app/)。如需现场演示、想用自己的算例测试，或有合作意向，欢迎来信：[y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools)。
 
-更多资料：[大连报告幻灯片（2026）](/files/talks/2026-10-19-dlut-dalian/2026-10-19-dlut-dalian-slides.pdf) · [报告摘要](/talks/2026-10-19-dlut-dalian) · [全部软件](/software/)
+更多资料：[大连报告幻灯片（2026）](/files/talks/2026-10-19-dlut-Dalian/2026-10-19-dlut-Dalian-slides.pdf) · [报告摘要](/talks/2026-10-19-dlut-Dalian) · [全部软件](/software/)
 </div>
 </div>
