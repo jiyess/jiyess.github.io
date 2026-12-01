@@ -94,6 +94,29 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 
 </div>
 
+## <span class="lang lang--en">Research Visits</span><span class="lang lang--zh">学术访问</span>
+
+<div class="lang lang--en" markdown="1">
+
+Each visit lasted about one week and included a talk.
+
+- **10/2026**: School of Mathematical Sciences, Dalian University of Technology, China, with Matthias Möller and Jingya Li. Host: Prof. Chungang Zhu. Invited talk on isogeometric CAD–CAE integration with DTATools. [→ Talk](/talks/2026-10-19-dlut-Dalian)
+- **04/2026**: AROMATH team, Inria Centre at Université Côte d'Azur, Sophia Antipolis, France. Host: Dr. Angelos Mantzaflaris. Exchange on adaptive isogeometric analysis, spline technologies and numerical simulation. [→ Talk](/talks/2026-04-15-inria-Sophia-Antipolis)
+- **10/2025**: Team Lightweight Design, Institute of Lightweight Design and Structural Biomechanics, TU Wien, Vienna, Austria. Host: Prof. Stefanie Elgeti. We later co-taught the graduate course [Isogeometric Analysis](/teaching/2026-iga/) at TU Delft (2026). [→ Talk](/talks/2025-10-21-tuwien-Vienna)
+- **10/2025**: Johann Radon Institute for Computational and Applied Mathematics (RICAM), Austrian Academy of Sciences, Linz, Austria: Special Semester 2025 on Computational Methods for Electric Machines, workshop "Advances in Isogeometric Analysis". [→ Talk](/talks/2025-10-16-ricam-Linz)
+
+</div>
+<div class="lang lang--zh" markdown="1">
+
+每次访问约一周，并作学术报告。
+
+- **2026.10**：大连理工大学数学科学学院，中国，与 Matthias Möller、李菁雅同行。邀请人：朱春钢教授。特邀报告：基于 DTATools 的等几何 CAD–CAE 一体化。[→ 报告](/talks/2026-10-19-dlut-Dalian)
+- **2026.04**：蔚蓝海岸大学 Inria 中心 AROMATH 团队，法国 Sophia Antipolis。邀请人：Angelos Mantzaflaris 博士。就自适应等几何分析、样条技术与数值仿真展开交流。[→ 报告](/talks/2026-04-15-inria-Sophia-Antipolis)
+- **2025.10**：维也纳工业大学（TU Wien）轻量化与结构生物力学研究所 Team Lightweight Design 课题组，奥地利维也纳。邀请人：Stefanie Elgeti 教授。此后我们在代尔夫特理工大学合作讲授研究生课程[《等几何分析》](/teaching/2026-iga/)（2026 年）。[→ 报告](/talks/2025-10-21-tuwien-Vienna)
+- **2025.10**：奥地利科学院约翰·拉东计算与应用数学研究所（RICAM），奥地利林茨：2025 年“电机计算方法”特别学期，“Advances in Isogeometric Analysis”研讨会。[→ 报告](/talks/2025-10-16-ricam-Linz)
+
+</div>
+
 ## <span class="lang lang--en">Research Software and Infrastructure</span><span class="lang lang--zh">科研软件与基础设施</span>
 
 <div class="lang lang--en" markdown="1">
