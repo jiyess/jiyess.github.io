@@ -10,7 +10,7 @@ date: 2026-09-08
 location: "Dortmund, Germany"
 ---
 
-[Slides](/files/pdf/slides/2026-09-08-ICSM/ICSM2026_SplineMesh_v3.0.pdf),
+[Slides](/files/talks/2026-09-08-icsm-dortmund/2026-09-08-icsm-dortmund-slides.pdf),
 [Photo 1](/images/talks/2026-09-08-icsm-dortmund/photo-1.jpg),
 [Photo 2](/images/talks/2026-09-08-icsm-dortmund/photo-2.jpg),
 [Photo 3](/images/talks/2026-09-08-icsm-dortmund/photo-3.jpg),

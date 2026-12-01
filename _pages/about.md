@@ -192,7 +192,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[03/2023]**: [One paper](https://www.sciencedirect.com/science/article/pii/S0263823123001544) has been accepted by [**Thin-Walled Structures**](https://www.sciencedirect.com/journal/thin-walled-structures).
 
-- **[02/2023]**: Our team was the Challenge Winner of the Amazon Web Services challenge at [**SIAM Hackathon 2023**](https://www.siam.org/conferences/cm/conference/cse23); each team member received a SIAM book voucher worth 250 euros. [Challenge Winner Certificate](/images/talks/2023-02-26-siam-hackathon-delft/certificate.pdf), [Photo 1](/images/talks/2023-02-26-siam-hackathon-delft/photo-1.jpg), [Photo 2](/images/talks/2023-02-26-siam-hackathon-delft/photo-2.jpg).
+- **[02/2023]**: Our team was the Challenge Winner of the Amazon Web Services challenge at [**SIAM Hackathon 2023**](https://www.siam.org/conferences/cm/conference/cse23); each team member received a SIAM book voucher worth 250 euros. [Challenge Winner Certificate](/files/talks/2023-02-26-siam-hackathon-delft/2023-02-26-siam-hackathon-delft-certificate.pdf), [Photo 1](/images/talks/2023-02-26-siam-hackathon-delft/photo-1.jpg), [Photo 2](/images/talks/2023-02-26-siam-hackathon-delft/photo-2.jpg).
 
 - **[01/2023]**: [One paper](https://doi.org/10.4208/jcm.2301-m2022-0116) has been accepted by [**Journal of Computational Mathematics**](https://www.global-sci.org/jcm/).
 
@@ -266,7 +266,7 @@ I am happy to discuss collaborations on spline parameterization, mesh generation
 
 - **[03/2023]**：[一篇论文](https://www.sciencedirect.com/science/article/pii/S0263823123001544)被 [**Thin-Walled Structures**](https://www.sciencedirect.com/journal/thin-walled-structures) 接收。
 
-- **[02/2023]**：我们团队在 [**SIAM Hackathon 2023**](https://www.siam.org/conferences/cm/conference/cse23) 中荣获亚马逊云科技（AWS）挑战赛冠军，每位队员获得价值 250 欧元的 SIAM 图书代金券。[获奖证书](/images/talks/2023-02-26-siam-hackathon-delft/certificate.pdf)、[照片 1](/images/talks/2023-02-26-siam-hackathon-delft/photo-1.jpg)、[照片 2](/images/talks/2023-02-26-siam-hackathon-delft/photo-2.jpg)。
+- **[02/2023]**：我们团队在 [**SIAM Hackathon 2023**](https://www.siam.org/conferences/cm/conference/cse23) 中荣获亚马逊云科技（AWS）挑战赛冠军，每位队员获得价值 250 欧元的 SIAM 图书代金券。[获奖证书](/files/talks/2023-02-26-siam-hackathon-delft/2023-02-26-siam-hackathon-delft-certificate.pdf)、[照片 1](/images/talks/2023-02-26-siam-hackathon-delft/photo-1.jpg)、[照片 2](/images/talks/2023-02-26-siam-hackathon-delft/photo-2.jpg)。
 
 - **[01/2023]**：[一篇论文](https://doi.org/10.4208/jcm.2301-m2022-0116)被 [**Journal of Computational Mathematics**](https://www.global-sci.org/jcm/) 接收。
 

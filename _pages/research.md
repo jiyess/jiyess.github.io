@@ -103,10 +103,10 @@ author_profile: true
 
 <div id="twin-screw" class="research-item">
   <figure class="research-item__fig">
-    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-twinscrew-mesh-poster.jpg" aria-label="SplineMesh structured mesh of a twin-screw rotor pair in SCORG, coloured by orthogonality, shown for successive rotor positions">
+    <video autoplay loop muted playsinline preload="metadata" poster="/videos/research-twinscrew-mesh.jpg" aria-label="SplineMesh structured mesh of a twin-screw rotor pair in SCORG, coloured by orthogonality, shown for successive rotor positions">
       <source src="/videos/research-twinscrew-mesh.mp4" type="video/mp4">
     </video>
-    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-twinscrew-cfd-poster.jpg" aria-label="Transient CFD simulation of an oil-injected twin-screw compressor: pressure on the rotors and oil volume fraction over three revolutions">
+    <video autoplay loop muted playsinline preload="metadata" poster="/videos/research-twinscrew-cfd.jpg" aria-label="Transient CFD simulation of an oil-injected twin-screw compressor: pressure on the rotors and oil volume fraction over three revolutions">
       <source src="/videos/research-twinscrew-cfd.mp4" type="video/mp4">
     </video>
     <figcaption><span class="lang lang--en">SplineMesh rotor mesh in SCORG™, coloured by orthogonality, at every rotor position (top); transient CFD of an oil-injected screw compressor on this mesh: pressure and oil distribution (bottom)</span><span class="lang lang--zh">SCORG™ 中由 SplineMesh 生成的转子网格在各转子位置下的正交性分布（上）；基于该网格的喷油螺杆压缩机瞬态 CFD：压力与油相分布（下）</span></figcaption>
@@ -121,8 +121,8 @@ author_profile: true
 
 <div id="additive-manufacturing" class="research-item research-item--reverse">
   <figure class="research-item__fig">
-    <img src="/images/research/barrier_patch.png" alt="Analysis-suitable structured B-spline mesh (parameterization) of the additive manufacturing part">
-    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-am-poster.jpg" aria-label="Semi-analytical isogeometric thermal simulation of a metal additive-manufacturing part (temperature field over time)">
+    <img src="/images/research/research-barrier-patch.png" alt="Analysis-suitable structured B-spline mesh (parameterization) of the additive manufacturing part">
+    <video autoplay loop muted playsinline preload="metadata" poster="/videos/research-am.jpg" aria-label="Semi-analytical isogeometric thermal simulation of a metal additive-manufacturing part (temperature field over time)">
       <source src="/videos/research-am.mp4" type="video/mp4">
     </video>
     <figcaption><span class="lang lang--en">Analysis-suitable spline mesh of the part (top) and its semi-analytical IGA thermal field (bottom)</span><span class="lang lang--zh">零件的分析适用样条网格（上）与其半解析 IGA 温度场（下）</span></figcaption>
@@ -137,7 +137,7 @@ author_profile: true
 
 <div id="fsi" class="research-item">
   <figure class="research-item__fig">
-    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-fsi-turek-poster.jpg" aria-label="Turek–Hron fluid–structure interaction benchmark: an elastic flag behind a cylinder flutters in the shedding wake; flow speed with streamlines and flag-tip deflection over time">
+    <video autoplay loop muted playsinline preload="metadata" poster="/videos/research-fsi-turek.jpg" aria-label="Turek–Hron fluid–structure interaction benchmark: an elastic flag behind a cylinder flutters in the shedding wake; flow speed with streamlines and flag-tip deflection over time">
       <source src="/videos/research-fsi-turek.mp4" type="video/mp4">
     </video>
     <figcaption><span class="lang lang--en">Turek–Hron FSI benchmark: flag flutter driven by the shedding wake, with the flag-tip deflection over time</span><span class="lang lang--zh">Turek–Hron 流固耦合算例：脱落涡驱动的弹性薄片颤振及其尖端位移历程</span></figcaption>
@@ -153,7 +153,7 @@ author_profile: true
 <div id="lbm" class="research-item research-item--reverse">
   <figure class="research-item__fig">
     <img src="/images/research/research-lbm.jpg" alt="Body-fitted O-grid around a NACA0012 airfoil and the vorticity field computed with the isogeometric lattice Boltzmann method">
-    <video autoplay loop muted playsinline preload="metadata" poster="/images/research/research-fsi-mokwall-poster.jpg" aria-label="Mok-wall FSI lid-driven cavity computed with IGA-LBM: the flexible bottom deflects under the pulsating flow, and its midpoint deflection is compared with reference solutions">
+    <video autoplay loop muted playsinline preload="metadata" poster="/videos/research-fsi-mokwall.jpg" aria-label="Mok-wall FSI lid-driven cavity computed with IGA-LBM: the flexible bottom deflects under the pulsating flow, and its midpoint deflection is compared with reference solutions">
       <source src="/videos/research-fsi-mokwall.mp4" type="video/mp4">
     </video>
     <figcaption><span class="lang lang--en">NACA0012 at Re = 500: body-fitted grid and vorticity (top). Moving boundaries: lid-driven cavity with a flexible bottom, IGA-LBM against the reference solutions of Mok, Valdés and Kratos (bottom)</span><span class="lang lang--zh">NACA0012（Re = 500）：贴体网格与涡量场（上）。动边界：带柔性底面的方腔驱动流，IGA-LBM 与 Mok、Valdés、Kratos 参考解对比（下）</span></figcaption>
@@ -211,7 +211,7 @@ author_profile: true
 
 **Teaching**
 
-- Co-developer and lecturer of the graduate course [Isogeometric Analysis](/teaching/2026-Q3-teaching-IGA/) at TU Delft (2026), jointly with Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien). More under [Teaching](/teaching/).
+- Co-developer and lecturer of the graduate course [Isogeometric Analysis](/teaching/2026-iga/) at TU Delft (2026), jointly with Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien). More under [Teaching](/teaching/).
 
 </div>
 <div class="lang lang--zh" markdown="1">
@@ -229,7 +229,7 @@ author_profile: true
 
 **教学**
 
-- 代尔夫特理工大学研究生课程[《等几何分析》](/teaching/2026-Q3-teaching-IGA/)（2026 年）的共同开发者与讲师，与 Matthias Möller 教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）合作。更多内容见[教学](/teaching/)。
+- 代尔夫特理工大学研究生课程[《等几何分析》](/teaching/2026-iga/)（2026 年）的共同开发者与讲师，与 Matthias Möller 教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）合作。更多内容见[教学](/teaching/)。
 
 </div>
 

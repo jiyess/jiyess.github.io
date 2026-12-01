@@ -10,8 +10,8 @@ date: 2023-11-21
 location: "Dalian, China"
 ---
 
-[Doctoral Dissertation](/files/pdf/publications/thesis_compressed.pdf),
-[Slides](/files/pdf/slides/2023-11-21-defense-IGAparameterization/20231121-defense-IGAparameterization.pdf),
+[Doctoral Dissertation](/files/publications/ye-ji-phd-thesis-2023.pdf),
+[Slides](/files/talks/2023-11-21-phd-defence-dalian/2023-11-21-phd-defence-dalian-slides.pdf),
 [Photo 1](/images/talks/2023-11-21-phd-defence-dalian/photo-1.jpg),
 [Photo 2](/images/talks/2023-11-21-phd-defence-dalian/photo-2.jpg),
 [Photo 3](/images/talks/2023-11-21-phd-defence-dalian/photo-3.jpg)

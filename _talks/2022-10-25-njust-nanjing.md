@@ -10,7 +10,7 @@ date: 2022-10-25
 location: "Nanjing, China"
 ---
 
-[Slides](/files/pdf/slides/2022-nanjing-ASParam/2022-nanjing-ASParam.pdf),
+[Slides](/files/talks/2022-10-25-njust-nanjing/2022-10-25-njust-nanjing-slides.pdf),
 [Photo 1](/images/talks/2022-10-25-njust-nanjing/talk.jpg),
 [Photo 2](/images/talks/2022-10-25-njust-nanjing/poster.jpg),
 [Conference Link](https://math.njust.edu.cn/a5/63/c16057a304483/page.htm)

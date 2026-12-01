@@ -11,7 +11,7 @@ date: 2022-10-13
 location: "Delft, Netherlands"
 ---
 
-[Slides](/files/pdf/slides/2022-gismo-implementation/2022-gismo-implementation.pdf),
+[Slides](/files/talks/2022-10-13-gismo-delft/2022-10-13-gismo-delft-slides.pdf),
 [Photo 1](/images/talks/2022-10-13-gismo-delft/talk-1.jpg),
 [Photo 2](/images/talks/2022-10-13-gismo-delft/talk-2.jpg),
 [Photo 3](/images/talks/2022-10-13-gismo-delft/angelos.jpg),

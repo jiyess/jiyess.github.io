@@ -11,7 +11,7 @@ date: 2022-05-11
 location: "Online"
 ---
 
-[Slides](/files/pdf/slides/2022-gmp-penalty/2022-gmp-penalty.pdf),
+[Slides](/files/talks/2022-05-11-gmp-online/2022-05-11-gmp-online-slides.pdf),
 [Photo 1](/images/talks/2022-05-11-gmp-online/photo-1.jpg),
 [Photo 2](/images/talks/2022-05-11-gmp-online/photo-2.jpg),
 [Conference Link](https://indico.oist.jp/event/13/)

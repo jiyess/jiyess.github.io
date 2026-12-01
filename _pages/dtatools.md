@@ -12,7 +12,7 @@ author_profile: true
 </p>
 
 <figure class="dta-video">
-  <video controls preload="metadata" playsinline poster="/images/research/poster-dtatools-workflow.jpg" aria-label="DTATools workflow demo">
+  <video controls preload="metadata" playsinline poster="/videos/dtatools-workflow.jpg" aria-label="DTATools workflow demo">
     <source src="/videos/dtatools-workflow.mp4" type="video/mp4">
   </video>
   <figcaption><span class="lang lang--en">Two-minute walkthrough: a steel pillow block from a text description to an optimized, re-analysed CAD part</span><span class="lang lang--zh">两分钟演示：一个钢制轴承座从文字描述到优化并再分析的 CAD 零件</span></figcaption>
@@ -95,7 +95,7 @@ author_profile: true
 <h2><span class="lang lang--en">Beyond structures: flow simulation</span><span class="lang lang--zh">不止于结构：流动仿真</span></h2>
 
 <figure class="dta-video dta-video--portrait">
-  <video controls preload="metadata" playsinline poster="/images/research/poster-dtatools-aorta.jpg" aria-label="Isogeometric blood-flow simulation in an aorta with DTATools">
+  <video controls preload="metadata" playsinline poster="/videos/dtatools-aorta.jpg" aria-label="Isogeometric blood-flow simulation in an aorta with DTATools">
     <source src="/videos/dtatools-aorta.mp4" type="video/mp4">
   </video>
   <figcaption><span class="lang lang--en">Pulsatile blood flow in an aorta, set up and solved in DTATools</span><span class="lang lang--zh">在 DTATools 中建立并求解的主动脉脉动血流</span></figcaption>
@@ -128,11 +128,11 @@ author_profile: true
 <div class="lang lang--en" markdown="1">
 DTATools is under active development at TU Delft. A demo version runs in the browser: [DTATools Web](/software/dtatools/app/). For a live demonstration, a test case of your own, or a collaboration, please write to [y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools).
 
-More: [slides of the Dalian talk (2026)](/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf) · [talk abstract](/talks/2026-10-19-dlut-dalian) · [all software](/software/)
+More: [slides of the Dalian talk (2026)](/files/talks/2026-10-19-dlut-dalian/2026-10-19-dlut-dalian-slides.pdf) · [talk abstract](/talks/2026-10-19-dlut-dalian) · [all software](/software/)
 </div>
 <div class="lang lang--zh" markdown="1">
 DTATools 正在代尔夫特理工大学持续开发中，现在可以在浏览器里试用演示版：[DTATools 网页版](/software/dtatools/app/)。如需现场演示、想用自己的算例测试，或有合作意向，欢迎来信：[y.ji-1@tudelft.nl](mailto:y.ji-1@tudelft.nl?subject=DTATools)。
 
-更多资料：[大连报告幻灯片（2026）](/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf) · [报告摘要](/talks/2026-10-19-dlut-dalian) · [全部软件](/software/)
+更多资料：[大连报告幻灯片（2026）](/files/talks/2026-10-19-dlut-dalian/2026-10-19-dlut-dalian-slides.pdf) · [报告摘要](/talks/2026-10-19-dlut-dalian) · [全部软件](/software/)
 </div>
 </div>

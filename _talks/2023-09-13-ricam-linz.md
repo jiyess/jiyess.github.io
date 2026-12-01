@@ -10,8 +10,8 @@ date: 2023-09-13
 location: "Linz, Austria"
 ---
 
-[Slides](/files/pdf/slides/2023-09-13-RICAM-ASParam/2023-09-13-RICAM-ASParam.pdf),
-[Abstract](/files/pdf/slides/2023-09-13-RICAM-ASParam/2023-09-13-RICAM-ASParam-abstract.pdf),
+[Slides](/files/talks/2023-09-13-ricam-linz/2023-09-13-ricam-linz-slides.pdf),
+[Abstract](/files/talks/2023-09-13-ricam-linz/2023-09-13-ricam-linz-abstract.pdf),
 [Photo](/images/talks/2023-09-13-ricam-linz/talk.jpg),
 [Conference Link](https://www.oeaw.ac.at/ricam/news-events/workshops/topology-optimization-and-isogeometric-analysis)
 

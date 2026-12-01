@@ -10,7 +10,7 @@ date: 2023-05-20
 location: "Online"
 ---
 
-[Slides](/files/pdf/slides/2023-ChinaGraphics/2023-ChinaGraphics.pdf),
+[Slides](/files/talks/2023-05-20-china-graphics-online/2023-05-20-china-graphics-online-slides.pdf),
 [Photo 1](/images/talks/2023-05-20-china-graphics-online/photo-1.jpg),
 [Photo 2](/images/talks/2023-05-20-china-graphics-online/photo-2.jpg),
 [Conference Link](http://www.cgn.net.cn/cms/news/100000/0000000022/2023/5/24/4d1ae93537704a09a3ab9b07c0b9d643.shtml)

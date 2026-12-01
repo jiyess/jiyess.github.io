@@ -10,7 +10,7 @@ date: 2026-07-06
 location: "Istanbul, Türkiye"
 ---
 
-[Slides](/files/pdf/slides/2026-07-06-SPM/SPM2026_r-adaptive-XIGA.pdf),
+[Slides](/files/talks/2026-07-06-spm-istanbul/2026-07-06-spm-istanbul-slides.pdf),
 [Photo 1](/images/talks/2026-07-06-spm-istanbul/photo-1.jpg),
 [Photo 2](/images/talks/2026-07-06-spm-istanbul/photo-2.jpg),
 [Photo 3](/images/talks/2026-07-06-spm-istanbul/photo-3.jpg),

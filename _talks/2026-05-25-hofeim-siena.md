@@ -10,8 +10,8 @@ date: 2026-05-25
 location: "Siena, Italy"
 ---
 
-[Slides](/files/pdf/slides/2026-05-25-Siena/poster_pitch.pdf),
-[Poster](/files/pdf/slides/2026-05-25-Siena/HOFEIM2026_poster.pdf),
+[Slides](/files/talks/2026-05-25-hofeim-siena/2026-05-25-hofeim-siena-slides.pdf),
+[Poster](/files/talks/2026-05-25-hofeim-siena/2026-05-25-hofeim-siena-poster.pdf),
 [Photo 1](/images/talks/2026-05-25-hofeim-siena/group-photo.jpg),
 [Photo 2](/images/talks/2026-05-25-hofeim-siena/photo-1.jpg),
 [Photo 3](/images/talks/2026-05-25-hofeim-siena/photo-2.jpg)

@@ -10,7 +10,7 @@ date: 2026-07-28
 location: "Hohhot, China"
 ---
 
-[Slides](/files/pdf/slides/2026-07-28-CSIAM-GDC/2026-07-28-CSIAM_GDC.pdf),
+[Slides](/files/talks/2026-07-28-csiam-gdc-hohhot/2026-07-28-csiam-gdc-hohhot-slides.pdf),
 [Photo 1](/images/talks/2026-07-28-csiam-gdc-hohhot/photo-1.jpg),
 [Photo 2](/images/talks/2026-07-28-csiam-gdc-hohhot/photo-2.jpg),
 [Photo 3](/images/talks/2026-07-28-csiam-gdc-hohhot/photo-3.jpg),

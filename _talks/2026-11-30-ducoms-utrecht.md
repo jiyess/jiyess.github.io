@@ -8,7 +8,7 @@ date: 2026-11-30
 location: "Utrecht, Netherlands"
 ---
 
-[Poster](/files/pdf/slides/2026-11-30-DUCOMS/DUCOMS2026_poster_DTATools.pdf),
+[Poster](/files/talks/2026-11-30-ducoms-utrecht/2026-11-30-ducoms-utrecht-poster.pdf),
 [Conference Link](https://ducomsday.nl/),
 [DTATools project page](/software/dtatools/)
 
@@ -20,6 +20,6 @@ DTATools (Design-Through-Analysis Tools) follows one spline model from design to
 
 The poster follows one part, a bearing housing, through all six steps. The optimized layout keeps 35 % of the material and is rebuilt into 118 spline faces. Two independent analyses of the rebuilt solid, one body-fitted and one immersed, agree to within 1.9 %, and the part keeps 53 % of the stiffness with 35 % of the mass. A test part read directly from STEP is analysed on an immersed grid with no body-fitted mesh. A semi-analytical laser powder bed fusion model then simulates the printing of the rebuilt part. The same kernel also covers dynamics, fluid–structure interaction, shells, contact and flow, and is verified against published benchmarks.
 
-<a href="/files/pdf/slides/2026-11-30-DUCOMS/DUCOMS2026_poster_DTATools.pdf" target="_blank"><img src="/images/talks/2026-11-30-ducoms-utrecht/poster.jpg" alt="DUCOMS 2026 poster: Bridging CAD and CAE through Isogeometric Analysis: DTATools" style="max-width: 560px; width: 100%; height: auto;"></a>
+<a href="/files/talks/2026-11-30-ducoms-utrecht/2026-11-30-ducoms-utrecht-poster.pdf" target="_blank"><img src="/images/talks/2026-11-30-ducoms-utrecht/poster.jpg" alt="DUCOMS 2026 poster: Bridging CAD and CAE through Isogeometric Analysis: DTATools" style="max-width: 560px; width: 100%; height: auto;"></a>
 
 Keywords: **Isogeometric Analysis**, **CAD-CAE Integration**, **Design-Through-Analysis**, **DTATools**, **Topology Optimization**, **Additive Manufacturing**

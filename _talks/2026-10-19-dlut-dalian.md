@@ -8,7 +8,7 @@ date: 2026-10-19
 location: "Dalian, China"
 ---
 
-[Slides](/files/pdf/slides/2026-10-19-Dalian/Ye-Ji_Dalian_DTATools.pdf),
+[Slides](/files/talks/2026-10-19-dlut-dalian/2026-10-19-dlut-dalian-slides.pdf),
 [Photo 1](/images/talks/2026-10-19-dlut-dalian/group-photo.jpg),
 [Photo 2](/images/talks/2026-10-19-dlut-dalian/talk.jpg),
 [Photo 3](/images/talks/2026-10-19-dlut-dalian/photo-3.jpg)

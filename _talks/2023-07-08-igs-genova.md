@@ -10,8 +10,8 @@ date: 2023-07-08
 location: "Genoa, Italy"
 ---
 
-[Abstract](/files/pdf/slides/2023-07-08-igs-MultiPatch/IGS2023_abstract.pdf),
-[Poster](/files/pdf/slides/2023-07-08-igs-MultiPatch/IGS2023_poster.pdf),
+[Abstract](/files/talks/2023-07-08-igs-genova/2023-07-08-igs-genova-abstract.pdf),
+[Poster](/files/talks/2023-07-08-igs-genova/2023-07-08-igs-genova-poster.pdf),
 [Conference Link](https://igs2023.imati.cnr.it)
 
 The cutting-edge numerical methodology of isogeometric analysis offers the potential to seamlessly integrate computer-aided design (CAD) and computer-aided engineering (CAE), effectively bridging the gap between the two domains. Most CAD systems focus exclusively on the boundary representation of models during the design phase, whereas the analysis stage requires a spline-based mapping of the interior, commonly referred to as domain parameterization. However, generating analysis-suitable parameterizations from existing boundary representations remains a considerable challenge in the isogeometric design-through-analysis process, especially for computational domains with intricate geometries, such as high-genus cases.

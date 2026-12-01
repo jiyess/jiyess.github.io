@@ -10,7 +10,7 @@ date: 2021-10-10
 location: "Changsha, China"
 ---
 
-[Poster](/files/pdf/slides/2021-gdc-barrier/2021-gdc-barrier.pdf),
+[Poster](/files/talks/2021-10-10-gdc-changsha/2021-10-10-gdc-changsha-slides.pdf),
 [Photo 1](/images/talks/2021-10-10-gdc-changsha/talk.jpg),
 [Photo 2](/images/talks/2021-10-10-gdc-changsha/poster.jpg),
 [Conference Link](https://www.aconf.org/conf_179731.html)

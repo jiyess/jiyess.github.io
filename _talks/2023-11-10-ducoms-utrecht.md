@@ -10,7 +10,7 @@ date: 2023-11-10
 location: "Utrecht, Netherlands"
 ---
 
-[Poster](/files/pdf/slides/2023-11-10-Utrecht-DUCOMS/DUCOMS_poster.pdf),
+[Poster](/files/talks/2023-11-10-ducoms-utrecht/2023-11-10-ducoms-utrecht-poster.pdf),
 [Photo](/images/talks/2023-11-10-ducoms-utrecht/poster.jpg),
 [Conference Link](https://ducomsday.nl/poster/enhancing-energy-efficiency-geometry-modeling-techniques-for-industrial-applications/)
 

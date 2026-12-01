@@ -11,7 +11,7 @@ date: 2021-05-30
 location: "Hangzhou, China"
 ---
 
-[Slides](/files/pdf/slides/2021-megas-barrier/2021-megas-barrier.pdf),
+[Slides](/files/talks/2021-05-30-megas-hangzhou/2021-05-30-megas-hangzhou-slides.pdf),
 [Photo 1](/images/talks/2021-05-30-megas-hangzhou/talk.jpg),
 [Photo 2](/images/talks/2021-05-30-megas-hangzhou/group-photo.jpg),
 [Conference Link](http://megas2021.cars.org.cn/meeting/portal?mid=4)

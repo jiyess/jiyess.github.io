@@ -10,7 +10,7 @@ date: 2024-03-05
 location: "Thessaloniki, Greece"
 ---
 
-[Slides](/files/pdf/slides/2024-03-05-gismo-developer/gismo2024.pdf),
+[Slides](/files/talks/2024-03-05-gismo-thessaloniki/2024-03-05-gismo-thessaloniki-slides.pdf),
 [Photo 1](/images/talks/2024-03-05-gismo-thessaloniki/photo-2.jpg),
 [Photo 2](/images/talks/2024-03-05-gismo-thessaloniki/photo-1.jpg)
 

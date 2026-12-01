@@ -10,7 +10,7 @@ date: 2026-07-19
 location: "Munich, Germany"
 ---
 
-[Slides](/files/pdf/slides/2026-07-19-WCCM/ECCOMAS2026-IGA-LBM-slides.pdf),
+[Slides](/files/talks/2026-07-19-wccm-munich/2026-07-19-wccm-munich-slides.pdf),
 [Photo 1](/images/talks/2026-07-19-wccm-munich/photo-1.jpg),
 [Photo 2](/images/talks/2026-07-19-wccm-munich/photo-2.jpg),
 [Photo 3](/images/talks/2026-07-19-wccm-munich/photo-3.jpg),

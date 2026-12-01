@@ -46,7 +46,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : "profile_pic.jpg"  # Open Graph/Twitter default site image (in /images/)
+og_image                 : "profile.jpg"  # Open Graph/Twitter default site image (in /images/)
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -71,7 +71,7 @@ analytics:
 # Site Author
 author:
   name             : "Ye Ji 纪野"
-  avatar           : "profile_pic.jpg"
+  avatar           : "profile.jpg"
   bio              : "Isogeometric Analysis (IGA) · Computer-Aided Geometric Design (CAGD) · Analysis-Suitable Parameterization"
   bio_zh           : "等几何分析（IGA） · 计算机辅助几何设计（CAGD） · 分析适用参数化"
   location         : "Delft, Netherlands"

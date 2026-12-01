@@ -10,7 +10,7 @@ date: 2023-07-06
 location: "Genoa, Italy"
 ---
 
-[Slides](/files/pdf/slides/2023-gmp-pdeAA/2023-gmp-pdeAA.pdf),
+[Slides](/files/talks/2023-07-06-gmp-genova/2023-07-06-gmp-genova-slides.pdf),
 [Photo 1](/images/talks/2023-07-06-gmp-genova/photo-1.jpg),
 [Photo 2](/images/talks/2023-07-06-gmp-genova/photo-2.jpg),
 [Photo 3](/images/talks/2023-07-06-gmp-genova/best-paper-award.jpg),

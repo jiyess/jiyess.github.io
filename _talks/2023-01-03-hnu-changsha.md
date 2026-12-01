@@ -10,7 +10,7 @@ date: 2023-01-03
 location: "Changsha, China"
 ---
 
-[Slides](/files/pdf/slides/2023-hunan-ASParam/2023-hunan-ASParam.pdf),
+[Slides](/files/talks/2023-01-03-hnu-changsha/2023-01-03-hnu-changsha-slides.pdf),
 [Photo 1](/images/talks/2023-01-03-hnu-changsha/photo-2.jpg),
 [Photo 2](/images/talks/2023-01-03-hnu-changsha/photo-3.jpg),
 [Photo 3](/images/talks/2023-01-03-hnu-changsha/photo-1.jpg),

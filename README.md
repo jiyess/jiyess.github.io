@@ -22,10 +22,13 @@ with its own pinned gem set; both render the same.
 | Publications | `_pages/publications.md` |
 | BibTeX download | `files/bib/ye-ji-publications.bib` |
 | Talks (one file per talk) | `_talks/YYYY-MM-DD-<event>-<city>.md` |
-| Talk photos | `images/talks/<same name as the talk file>/` |
-| Slides / posters (PDF) | `files/pdf/slides/…` — **existing paths never change** (they are linked from elsewhere) |
+| Talk photos | `images/talks/<talk id>/` |
+| Talk documents: slides, posters, abstracts, talk videos | `files/talks/<talk id>/<talk id>-slides.pdf` (also `-poster`, `-abstract`, `-video`) |
+| Thesis | `files/publications/` |
+| Videos on Research / Software pages | `videos/<name>.mp4`, with its poster frame beside it as `videos/<name>.jpg` |
+| Figures | `images/research/research-<topic>.jpg`, `images/software/<project>…`, `images/teaching/<year>-<course>/` |
 | Talk map | generated automatically from `_talks/`; coordinates in `_data/locations.yml` |
-| CV page / CV PDF | `_pages/cv.md` / `files/cv/Ye_Ji_CV.tex` → `files/pdf/Ye_Ji_CV.pdf` |
+| CV page / CV PDF | `_pages/cv.md` / `files/cv/Ye_Ji_CV.tex` → `files/pdf/Ye_Ji_CV.pdf` (this address is kept as it is: it is sent out in applications) |
 | Research, Software, Teaching | `_pages/research.md`, `_pages/software.md`, `_teaching/` |
 | Site settings, sidebar profile | `_config.yml` |
 
@@ -35,8 +38,11 @@ the 中文/EN toggle shows one of them.
 
 ## Conventions
 
-- **Names:** lowercase, words separated by hyphens, no spaces: `2026-09-08-icsm-dortmund.md`,
+- **Names:** lowercase, words separated by hyphens, no spaces or underscores: `2026-09-08-icsm-dortmund.md`,
   `photo-1.jpg`, `group-photo.jpg`. Images as `.jpg` (≈1600 px wide, < 500 KB), videos as `.mp4` (H.264).
+- **Talk id:** `YYYY-MM-DD-<event>-<city>` (the date of the talk; `online` for online events). The same id names
+  the talk file, its photo folder and its document folder, and is the page address `/talks/<talk id>`.
+- **Moving a file:** add the old and new address to `_data/moved_files.yml`; the 404 page then forwards old links.
 - **Links inside pages** start with `/`: `/images/talks/…`, `/files/pdf/…` (never `../`).
 - **Renaming a published page:** keep the old address working with `redirect_from:` in its front matter.
 - **Talk front matter:**
@@ -61,10 +67,10 @@ the 中文/EN toggle shows one of them.
 
 **New talk**
 1. Create `_talks/YYYY-MM-DD-<event>-<city>.md` (front matter above).
-2. Slides → `files/pdf/slides/YYYY-MM-DD-<event>/`; photos → `images/talks/<talk name>/`
+2. Slides → `files/talks/<talk id>/<talk id>-slides.pdf` (posters `-poster.pdf`); photos → `images/talks/<talk id>/`
    (convert phone photos: `sips -s format jpeg -s formatOptions 80 -Z 1600 IMG.HEIC --out photo-1.jpg`).
 3. New city? Add its coordinates to `_data/locations.yml`.
-4. News item in `_pages/about.md` — **both** English and 中文, linking to `/talks/<talk name>`.
+4. News item in `_pages/about.md` — **both** English and 中文, linking to `/talks/<talk id>`.
 5. Optionally add it to the CV (`files/cv/Ye_Ji_CV.tex`, "Selected Talks").
 
 **New paper**

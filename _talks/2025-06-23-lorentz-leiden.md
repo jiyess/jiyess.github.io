@@ -10,7 +10,7 @@ date: 2025-06-23
 location: "Leiden, Netherlands"
 ---
 
-[Slides](/files/pdf/slides/2025-06-28-Leiden/workshop_generaticeAI_2025_Leiden.pdf),
+[Slides](/files/talks/2025-06-23-lorentz-leiden/2025-06-23-lorentz-leiden-slides.pdf),
 [Photo 1](/images/talks/2025-06-23-lorentz-leiden/photo-1.jpg),
 [Photo 2](/images/talks/2025-06-23-lorentz-leiden/photo-2.jpg),
 [Photo 3](/images/talks/2025-06-23-lorentz-leiden/photo-3.jpg)
