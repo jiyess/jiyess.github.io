@@ -90,7 +90,13 @@
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif site.og_image %}
   <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% if site.og_image_alt %}<meta property="og:image:alt" content="{{ site.og_image_alt | escape_once }}">{% endif %}
 {% endif %}
+{% unless site.twitter.username %}
+  <meta name="twitter:card" content="summary_large_image">
+{% endunless %}
 
 {% if page.date %}
   <meta property="og:type" content="article">
@@ -104,25 +110,21 @@
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if site.og_image %}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Organization",
-      "url": {{ seo_url | jsonify }},
-      "logo": {{ site.og_image | prepend: "/images/" | prepend: base_path | jsonify }}
-    }
-  </script>
-{% endif %}
-
 {% if site.social %}
+  {% assign ld = site.social %}
   <script type="application/ld+json">
     {
-      "@context" : "http://schema.org",
-      "@type" : "{% if site.social.type %}{{ site.social.type }}{% else %}Person{% endif %}",
-      "name" : "{{ site.social.name | default: site.name }}",
+      "@context" : "https://schema.org",
+      "@type" : "{{ ld.type | default: 'Person' }}",
+      "name" : {{ ld.name | default: site.name | jsonify }},
+      {% if ld.alternate_name %}"alternateName" : {{ ld.alternate_name | jsonify }},{% endif %}
       "url" : {{ seo_url | jsonify }},
-      "sameAs" : {{ site.social.links | jsonify }}
+      {% if ld.image %}"image" : {{ ld.image | prepend: "/images/" | prepend: base_path | jsonify }},{% endif %}
+      {% if ld.job_title %}"jobTitle" : {{ ld.job_title | jsonify }},{% endif %}
+      {% if ld.affiliation %}"affiliation" : { "@type" : "CollegeOrUniversity", "name" : {{ ld.affiliation | jsonify }}{% if ld.affiliation_url %}, "url" : {{ ld.affiliation_url | jsonify }}{% endif %} },{% endif %}
+      {% if ld.alumni_of %}"alumniOf" : { "@type" : "CollegeOrUniversity", "name" : {{ ld.alumni_of | jsonify }} },{% endif %}
+      {% if ld.knows_about %}"knowsAbout" : {{ ld.knows_about | jsonify }},{% endif %}
+      "sameAs" : {{ ld.links | jsonify }}
     }
   </script>
 {% endif %}

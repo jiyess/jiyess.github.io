@@ -104,6 +104,9 @@ Each visit lasted about one week and included a talk.
 - **04/2026**: AROMATH team, Inria Centre at Université Côte d'Azur, Sophia Antipolis, France. Host: Dr. Angelos Mantzaflaris. Exchange on adaptive isogeometric analysis, spline technologies and numerical simulation. [→ Talk](/talks/2026-04-15-inria-Sophia-Antipolis)
 - **10/2025**: Team Lightweight Design, Institute of Lightweight Design and Structural Biomechanics, TU Wien, Vienna, Austria. Host: Prof. Stefanie Elgeti. We later co-taught the graduate course [Isogeometric Analysis](/teaching/2026-iga/) at TU Delft (2026). [→ Talk](/talks/2025-10-21-tuwien-Vienna)
 - **10/2025**: Johann Radon Institute for Computational and Applied Mathematics (RICAM), Austrian Academy of Sciences, Linz, Austria: Special Semester 2025 on Computational Methods for Electric Machines, workshop "Advances in Isogeometric Analysis". [→ Talk](/talks/2025-10-16-ricam-Linz)
+- **10/2025**: School of Mathematical Sciences, Dalian University of Technology, China, at the invitation of the School. [→ Talk](/talks/2025-10-31-dlut-Dalian)
+- **04/2024**: University of Florence, Italy. Host: Prof. Carlotta Giannelli. [→ Talk](/talks/2024-04-16-unifi-Florence)
+- **10/2022**: School of Mathematics and Statistics, Nanjing University of Science and Technology, China. Host: Prof. Meng Wu. [→ Talk](/talks/2022-10-25-njust-Nanjing)
 
 </div>
 <div class="lang lang--zh" markdown="1">
@@ -114,6 +117,9 @@ Each visit lasted about one week and included a talk.
 - **2026.04**：蔚蓝海岸大学 Inria 中心 AROMATH 团队，法国 Sophia Antipolis。邀请人：Angelos Mantzaflaris 博士。就自适应等几何分析、样条技术与数值仿真展开交流。[→ 报告](/talks/2026-04-15-inria-Sophia-Antipolis)
 - **2025.10**：维也纳工业大学（TU Wien）轻量化与结构生物力学研究所 Team Lightweight Design 课题组，奥地利维也纳。邀请人：Stefanie Elgeti 教授。此后我们在代尔夫特理工大学合作讲授研究生课程[《等几何分析》](/teaching/2026-iga/)（2026 年）。[→ 报告](/talks/2025-10-21-tuwien-Vienna)
 - **2025.10**：奥地利科学院约翰·拉东计算与应用数学研究所（RICAM），奥地利林茨：2025 年“电机计算方法”特别学期，“Advances in Isogeometric Analysis”研讨会。[→ 报告](/talks/2025-10-16-ricam-Linz)
+- **2025.10**：大连理工大学数学科学学院，中国，应学院邀请。[→ 报告](/talks/2025-10-31-dlut-Dalian)
+- **2024.04**：佛罗伦萨大学，意大利。邀请人：Carlotta Giannelli 教授。[→ 报告](/talks/2024-04-16-unifi-Florence)
+- **2022.10**：南京理工大学数学与统计学院，中国。邀请人：吴梦教授。[→ 报告](/talks/2022-10-25-njust-Nanjing)
 
 </div>
 
