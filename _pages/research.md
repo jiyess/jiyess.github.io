@@ -184,14 +184,16 @@ author_profile: true
 
 1. **Analysis-suitable models for real CAD.** Industrial B-rep models are trimmed, multi-patch and often describe only the boundary. I want to make the step from such a model to a volumetric, analysis-suitable spline model automatic and *certified*: guaranteed injectivity, quality measures that reflect the analysis rather than the geometry alone, and robust constructions for complex topology in 3D.
 2. **Geometry-exact solvers for moving-domain multiphysics.** Building on the parameterization-driven ALE method and IGA-LBM, I aim at long-running fluid–structure and thermo-mechanical simulations on CAD-exact, moving geometries — with matrix-free and GPU implementations that make them competitive at industrial scale.
-3. **A closed design–analysis–optimization loop.** Optimization results should return to CAD as editable, watertight models rather than as triangle meshes. DTATools is the vehicle for this: it turns the methods into a workflow that engineers can use, and each industrial case (screw machines, additive manufacturing) feeds new mathematical questions back into the research.
+3. **Differentiable and learned simulation.** Because geometry and solution share one spline representation, the solvers can be differentiated with respect to shape and boundary data. I will extend discrete adjoints to the kinetic and moving-domain solvers and use them for shape optimization and for inferring geometry from measurements. Learned models enter where they can be checked against the solver, as surrogates trained with adjoint gradients and kept in the loop with the solver, as neural operators whose outputs carry validity certificates, and as language-model assistants that set up simulations as validated data rather than code.
+4. **A closed design–analysis–optimization loop.** Optimization results should return to CAD as editable, watertight models rather than as triangle meshes. DTATools is the vehicle for this: it turns the methods into a workflow that engineers can use, and each industrial case (screw machines, additive manufacturing) feeds new mathematical questions back into the research.
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
 1. **面向真实 CAD 的分析适用模型。** 工业 B-rep 模型带裁剪、由多片组成，且往往只描述边界。我希望让“从这类模型到体参数化的分析适用样条模型”这一步自动化并且*可认证*：单射性有保证，质量度量反映的是分析需求而不仅是几何本身，并能稳健处理三维复杂拓扑。
 2. **面向动区域多物理场的几何精确求解器。** 在参数化驱动 ALE 方法与 IGA-LBM 的基础上，目标是在 CAD 精确的运动几何上进行长时间的流固耦合与热—力耦合仿真，并通过无矩阵与 GPU 实现使其在工业规模上具有竞争力。
-3. **闭合的设计—分析—优化回路。** 优化结果应当以可编辑、水密的 CAD 模型而不是三角网格的形式回到设计端。DTATools 是实现这一目标的载体：它把方法变成工程师可用的流程，而每个工业案例（螺杆机械、增材制造）又会反过来提出新的数学问题。
+3. **可微与学习型仿真。** 几何与解共用同一套样条表示，因此求解器可以对形状和边界数据求导。我计划把离散伴随拓展到动理学求解器和动区域求解器，用于形状优化以及从测量数据反推几何。学习模型只用在能够由求解器检验的地方，包括用伴随梯度训练、并与求解器一起迭代的代理模型，输出带有有效性证书的神经算子，以及以经过校验的数据而不是代码来设置仿真的大语言模型助手。
+4. **闭合的设计—分析—优化回路。** 优化结果应当以可编辑、水密的 CAD 模型而不是三角网格的形式回到设计端。DTATools 是实现这一目标的载体：它把方法变成工程师可用的流程，而每个工业案例（螺杆机械、增材制造）又会反过来提出新的数学问题。
 
 </div>
 
