@@ -202,7 +202,7 @@ author_profile: true
 
 **Projects and funding**
 
-- **01/2024 – 12/2026**: Advanced Geometric Modelling and Simulation Techniques for Complex Engineering Systems. TU Delft; Postdoctoral Advisor: Prof. Matthias Möller. *Role*: Postdoctoral researcher.
+- **01/2024 – 12/2026**: Advanced Geometric Modelling and Simulation Techniques for Complex Engineering Systems. TU Delft; Postdoctoral Advisor: Assoc. Prof. Matthias Möller. *Role*: Postdoctoral researcher.
 - **10/2021 – 10/2023**: PDE-Based Parameterization Method for Isogeometric Analysis and Its Application in Twin-Screw Rotary Compressors. China Scholarship Council (CSC). *Role*: PI.
 - **01/2021 – 12/2024**: Theoretical Study and Application of Parametric Surfaces/Volumes in Isogeometric Analysis. National Natural Science Foundation of China (NSFC), General Program. *Role*: Participant.
 - **Industrial collaboration**: SplineMesh, spline-based structured meshing for twin-screw machines, integrated into the commercial SCORG™ toolchain.
@@ -213,14 +213,14 @@ author_profile: true
 
 **Teaching**
 
-- Co-developer and lecturer of the graduate course [Isogeometric Analysis](/teaching/2026-iga/) at TU Delft (2026), jointly with Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien). More under [Teaching](/teaching/).
+- Co-developer and lecturer of the graduate course [Isogeometric Analysis](/teaching/2026-iga/) at TU Delft (2026), jointly with Assoc. Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien). More under [Teaching](/teaching/).
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
 **项目与经费**
 
-- **2024.01 – 2026.12**：复杂工程系统的先进几何建模与仿真技术。代尔夫特理工大学；博士后合作导师：Matthias Möller 教授。*角色*：博士后研究员。
+- **2024.01 – 2026.12**：复杂工程系统的先进几何建模与仿真技术。代尔夫特理工大学；博士后合作导师：Matthias Möller 副教授。*角色*：博士后研究员。
 - **2021.10 – 2023.10**：基于 PDE 的等几何分析参数化方法及其在双螺杆旋转压缩机中的应用。国家留学基金委（CSC）。*角色*：负责人（PI）。
 - **2021.01 – 2024.12**：参数曲面/体的理论及其在等几何分析中的应用研究。国家自然科学基金面上项目。*角色*：参与。
 - **工业合作**：SplineMesh——面向双螺杆机械的基于样条的结构化网格生成，已集成到商业 SCORG™ 工具链。
@@ -231,7 +231,7 @@ author_profile: true
 
 **教学**
 
-- 代尔夫特理工大学研究生课程[《等几何分析》](/teaching/2026-iga/)（2026 年）的共同开发者与讲师，与 Matthias Möller 教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）合作。更多内容见[教学](/teaching/)。
+- 代尔夫特理工大学研究生课程[《等几何分析》](/teaching/2026-iga/)（2026 年）的共同开发者与讲师，与 Matthias Möller 副教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）合作。更多内容见[教学](/teaching/)。
 
 </div>
 

@@ -55,12 +55,12 @@ My research tackles a fundamental bottleneck in the design-through-analysis pipe
 
 <div class="lang lang--en" markdown="1">
 
-- **01/2024 – Present**: Postdoctoral Researcher, Department of Applied Mathematics (Numerical Analysis), Delft University of Technology, The Netherlands. Postdoctoral Advisor: Prof. Matthias Möller.
+- **01/2024 – Present**: Postdoctoral Researcher, Department of Applied Mathematics (Numerical Analysis), Delft University of Technology, The Netherlands. Postdoctoral Advisor: Assoc. Prof. Matthias Möller.
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
-- **2024.01 – 至今**：博士后研究员，应用数学系（数值分析），代尔夫特理工大学，荷兰。博士后合作导师：Matthias Möller 教授。
+- **2024.01 – 至今**：博士后研究员，应用数学系（数值分析），代尔夫特理工大学，荷兰。博士后合作导师：Matthias Möller 副教授。
 
 </div>
 
@@ -144,7 +144,7 @@ Each visit lasted about one week and included a talk.
 
 <div class="lang lang--en" markdown="1">
 
-- **01/2024 – 12/2026**: Advanced Geometric Modelling and Simulation Techniques for Complex Engineering Systems. TU Delft; Postdoctoral Advisor: Prof. Matthias Möller. *Role*: Postdoctoral researcher.
+- **01/2024 – 12/2026**: Advanced Geometric Modelling and Simulation Techniques for Complex Engineering Systems. TU Delft; Postdoctoral Advisor: Assoc. Prof. Matthias Möller. *Role*: Postdoctoral researcher.
 - **10/2021 – 10/2023**: PDE-Based Parameterization Method for Isogeometric Analysis and Its Application in Twin-Screw Rotary Compressors. China Scholarship Council (CSC). *Role*: PI.
 - **01/2021 – 12/2024**: Theoretical Study and Application of Parametric Surfaces/Volumes in Isogeometric Analysis. National Natural Science Foundation of China (NSFC), General Program. *Role*: Participant.
 - **01/2017 – 12/2020**: Geometric Properties of Parametric Curves and Surfaces. National Natural Science Foundation of China (NSFC), General Program. *Role*: Participant.
@@ -152,7 +152,7 @@ Each visit lasted about one week and included a talk.
 </div>
 <div class="lang lang--zh" markdown="1">
 
-- **2024.01 – 2026.12**：复杂工程系统的先进几何建模与仿真技术。代尔夫特理工大学；博士后合作导师：Matthias Möller 教授。*角色*：博士后研究员。
+- **2024.01 – 2026.12**：复杂工程系统的先进几何建模与仿真技术。代尔夫特理工大学；博士后合作导师：Matthias Möller 副教授。*角色*：博士后研究员。
 - **2021.10 – 2023.10**：基于 PDE 的等几何分析参数化方法及其在双螺杆旋转压缩机中的应用。国家留学基金委（CSC）。*角色*：负责人（PI）。
 - **2021.01 – 2024.12**：参数曲面/体的理论及其在等几何分析中的应用研究。国家自然科学基金委员会，面上项目。*角色*：参与。
 - **2017.01 – 2020.12**：参数曲线曲面的几何性质研究。国家自然科学基金委员会，面上项目。*角色*：参与。
@@ -163,14 +163,14 @@ Each visit lasted about one week and included a talk.
 
 <div class="lang lang--en" markdown="1">
 
-- **Lecturer:** Co-developer and lecturer of a graduate special course on **Isogeometric Analysis** at TU Delft (Q3–Q4 2026), jointly prepared with Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien).
+- **Lecturer:** Co-developer and lecturer of a graduate special course on **Isogeometric Analysis** at TU Delft (Q3–Q4 2026), jointly prepared with Assoc. Prof. Matthias Möller (TU Delft) and Prof. Stefanie Elgeti (TU Wien).
 - **Tutorial:** Author of an open, bilingual (English/Chinese) hands-on [JAX tutorial](/teaching/jax/) (40 executed Jupyter notebooks, from basics to advanced topics).
 - **Supervision:** Supervision/co-supervision of Ph.D. and Master's research in IGA and spline geometry (e.g., semi-analytical IGA for thermal/process simulation in metal additive manufacturing; multi-sided parameterization; extended IGA; spline approximation).
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
-- **授课：** 代尔夫特理工大学研究生专题课程**《等几何分析》**的共同开发者与讲师（2026 年 Q3–Q4），与 Matthias Möller 教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）共同筹备。
+- **授课：** 代尔夫特理工大学研究生专题课程**《等几何分析》**的共同开发者与讲师（2026 年 Q3–Q4），与 Matthias Möller 副教授（TU Delft）和 Stefanie Elgeti 教授（TU Wien）共同筹备。
 - **教程：** 撰写并公开了中英双语的 [JAX 实践教程](/teaching/jax/)（40 个已完整运行的 Jupyter notebook，从入门到进阶）。
 - **指导：** 指导/协助指导 IGA 与样条几何方向的博士及硕士研究（如金属增材制造热/过程仿真的半解析 IGA、多边参数化、扩展 IGA、样条逼近等）。
 
@@ -180,14 +180,14 @@ Each visit lasted about one week and included a talk.
 
 <div class="lang lang--en" markdown="1">
 
-- **Refereeing:** Reviewer for *Computer-Aided Design*, *Computer Aided Geometric Design*, *Scientific Reports*, *Engineering with Computers*, *Advances in Engineering Software*, and *Finite Elements in Analysis & Design*.
+- **Refereeing:** About 60 manuscripts for more than 30 journals since 2023, including *Computer Methods in Applied Mechanics and Engineering*, *IEEE Transactions on Pattern Analysis and Machine Intelligence*, *Journal of Computational and Applied Mathematics*, *Computers & Structures*, *Computer-Aided Design*, *Computer Aided Geometric Design* and *Additive Manufacturing*. Conference reviewer for SMI 2025, ICSM 2026 and CSIAM GDC 2022.
 - **2022 – Present:** Reviewer for **Mathematical Reviews**, American Mathematical Society.
 - **2020 – Present:** Life member, China Society for Industrial and Applied Mathematics (CSIAM).
 
 </div>
 <div class="lang lang--zh" markdown="1">
 
-- **审稿：** 担任 *Computer-Aided Design*、*Computer Aided Geometric Design*、*Scientific Reports*、*Engineering with Computers*、*Advances in Engineering Software*、*Finite Elements in Analysis & Design* 等期刊审稿人。
+- **审稿：** 2023 年起为 30 余种期刊审稿约 60 篇，包括 *Computer Methods in Applied Mechanics and Engineering*、*IEEE Transactions on Pattern Analysis and Machine Intelligence*、*Journal of Computational and Applied Mathematics*、*Computers & Structures*、*Computer-Aided Design*、*Computer Aided Geometric Design*、*Additive Manufacturing* 等。会议审稿：SMI 2025、ICSM 2026、CSIAM GDC 2022。
 - **2022 – 至今：** 美国数学会《Mathematical Reviews》评论员。
 - **2020 – 至今：** 中国工业与应用数学学会（CSIAM）终身会员。
 
