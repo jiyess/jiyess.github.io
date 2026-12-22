@@ -103,7 +103,7 @@ rl4ed_alt: /teaching/rl4ed/zh/basics/04_policy_optimization/
 <blockquote>
 <p><strong>This chapter is long. On a first pass you can stop after Section 4.6</strong>, do the required exercises B and G, and go on to Chapter 5 and Advanced Chapter 2. Come back to Sections 4.7–4.8 (DDPG, SAC) before you start Advanced Chapter 3: Advanced 3.2 uses DDPG and Advanced 1.6 uses SAC, and the study order of the Advanced part is 2 → 3 → 1. Read Sections 4.9 and 4.10 when you meet a one-step design problem or a problem with hybrid actions. The stopping point at the end of Section 4.6 has a table that shows where each of the later sections is used.</p>
 <p>If you have never used PyTorch, first read the minimal introduction at the start of <a href="/teaching/rl4ed/en/basics/03_value_learning/">Chapter 3, Section 3.6</a>. <code>torch.distributions</code>, which is new in this chapter, is introduced at the start of Section 4.2.</p>
-<p>The usual introductory examples for these algorithms are CartPole and Pendulum. In this book we apply the algorithms mainly to the cantilever beam, because there we have an exact optimum to compare with. The places where implementations easily go wrong are collected in "Common mistakes and what this chapter does" at the end of the chapter.</p>
+<p>CartPole and Pendulum serve to check that the algorithms are implemented correctly. We apply the algorithms mainly to the cantilever beam, because there we have an exact optimum to compare with. The places where implementations easily go wrong are collected in "Common mistakes and how to avoid them" at the end of the chapter.</p>
 </blockquote>
 <p>The cell below imports the libraries used in this chapter and prints their versions. Run it first.</p>
 </div>
@@ -1226,7 +1226,7 @@ Assertion passed: the less accurate the critic, the larger the λ with the small
 <h4 id="🔍-Extra:-what-happens-when-a-truncation-is-treated-as-a-termination?">🔍 Extra: what happens when a truncation is treated as a termination?<a class="anchor-link" href="#🔍-Extra:-what-happens-when-a-truncation-is-treated-as-a-termination?">¶</a></h4><blockquote>
 <p>🟢 <strong>Must read</strong></p>
 </blockquote>
-<p>What to put in the last entry of <code>values</code> in <code>gae_episode</code> depends on how the episode ended. <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/">Chapter 1, Section 1.5</a> explained the two ways to end. <code>terminated</code> means that it is really over (the design is complete, the pole has fallen); there are no more rewards after that, and the value of the final state is 0. <code>truncated</code> means that a time limit cut it off although the process would have continued; the value of the final state should then be the critic's estimate $V(s_T)$. This second case is "continuing the return with an estimate", which Chapter 3 calls bootstrapping; <a href="/teaching/rl4ed/en/basics/03_value_learning/">Chapter 3, Section 3.5</a> measured how getting it wrong affects $Q$. Here we look at only one new thing: <strong>GAE passes the error at the final state on to earlier steps</strong>. Code written for the old gym mostly uses <code>(1 - done)</code>, with a single <code>done</code> that doesn't distinguish the two cases, so the truncation of Pendulum every 200 steps is also treated as a termination.</p>
+<p>What to put in the last entry of <code>values</code> in <code>gae_episode</code> depends on how the episode ended. <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/">Chapter 1, Section 1.5</a> explained the two ways to end. <code>terminated</code> means that it is really over (the design is complete, the pole has fallen); there are no more rewards after that, and the value of the final state is 0. <code>truncated</code> means that a time limit cut it off although the process would have continued; the value of the final state should then be the critic's estimate $V(s_T)$. This second case is "continuing the return with an estimate", which Chapter 3 calls bootstrapping; <a href="/teaching/rl4ed/en/basics/03_value_learning/">Chapter 3, Section 3.5</a> measured how getting it wrong affects $Q$. Here we look at only one new thing: <strong>GAE passes the error at the final state on to earlier steps</strong>. If the target contains <code>(1 - done)</code>, with a single <code>done</code> that doesn't distinguish the two cases, the truncation of Pendulum every 200 steps is also treated as a termination.</p>
 <p>We look at the consequences on a very simple example: the reward is 1 in every step, the process never ends, γ = 0.99, and the exact value is $1+0.99+0.99^2+\cdots=1/(1-\gamma)=100$ everywhere. We truncate at step 200. The policy has done nothing wrong, so the advantage should be 0 everywhere. The next two cells compute the same data twice; only the last entry of <code>values</code> differs: first 0, then 100.</p>
 </div>
 </div>
@@ -1649,7 +1649,7 @@ $$</p>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=a8fe13b3"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>This cell only defines functions and prints nothing. <code>ppo_update</code> doesn't care where the data comes from; the training loops of the two environments below both call it.</p>
-<h4 id="First-verify-on-a-standard-environment">First verify on a standard environment<a class="anchor-link" href="#First-verify-on-a-standard-environment">¶</a></h4><p>An algorithm you wrote yourself should <strong>first work on an environment with known results</strong> before you use it on a new problem. Otherwise, when it fails, you can't tell whether the algorithm is wrong or the problem is too hard. We use <code>CartPole-v1</code>, which you met in Section 3.6 of Chapter 3: a pole stands on a cart, the observation has 4 numbers (position and velocity of the cart, angle and angular velocity of the pole), the actions push the cart to the left or to the right, and every step in which the pole hasn't fallen gives a reward of 1. When the pole falls, the episode is <code>terminated</code>; when it lasts the full 500 steps, it is <code>truncated</code>, so the maximum score is 500. (<code>CartPole-v0</code>, common in old code, has a limit of 200 steps, so the scores of the two can't be compared directly.)</p>
+<h4 id="First-verify-on-a-standard-environment">First verify on a standard environment<a class="anchor-link" href="#First-verify-on-a-standard-environment">¶</a></h4><p>An algorithm you wrote yourself should <strong>first work on an environment with known results</strong> before you use it on a new problem. Otherwise, when it fails, you can't tell whether the algorithm is wrong or the problem is too hard. We use <code>CartPole-v1</code>, which you met in Section 3.6 of Chapter 3: a pole stands on a cart, the observation has 4 numbers (position and velocity of the cart, angle and angular velocity of the pole), the actions push the cart to the left or to the right, and every step in which the pole hasn't fallen gives a reward of 1. When the pole falls, the episode is <code>terminated</code>; when it lasts the full 500 steps, it is <code>truncated</code>, so the maximum score is 500.</p>
 <p><code>train_cartpole</code> has three nested loops, from the outside in:</p>
 <ul>
 <li><strong>Outer loop</strong>: each pass is one round of "sample + update", until <code>total_steps</code> = 60,000 steps are used up. At the start of each round, the learning rate is reduced linearly according to the number of steps used so far.</li>
@@ -4021,14 +4021,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=aaf4cbb6"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-mistakes-and-what-this-chapter-does">Common mistakes and what this chapter does<a class="anchor-link" href="#Common-mistakes-and-what-this-chapter-does">¶</a></h2><p>The practices below are common in introductory code and in older code online. Except for number 8, each one was checked with an <code>assert</code>, either at the place given in the text or in the cell below this table.</p>
+<h2 id="Common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them<a class="anchor-link" href="#Common-mistakes-and-how-to-avoid-them">¶</a></h2><p>The table collects the mistakes discussed in this chapter and what to do instead. Except for number 6, each one was checked with an <code>assert</code> at the place given.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice</th>
+<th>Mistake</th>
 <th>What is wrong with it</th>
-<th>What this chapter does</th>
+<th>What to do instead</th>
 <th>Where</th>
 </tr>
 </thead>
@@ -4042,55 +4042,41 @@ $$</p>
 </tr>
 <tr>
 <td>2</td>
-<td>The single <code>done</code> of the old gym stands for both termination and truncation, and the target contains <code>(1 - done)</code></td>
+<td>A single <code>done</code> stands for both termination and truncation, and the target contains <code>(1 - done)</code></td>
 <td>At a truncation, the value of the final state is set to 0, and GAE passes this error on to earlier steps</td>
 <td>Use 0 only when <code>terminated</code></td>
 <td>4.3 Extra: truncation treated as termination</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Comparing the scores of <code>CartPole-v0</code> in old code (limit of 200 steps) with those of <code>CartPole-v1</code> (limit of 500 steps)</td>
-<td>The limits differ, so the scores can't be compared directly</td>
-<td>Use <code>CartPole-v1</code></td>
-<td>4.5, below this table</td>
-</tr>
-<tr>
-<td>4</td>
 <td>PPO with only the clipped objective, GAE and several epochs of updates, and one trajectory as a whole batch</td>
 <td>The usual implementation details are missing; but whether they help has to be measured, and we can't assume that all of them matter</td>
 <td>Add minibatches, the entropy bonus, advantage normalization, gradient clipping and a linearly decreasing learning rate, and measure clipping, several epochs of minibatches, λ and advantage normalization: the first three matter a lot, the last makes no visible difference (the others were not tested separately)</td>
 <td>4.6 Measuring the implementation details</td>
 </tr>
 <tr>
-<td>5</td>
+<td>4</td>
 <td>The tanh correction of SAC applies tanh once more to an action that is already squeezed</td>
 <td>The density doesn't integrate to 1, the policy crowds at the boundary of the actions, and the algorithm itself doesn't notice</td>
 <td>Write the correction as $1-a^2$ and compute it with a numerically stable formula</td>
 <td>4.8</td>
 </tr>
 <tr>
-<td>6</td>
+<td>5</td>
 <td>The discrete version of SAC keeps the target entropy −1 of the continuous version</td>
 <td>The entropy of a discrete distribution can't be negative, so α only decreases and never increases</td>
 <td>Use a fraction of $\ln\lvert\mathcal A\rvert$ as the target entropy</td>
 <td>4.8 Extra: target entropy</td>
 </tr>
 <tr>
-<td>7</td>
-<td><code>Pendulum-v0</code> in old code</td>
-<td>It can no longer be created</td>
-<td>Use <code>Pendulum-v1</code></td>
-<td>4.8, below this table</td>
-</tr>
-<tr>
-<td>8</td>
+<td>6</td>
 <td>DDPG stores the noisy action in the replay buffer without clipping it</td>
 <td>The stored action is not the one the environment executes</td>
 <td>Apply <code>np.clip</code> before storing (this chapter doesn't train DDPG separately)</td>
 <td>4.7</td>
 </tr>
 <tr>
-<td>9</td>
+<td>7</td>
 <td>REINFORCE leaves out $\gamma^t$ (common libraries do so too)</td>
 <td>The result is not the exact gradient of $J(\theta)$; it is biased</td>
 <td>Say so, and measure the size of the effect on the 5-state MDP</td>
@@ -4098,40 +4084,6 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p>Checks for numbers 3 and 7:</p>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=071efbb9">
-<div class="input">
-<div class="inner_cell">
-<div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CartPole-v0"</span><span class="p">,</span> <span class="s2">"CartPole-v1"</span><span class="p">,</span> <span class="s2">"Pendulum-v1"</span><span class="p">]</span>
-    <span class="n">limits</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">gym</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">max_episode_steps</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"maximum number of steps per episode:"</span><span class="p">,</span> <span class="n">limits</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"CartPole-v0"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">200</span> <span class="ow">and</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"CartPole-v1"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">500</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"Pendulum-v0"</span><span class="p">)</span>
-        <span class="n">created</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">except</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">created</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"Pendulum-v0:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">created</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="output_wrapper">
-<div class="output">
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>maximum number of steps per episode: {'CartPole-v0': 200, 'CartPole-v1': 500, 'Pendulum-v1': 200}
-Pendulum-v0: DeprecatedEnv
-</pre>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -4139,7 +4091,6 @@ Pendulum-v0: DeprecatedEnv
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><ul>
 <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Full text from the authors</a></li>
-<li>Zhang, W., Shen, J., &amp; Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese). Posts &amp; Telecom Press. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a></li>
 <li>Fujimoto, S., van Hoof, H., &amp; Meger, D. (2018). Addressing Function Approximation Error in Actor-Critic Methods. <em>ICML 2018</em>. <a href="https://arxiv.org/abs/1802.09477" rel="noopener" target="_blank">arXiv:1802.09477</a></li>
 <li>Ghraieb, H., Viquerat, J., Larcher, A., Meliga, P., &amp; Hachem, E. (2021). Single-step deep reinforcement learning for open-loop control of laminar and turbulent flows. <em>Physical Review Fluids</em>, 6(5), 053902. <a href="https://doi.org/10.1103/PhysRevFluids.6.053902" rel="noopener" target="_blank">doi:10.1103/PhysRevFluids.6.053902</a></li>
 <li>Haarnoja, T., Zhou, A., Abbeel, P., &amp; Levine, S. (2018). Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor. <em>ICML 2018</em>. <a href="https://arxiv.org/abs/1801.01290" rel="noopener" target="_blank">arXiv:1801.01290</a></li>

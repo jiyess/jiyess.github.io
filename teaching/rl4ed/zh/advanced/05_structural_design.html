@@ -108,7 +108,7 @@ rl4ed_alt: /teaching/rl4ed/en/advanced/05_structural_design/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5ec302e9"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>常见做法、常见说法里经不起实测的地方，汇总在本章末尾的「常见做法与本章的不同」里。约束处理的一般方法在进阶第 4 章，带伴随梯度的经典优化在进阶第 6 章，这里只用结论。</p>
+<p>容易想当然、但经不起实测的说法，汇总在本章末尾的「常见误区」里。约束处理的一般方法在进阶第 4 章，带伴随梯度的经典优化在进阶第 6 章，这里只用结论。</p>
 <p><strong>本章怎么数仿真。</strong> 桁架和连续体都不能一段一段拆开算，改一处就要整体重算，所以本章数的都是<strong>整体求解</strong>：一个设计、一次有限元（两个工况共用一次分解，算一次）。同一个设计可能被问到很多次，因此还要分清<strong>请求次数</strong>（重复的也算）和<strong>不重复求解次数</strong>（算过的存下来，以后查表）。例如问了 5 次，其中有 2 次问的是算过的设计，就是请求 5 次、不重复 3 次。三种数法的定义见基础 2.5 节，本章从 5.8 节起两列都给。</p>
 <p>⏱ <strong>估计用时</strong>：第一遍（各节正文、标 🟢 的补充、必做练习 A、D）约 12–13 小时，全读全做约 17–18 小时（按篇幅估算，没有在真实课堂上量过）。本章是全书最长的一章，建议分三次读：5.1–5.4（有限元和精确解）、5.5–5.8（删杆、图网络和账本）、5.9–5.11（构件摆放、搭环境和练习）。</p>
 </blockquote>
@@ -5463,12 +5463,12 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=3528bb2f"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见做法与本章的不同">常见做法与本章的不同<a class="anchor-link" href="#常见做法与本章的不同">¶</a></h2><p>下面汇总常见做法、常见说法与实测不同的地方：</p>
+<h2 id="常见误区">常见误区<a class="anchor-link" href="#常见误区">¶</a></h2><p>下面这些做法和说法听起来有道理，本章的实测结果却不是这样：</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见做法或说法</th>
+<th>做法或说法</th>
 <th>实测</th>
 <th>位置</th>
 </tr>

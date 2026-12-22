@@ -108,7 +108,6 @@ rl4ed_alt: /teaching/rl4ed/en/basics/02_planning/
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -765,12 +764,12 @@ $$</p>
 <div class="text_cell_render border-box-sizing rendered_html">
 <h3 id="2.4-悬崖漫步与冰湖">2.4 悬崖漫步与冰湖<a class="anchor-link" href="#2.4-悬崖漫步与冰湖">¶</a></h3><p>前三节的算法只在几个状态的例子上验证过。这一节把它们用到两个常见的表格环境上，各有各的用处：悬崖漫步的最优价值能用公式算出来，适合核对实现，它还藏着一个不报错的陷阱；冰湖带随机性，最优策略和直觉不一样，还能说明 $\gamma$ 取得不对会怎样改掉问题。</p>
 <h4 id="悬崖漫步">悬崖漫步<a class="anchor-link" href="#悬崖漫步">¶</a></h4><p>4 行 12 列的网格，从左下角走到右下角，每走一步奖励 $-1$；最下面一行的中间 10 格是悬崖，踩上去奖励 $-100$。转移是确定的：选了方向就往那边走一格，撞墙则留在原地。状态按行编号：第 $i$ 行第 $j$ 列（都从 0 数起，第 0 行在最上面）是状态 $12i+j$，所以起点是 36，终点是 47，悬崖是 37–46。</p>
-<p>本章用 Gymnasium 里现成的 <code>CliffWalking-v1</code>。不少入门代码自己写一个悬崖漫步的环境类，细节和它不一样；移植代码或者对比数字时，要留意下面三处：</p>
+<p>本章用 Gymnasium 里现成的 <code>CliffWalking-v1</code>。悬崖漫步还有另一种规则：掉下悬崖回合就结束，基础第 3 章和进阶第 1 章会用到。两种规则有三处不同，对比数字时要分清：</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>常见的自写版本</th>
+<th>掉下就结束的规则</th>
 <th><code>CliffWalking-v1</code></th>
 </tr>
 </thead>
@@ -918,41 +917,7 @@ $$</p>
 <div class="text_cell_render border-box-sizing rendered_html">
 <p><code>model_arrays</code> 的做法是把终止状态改成奖励为 0 的自环。另一种等价的处理是不改数组，在更新公式里给下一状态的价值乘上 <code>(1 - done)</code>，即把 $\gamma V(s')$ 写成 $\gamma(1-\text{done})V(s')$：下一状态是终止状态时 <code>done</code> 为 1，这一项就是 0。第 3 章起的学习算法都用这种写法。</p>
 <h4 id="冰湖">冰湖<a class="anchor-link" href="#冰湖">¶</a></h4><p>4×4 的冰面，状态按行编号为 0–15，起点是左上角的 0，终点是右下角的 15；5、7、11、12 四格是冰洞。走进冰洞或者到达终点，回合都结束；奖励只有到达终点时的 1，其余都是 0。冰面很滑：选一个方向后，实际会以各 1/3 的概率走向这个方向和与它垂直的两个方向。动作的编号是 0 左、1 下、2 右、3 上。</p>
-<p>环境名字后面的 <code>-v1</code> 是版本号。Gymnasium 修改一个环境的行为时会升版本号，旧版本过一段时间就不能再创建。旧代码里常见的 <code>FrozenLake-v0</code> 就是这样，现在要用 <code>FrozenLake-v1</code>：</p>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=95b33736">
-<div class="input">
-<div class="inner_cell">
-<div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ 旧写法：FrozenLake-v0 已经不能创建</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-        <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"FrozenLake-v0"</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">DeprecatedEnv</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"DeprecatedEnv:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
-    <span class="n">old_lake_error</span> <span class="o">=</span> <span class="n">e</span>
-<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">old_lake_error</span><span class="p">,</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">DeprecatedEnv</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="output_wrapper">
-<div class="output">
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>DeprecatedEnv: Environment version v0 for `FrozenLake` is deprecated. Please use `FrozenLake-v1` instead.
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=1f39cdc8"><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>报的是 <code>DeprecatedEnv</code>，错误信息里直接给出了该用的新名字。</p>
+<p>环境的名字是 <code>FrozenLake-v1</code>，后面的 <code>-v1</code> 是版本号：Gymnasium 修改一个环境的行为时会升版本号，所以报告结果时要把版本号一起写上。</p>
 <p>下面用价值迭代求冰湖的最优策略（$\gamma=0.9$），仍然用 <code>show</code> 打印；传给它的箭头顺序 <code>"&lt;v&gt;^"</code> 对应冰湖的动作编号。断言检查两件事：求出的 $V$ 代回贝尔曼最优方程两边相等；左上角唯一的最优动作是“向左”。</p>
 </div>
 </div>
@@ -961,8 +926,7 @@ $$</p>
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✅ 推荐写法：FrozenLake-v1，转移表在 env.unwrapped.P 里</span>
-<span class="n">V_lake</span><span class="p">,</span> <span class="n">pi_lake</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">value_iteration</span><span class="p">(</span><span class="n">P_lake</span><span class="p">,</span> <span class="n">R_lake</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">V_lake</span><span class="p">,</span> <span class="n">pi_lake</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">value_iteration</span><span class="p">(</span><span class="n">P_lake</span><span class="p">,</span> <span class="n">R_lake</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span>
 <span class="n">show</span><span class="p">(</span><span class="n">V_lake</span><span class="p">,</span> <span class="n">pi_lake</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">term_lake</span><span class="p">,</span> <span class="s2">"&lt;v&gt;^"</span><span class="p">)</span>           <span class="c1"># 冰湖的动作顺序：左、下、右、上</span>
 
 <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">V_lake</span><span class="p">,</span> <span class="n">q_values</span><span class="p">(</span><span class="n">P_lake</span><span class="p">,</span> <span class="n">R_lake</span><span class="p">,</span> <span class="n">V_lake</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
@@ -1053,12 +1017,7 @@ $$</p>
 <pre>  γ     不限步数的成功率   100 步以内的成功率
   0.5         0.4507             0.4466
   0.9         0.7805             0.7298
-</pre>
-</div>
-</div>
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre> 0.99         0.8235             0.7402
+ 0.99         0.8235             0.7402
 考虑剩余步数的最优策略，100 步以内：0.7442
 断言通过：γ 越小，得到的策略成功率越低；有限时域的最优策略还要看剩余步数
 </pre>
@@ -1074,7 +1033,7 @@ $$</p>
 <p>和第 1 章 1.5 节的结论一样：<strong>γ 是问题定义的一部分</strong>，不是可以随手调的参数。</p>
 <p><strong>本节小结</strong></p>
 <ul>
-<li>悬崖漫步的最优价值能用等比级数的公式核对；<code>CliffWalking-v1</code> 和常见的自写版本有三处不同。</li>
+<li>悬崖漫步的最优价值能用等比级数的公式核对；<code>CliffWalking-v1</code> 和“掉下就结束”的规则有三处不同。</li>
 <li>造数组时忽略终止标志，程序不报错，结果全错：终点不再是终点，悬崖漫步上所有价值都变成 $-1/(1-\gamma)$。</li>
 <li>冰湖的最优策略会朝墙走，利用的是滑动的规律。</li>
 <li>冰湖关心的是成功率，对应 $\gamma=1$；$\gamma$ 取小了，得到的策略成功率更低。有步数上限时用后向递推，最优动作可能和剩余步数有关。</li>
@@ -3334,14 +3293,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=a14c9098"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见错误与本章的做法">常见错误与本章的做法<a class="anchor-link" href="#常见错误与本章的做法">¶</a></h2><p>下面汇总本章提到的常见错误和不好的做法，以及本章对应的写法。大多数在正文对应位置用 <code>assert</code> 验证过。</p>
+<h2 id="常见错误与正确做法">常见错误与正确做法<a class="anchor-link" href="#常见错误与正确做法">¶</a></h2><p>下面汇总本章讲到的错误和正确做法。大多数在正文对应位置用 <code>assert</code> 验证过。</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见的做法</th>
+<th>容易犯的错误</th>
 <th>有什么问题</th>
-<th>本章怎么做</th>
+<th>正确做法</th>
 <th>位置</th>
 </tr>
 </thead>
@@ -3362,9 +3321,9 @@ $$</p>
 </tr>
 <tr>
 <td>3</td>
-<td>把自己写的悬崖漫步和 <code>CliffWalking-v1</code> 当成同一个环境</td>
+<td>把两种规则的悬崖漫步当成同一个环境</td>
 <td>有三处不同（掉下悬崖是否结束、动作编号、终点的转移）；最优价值相同，其他策略的价值不同</td>
-<td>用 <code>CliffWalking-v1</code>，并列出这三处差别</td>
+<td>写明用的是哪一种规则；本章用 <code>CliffWalking-v1</code></td>
 <td>2.4 悬崖漫步</td>
 </tr>
 <tr>
@@ -3376,20 +3335,13 @@ $$</p>
 </tr>
 <tr>
 <td>5</td>
-<td><code>gym.make("FrozenLake-v0")</code></td>
-<td>旧版本号已经不能创建，报 <code>DeprecatedEnv</code></td>
-<td>用 <code>FrozenLake-v1</code>；转移表在 <code>env.unwrapped.P</code> 里</td>
-<td>2.4 冰湖</td>
-</tr>
-<tr>
-<td>6</td>
 <td>冰湖上直接用 γ = 0.9</td>
 <td>真正关心的是成功率，对应 γ → 1；γ 越小，得到的策略成功率越低。另外每回合最多 100 步</td>
 <td>按 γ = 1 评估成功率，并用后向递推算有限时域的最优值</td>
 <td>2.4 补充：冰湖上的 γ 和时间限制</td>
 </tr>
 <tr>
-<td>7</td>
+<td>6</td>
 <td>把每一次模型调用都当成一次仿真来算时间</td>
 <td>输入相同的调用可以查表；12 段梁上动态规划的 4,260 次模型调用里只有 60 次不重复仿真</td>
 <td>分清模型调用、不重复仿真、整体求解三种数法</td>
@@ -3413,7 +3365,6 @@ $$</p>
 <li>Silver, D., Huang, A., Maddison, C. J., 等（2016）. Mastering the Game of Go with Deep Neural Networks and Tree Search. <em>Nature</em> 529, 484–489. <a href="https://doi.org/10.1038/nature16961" rel="noopener" target="_blank">10.1038/nature16961</a>（AlphaGo）</li>
 <li>Sutton, R. S., &amp; Barto, A. G.（2018）. <em>Reinforcement Learning: An Introduction</em>（第 2 版）. MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">在线版</a></li>
 <li>Towers, M., 等（2024）. Gymnasium: A Standard Interface for Reinforcement Learning Environments. <a href="https://arxiv.org/abs/2407.17032" rel="noopener" target="_blank">arXiv:2407.17032</a>（已被 NeurIPS 2025 Datasets and Benchmarks Track 接收）</li>
-<li>张伟楠, 沈键, 俞勇（2022）. 《动手学强化学习》. 人民邮电出版社. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a></li>
 </ul>
 </div>
 </div>

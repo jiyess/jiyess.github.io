@@ -152,14 +152,14 @@ scikit-learn      1.10.0
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5ce10715"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="几种常见的错误写法">几种常见的错误写法<a class="anchor-link" href="#几种常见的错误写法">¶</a></h2><blockquote>
+<h2 id="容易写错的地方">容易写错的地方<a class="anchor-link" href="#容易写错的地方">¶</a></h2><blockquote>
 <p>第一遍可以跳过，学完对应章再回来看。表里的名词（Dyna、概率比、终止与截断等）都在对应的章里讲。</p>
 </blockquote>
-<p>基础篇总目录里已有 Gymnasium、NumPy 和 PyTorch 的一般写法，这里只列进阶篇新增的。标 ✔ 的由下一个单元验证，其余在对应章节里验证；每章末尾的「常见错误与本章的做法」有更细的清单。</p>
+<p>基础篇总目录里已有 Gymnasium、NumPy 和 PyTorch 的写法约定，这里只列进阶篇新增的。标 ✔ 的由下一个单元验证，其余在对应章节里验证；每章末尾有更细的清单。</p>
 <table>
 <thead>
 <tr>
-<th>常见的写法</th>
+<th>错误写法</th>
 <th>后果</th>
 <th>正确的做法</th>
 <th>章</th>
@@ -194,12 +194,6 @@ scikit-learn      1.10.0
 <td>PPO 更新前才计算旧概率，每批只更新一步</td>
 <td>概率比恒为 1，截断从不起作用</td>
 <td>采样时存下旧概率，每批更新几遍</td>
-<td>8</td>
-</tr>
-<tr>
-<td>克隆 <code>ma-gym</code>，或依赖 <code>gym==0.10.5</code> 的多智能体环境</td>
-<td>装不进现在的环境</td>
-<td>自己写小环境，还能和精确最优对照</td>
 <td>8</td>
 </tr>
 </tbody>

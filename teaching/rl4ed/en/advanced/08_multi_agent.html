@@ -104,7 +104,7 @@ rl4ed_alt: /teaching/rl4ed/zh/advanced/08_multi_agent/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=563aa30e"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>All environments in this chapter are written in the notebook and don't depend on external repositories. Introductory multi-agent code often asks you to clone environments such as <code>ma-gym</code> or <code>multiagent-particle-envs</code>. The latter also requires <code>gym 0.10.5</code> from 2018, which can't be installed in the same environment as code that uses a recent gym. Things that are easy to get wrong, and what we do instead, are collected at the end of the chapter in "Common mistakes and what this chapter does".</p>
+<p>All environments in this chapter are written in the notebook and don't depend on external repositories. The places where it is easy to go wrong are collected at the end of the chapter, in "Common mistakes and how to avoid them".</p>
 </blockquote>
 <p>The cell below imports the libraries for this chapter and prints their versions. Run it first.</p>
 </div>
@@ -1177,7 +1177,7 @@ and a centralized value network makes no difference to the final result
 <li><strong>Not seeing the teammate costs very little</strong>: all five seeds reach 9.28, only 0.15 less. We explain in a moment where this 0.15 comes from.</li>
 <li><strong>The centralized value network brings no clear benefit.</strong> The final returns are all 9.28. How fast the agents learn differs widely between seeds: 18 to 125 iterations for IPPO, 26 to 80 for CTDE. The two ranges overlap heavily, and 5 seeds can't separate them. Don't use "centralized training" by default because it sounds better; compare it with IPPO first.</li>
 </ol>
-<p>Introductory multi-agent code often trains only once and doesn't fix the random seed. Here the learning speed differs several-fold between seeds, and a single seed can't show that.</p>
+<p>Here the learning speed differs several-fold between seeds. Training only once can't show that, so run several seeds for every setting.</p>
 <p><strong>Where does the 0.15 come from?</strong> If you can't see your teammate, a natural way is to divide the work in advance: robot 1 always goes to (1,1), robot 2 always goes to (3,3), each takes the shortest path, and whoever has arrived keeps lifting. The lift succeeds only when both are in place. Let $d_1$ and $d_2$ be the numbers of steps of the two robots to their targets (rows plus columns). Before the success they need $\max(d_1,d_2)$ steps at 0.2 each, so the return is $10-0.2\max(d_1,d_2)$.</p>
 <p>For example, robot 1 starts at (0,0), so $d_1=2$; robot 2 starts at (0,4), so $d_2=3+1=4$; the return is $10-0.8=9.2$. Robots that can see each other can do one more thing: depending on who is closer to which end, they swap the assignment on the spot and take the faster of the two. The code below computes the returns of both approaches for all 625 starting positions.</p>
 </div>
@@ -3823,23 +3823,23 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=aa511103"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-mistakes-and-what-this-chapter-does">Common mistakes and what this chapter does<a class="anchor-link" href="#Common-mistakes-and-what-this-chapter-does">¶</a></h2><p>The table collects some common practices in code for multi-agent RL and Decision Transformers, what is wrong with them, and what this chapter does. A ✔ in the "Where" column means that the point is verified with an <code>assert</code> in this chapter.</p>
+<h2 id="Common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them<a class="anchor-link" href="#Common-mistakes-and-how-to-avoid-them">¶</a></h2><p>The table collects mistakes that are easy to make with multi-agent RL and Decision Transformers, and what to do instead. A ✔ in the "Where" column means that the point is verified with an <code>assert</code> in this chapter.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice</th>
+<th>Mistake</th>
 <th>What is wrong with it</th>
-<th>What this chapter does</th>
+<th>What to do instead</th>
 <th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Clone the environments from GitHub (<code>ma-gym</code>, <code>multiagent-particle-envs</code>, etc.); the latter requires downgrading <code>gym</code> to 0.10.5</td>
-<td>After the downgrade, code that uses a recent gym no longer runs in the same environment. These environments also have no centralized optimum to compare with, so there is no reference for how well the agents learned</td>
-<td>The environments are written in the notebook. "Lifting a beam together" has only 625 joint states and can be compared with the centralized optimum. MADDPG is only explained as an idea; centralized training is compared using PPO with "a value network that sees everything"</td>
+<td>Test an algorithm only on environments whose optimum is unknown</td>
+<td>There is no reference for how well the agents learned</td>
+<td>Start with a small environment whose optimum can be computed: "lifting a beam together" has only 625 joint states and can be compared with the centralized optimum</td>
 <td>8.4 ✔</td>
 </tr>
 <tr>
@@ -3952,9 +3952,6 @@ $$</p>
 <li>Woldseth, R. V., Aage, N., Bærentzen, J. A., Sigmund, O. (2022). On the use of artificial neural networks in topology optimisation. <em>Structural and Multidisciplinary Optimization</em> 65(10), 294. <a href="https://doi.org/10.1007/s00158-022-03347-1" rel="noopener" target="_blank">doi:10.1007/s00158-022-03347-1</a></li>
 </ul>
 <p>Textbook:</p>
-<ul>
-<li>Zhang, W., Shen, J., Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese). Posts &amp; Telecom Press. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a></li>
-</ul>
 </div>
 </div>
 </div>

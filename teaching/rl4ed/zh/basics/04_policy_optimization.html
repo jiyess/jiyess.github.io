@@ -103,7 +103,7 @@ rl4ed_alt: /teaching/rl4ed/en/basics/04_policy_optimization/
 <blockquote>
 <p><strong>这一章很长，第一遍读到 4.6 节就可以停</strong>，做完必做练习 B、G 就可以去学第 5 章和进阶第 2 章。4.7–4.8 节（DDPG、SAC）在开始学进阶第 3 章之前回来读：进阶 3.2 节用 DDPG，进阶 1.6 节用 SAC，而进阶篇的学习顺序是 2 → 3 → 1。4.9、4.10 节遇到一步设计或混合动作的问题时再读。4.6 节末尾的停靠点有一张表，列出后面每一节被哪里用到。</p>
 <p>没用过 PyTorch 的读者，先看<a href="/teaching/rl4ed/zh/basics/03_value_learning/">第 3 章 3.6 节</a>开头的最小入门；本章新用到的 <code>torch.distributions</code> 在 4.2 节开头介绍。</p>
-<p>这些算法的入门例子通常是倒立摆小车（CartPole）和倒立摆（Pendulum）；本书把算法主要用在悬臂梁上，因为那里有精确最优解可以对照。实现时容易写错的地方，汇总在本章末尾的「常见错误与本章的做法」里。</p>
+<p>倒立摆小车（CartPole）和倒立摆（Pendulum）用来核对算法写得对不对；算法主要用在悬臂梁上，因为那里有精确最优解可以对照。实现时容易写错的地方，汇总在本章末尾的「常见错误与正确做法」里。</p>
 </blockquote>
 <p>下面的单元导入本章用到的库并打印版本号，先运行它。</p>
 </div>
@@ -1233,7 +1233,7 @@ $$</p>
 <h4 id="🔍-补充：截断当成终止，后果有多大">🔍 补充：截断当成终止，后果有多大<a class="anchor-link" href="#🔍-补充：截断当成终止，后果有多大">¶</a></h4><blockquote>
 <p>🟢 <strong>必读</strong></p>
 </blockquote>
-<p><code>gae_episode</code> 的 <code>values</code> 最后一项该填什么，要看回合是怎么结束的。<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/">第 1 章 1.5 节</a>讲过两种结束：<code>terminated</code> 是真的结束了（设计完成、杆倒了），之后不再有奖励，末状态价值是 0；<code>truncated</code> 是被时间上限打断，过程本来还会继续，末状态价值应当填 Critic 的估计 $V(s_T)$。后一种做法是“用估计值接上后面的回报”，第 3 章叫它自举；<a href="/teaching/rl4ed/zh/basics/03_value_learning/">第 3 章 3.5 节</a>量过弄错它对 $Q$ 的影响。这里只看一件新的事：<strong>GAE 会把末状态的错误往前传</strong>。照旧版 gym 写的代码大多是 <code>(1 - done)</code>，一个 <code>done</code> 不分两种情况，倒立摆每 200 步的截断也就被当成了终止。</p>
+<p><code>gae_episode</code> 的 <code>values</code> 最后一项该填什么，要看回合是怎么结束的。<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/">第 1 章 1.5 节</a>讲过两种结束：<code>terminated</code> 是真的结束了（设计完成、杆倒了），之后不再有奖励，末状态价值是 0；<code>truncated</code> 是被时间上限打断，过程本来还会继续，末状态价值应当填 Critic 的估计 $V(s_T)$。后一种做法是“用估计值接上后面的回报”，第 3 章叫它自举；<a href="/teaching/rl4ed/zh/basics/03_value_learning/">第 3 章 3.5 节</a>量过弄错它对 $Q$ 的影响。这里只看一件新的事：<strong>GAE 会把末状态的错误往前传</strong>。如果目标里写的是 <code>(1 - done)</code>，一个 <code>done</code> 不分两种情况，倒立摆每 200 步的截断也就被当成了终止。</p>
 <p>用一个最简单的例子看后果：每步奖励都是 1，永远不结束，γ = 0.99，精确价值处处是 $1+0.99+0.99^2+\cdots=1/(1-\gamma)=100$。在第 200 步截断。策略没有做错任何事，优势应当处处为 0。下面两个单元把同一段数据算两遍，只有 <code>values</code> 的最后一项不同：先填 0，再填 100。</p>
 </div>
 </div>
@@ -1653,7 +1653,7 @@ $$</p>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=a8fe13b3"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>这个单元只定义函数，没有输出。<code>ppo_update</code> 不管数据从哪里来，下面两个环境的训练循环都调用它。</p>
-<h4 id="先在标准环境上验证">先在标准环境上验证<a class="anchor-link" href="#先在标准环境上验证">¶</a></h4><p>自己写的算法要<strong>先在已知结果的环境上跑通</strong>，再拿去解新问题，否则失败了分不清是算法写错还是问题太难。用第 3 章 3.6 节见过的倒立摆小车 <code>CartPole-v1</code>：小车上立一根杆，观测是 4 个数（车的位置和速度、杆的角度和角速度），动作是向左或向右推车，杆没倒的每一步奖励 1。杆倒了是 <code>terminated</code>；撑满 500 步是 <code>truncated</code>，所以满分是 500。（旧代码里常见的 <code>CartPole-v0</code> 上限是 200 步，两者的分数不能直接比。）</p>
+<h4 id="先在标准环境上验证">先在标准环境上验证<a class="anchor-link" href="#先在标准环境上验证">¶</a></h4><p>自己写的算法要<strong>先在已知结果的环境上跑通</strong>，再拿去解新问题，否则失败了分不清是算法写错还是问题太难。用第 3 章 3.6 节见过的倒立摆小车 <code>CartPole-v1</code>：小车上立一根杆，观测是 4 个数（车的位置和速度、杆的角度和角速度），动作是向左或向右推车，杆没倒的每一步奖励 1。杆倒了是 <code>terminated</code>；撑满 500 步是 <code>truncated</code>，所以满分是 500。</p>
 <p><code>train_cartpole</code> 是三层循环，从外到内：</p>
 <ul>
 <li><strong>外层</strong>，一次循环是一轮“采样 + 更新”，直到用满 <code>total_steps</code> = 60,000 步。每轮开头按已用的步数把学习率线性降低；</li>
@@ -4006,14 +4006,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=aaf4cbb6"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见错误与本章的做法">常见错误与本章的做法<a class="anchor-link" href="#常见错误与本章的做法">¶</a></h2><p>入门代码和网上的旧代码里常见下面几种做法。除第 8 条外，每一条都在正文对应位置或本节下方用 <code>assert</code> 验证过。</p>
+<h2 id="常见错误与正确做法">常见错误与正确做法<a class="anchor-link" href="#常见错误与正确做法">¶</a></h2><p>下面汇总本章讲到的错误和正确做法。除第 6 条外，每一条都在正文对应位置用 <code>assert</code> 验证过。</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见的做法</th>
+<th>容易犯的错误</th>
 <th>有什么问题</th>
-<th>本章怎么做</th>
+<th>正确做法</th>
 <th>位置</th>
 </tr>
 </thead>
@@ -4027,55 +4027,41 @@ $$</p>
 </tr>
 <tr>
 <td>2</td>
-<td>用旧版 gym 的一个 <code>done</code> 表示终止和截断，目标里写 <code>(1 - done)</code></td>
+<td>用一个 <code>done</code> 同时表示终止和截断，目标里写 <code>(1 - done)</code></td>
 <td>截断时末状态价值被填成 0，GAE 还会把这个错误往前传</td>
 <td>只在 <code>terminated</code> 时填 0</td>
 <td>4.3 补充：截断当成终止</td>
 </tr>
 <tr>
 <td>3</td>
-<td>拿旧代码里 <code>CartPole-v0</code>（上限 200 步）的分数和 <code>CartPole-v1</code>（上限 500 步）的比</td>
-<td>上限不同，分数不能直接比</td>
-<td>用 <code>CartPole-v1</code></td>
-<td>4.5、本节下方</td>
-</tr>
-<tr>
-<td>4</td>
 <td>PPO 只写截断目标、GAE 和多轮更新，一条轨迹当一整批</td>
 <td>缺少常用的实现细节；而细节有没有用要实测，不能默认都重要</td>
 <td>补上小批量、熵奖励、优势标准化、梯度截断和学习率线性下降，并实测了截断、多轮小批量、λ 和优势标准化：前三个影响很大，最后一个看不出差别（其余几项没有单独测）</td>
 <td>4.6 实现细节实测</td>
 </tr>
 <tr>
-<td>5</td>
+<td>4</td>
 <td>SAC 的 tanh 修正对已经压缩过的动作多取了一次 tanh</td>
 <td>密度积分不等于 1，策略挤在动作边界上，算法自己察觉不到</td>
 <td>修正项写成 $1-a^2$，用数值稳定的公式计算</td>
 <td>4.8</td>
 </tr>
 <tr>
-<td>6</td>
+<td>5</td>
 <td>离散版 SAC 的目标熵照连续版取 −1</td>
 <td>离散分布的熵不可能为负，α 只减不增</td>
 <td>目标熵取 $\ln\lvert\mathcal A\rvert$ 的一个比例</td>
 <td>4.8 补充：目标熵</td>
 </tr>
 <tr>
-<td>7</td>
-<td>旧代码里的 <code>Pendulum-v0</code></td>
-<td>已不能创建</td>
-<td>用 <code>Pendulum-v1</code></td>
-<td>4.8、本节下方</td>
-</tr>
-<tr>
-<td>8</td>
+<td>6</td>
 <td>DDPG 把没有裁剪的带噪声动作存进回放池</td>
 <td>存下来的动作和环境实际执行的不一致</td>
 <td>存之前先 <code>np.clip</code>（本章没有单独训练 DDPG）</td>
 <td>4.7</td>
 </tr>
 <tr>
-<td>9</td>
+<td>7</td>
 <td>REINFORCE 省略 $\gamma^t$（常见的库也这样写）</td>
 <td>算出来的不是 $J(\theta)$ 的准确梯度，有偏</td>
 <td>写明这一点，并在 5 状态 MDP 上量了大小</td>
@@ -4083,40 +4069,6 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p>第 3、7 条的验证：</p>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=071efbb9">
-<div class="input">
-<div class="inner_cell">
-<div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CartPole-v0"</span><span class="p">,</span> <span class="s2">"CartPole-v1"</span><span class="p">,</span> <span class="s2">"Pendulum-v1"</span><span class="p">]</span>
-    <span class="n">limits</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">gym</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">max_episode_steps</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"每回合的步数上限:"</span><span class="p">,</span> <span class="n">limits</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"CartPole-v0"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">200</span> <span class="ow">and</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"CartPole-v1"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">500</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"Pendulum-v0"</span><span class="p">)</span>
-        <span class="n">created</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">except</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">created</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"Pendulum-v0:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">created</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="output_wrapper">
-<div class="output">
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>每回合的步数上限: {'CartPole-v0': 200, 'CartPole-v1': 500, 'Pendulum-v1': 200}
-Pendulum-v0: DeprecatedEnv
-</pre>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -4124,7 +4076,6 @@ Pendulum-v0: DeprecatedEnv
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="参考文献">参考文献<a class="anchor-link" href="#参考文献">¶</a></h2><ul>
 <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">作者提供的全文</a></li>
-<li>张伟楠, 沈键, 俞勇 (2022). 《动手学强化学习》. 人民邮电出版社. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a></li>
 <li>Fujimoto, S., van Hoof, H., &amp; Meger, D. (2018). Addressing Function Approximation Error in Actor-Critic Methods. <em>ICML 2018</em>. <a href="https://arxiv.org/abs/1802.09477" rel="noopener" target="_blank">arXiv:1802.09477</a></li>
 <li>Ghraieb, H., Viquerat, J., Larcher, A., Meliga, P., &amp; Hachem, E. (2021). Single-step deep reinforcement learning for open-loop control of laminar and turbulent flows. <em>Physical Review Fluids</em>, 6(5), 053902. <a href="https://doi.org/10.1103/PhysRevFluids.6.053902" rel="noopener" target="_blank">doi:10.1103/PhysRevFluids.6.053902</a></li>
 <li>Haarnoja, T., Zhou, A., Abbeel, P., &amp; Levine, S. (2018). Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor. <em>ICML 2018</em>. <a href="https://arxiv.org/abs/1801.01290" rel="noopener" target="_blank">arXiv:1801.01290</a></li>

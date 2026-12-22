@@ -108,7 +108,6 @@ rl4ed_alt: /teaching/rl4ed/zh/basics/02_planning/
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -766,12 +765,12 @@ Assertions passed: every actual error is larger than θ, but within the bound
 <div class="text_cell_render border-box-sizing rendered_html">
 <h3 id="2.4-Cliff-walking-and-frozen-lake">2.4 Cliff walking and frozen lake<a class="anchor-link" href="#2.4-Cliff-walking-and-frozen-lake">¶</a></h3><p>So far, we have only checked the algorithms of the first three sections on examples with a few states. This section applies them to two common tabular environments, each useful in its own way. For cliff walking, the optimal values can be computed with a formula, so it is good for checking an implementation; it also hides a trap that raises no error. The frozen lake has randomness, its optimal policy goes against intuition, and it shows how a badly chosen $\gamma$ changes the problem.</p>
 <h4 id="Cliff-walking">Cliff walking<a class="anchor-link" href="#Cliff-walking">¶</a></h4><p>A grid with 4 rows and 12 columns. You walk from the bottom-left corner to the bottom-right corner, and every step has reward $-1$. The middle 10 cells of the bottom row are the cliff; stepping onto it has reward $-100$. The transitions are deterministic: you move one cell in the direction you choose, and if you hit a wall you stay where you are. States are numbered row by row: row $i$, column $j$ (both counted from 0, with row 0 at the top) is state $12i+j$. So the start is 36, the goal is 47, and the cliff is 37–46.</p>
-<p>In this chapter we use <code>CliffWalking-v1</code>, which comes with Gymnasium. Quite a few introductory code examples write their own cliff walking class, and the details differ. When you port code or compare numbers, watch out for these three points:</p>
+<p>In this chapter we use <code>CliffWalking-v1</code>, which comes with Gymnasium. Cliff walking can also be played with another rule: falling off the cliff ends the episode. We use that rule in Basics Chapter 3 and Advanced Chapter 1. The two rules differ in three points, so keep them apart when you compare numbers:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Common hand-written version</th>
+<th>Rule where a fall ends the episode</th>
 <th><code>CliffWalking-v1</code></th>
 </tr>
 </thead>
@@ -919,41 +918,7 @@ Assertions passed: optimal value = discounted return along the shortest safe rou
 <div class="text_cell_render border-box-sizing rendered_html">
 <p><code>model_arrays</code> turns terminal states into self-loops with reward 0. There is an equivalent way that leaves the arrays alone: in the update formula, multiply the value of the next state by <code>(1 - done)</code>, that is, write $\gamma V(s')$ as $\gamma(1-\text{done})V(s')$. When the next state is terminal, <code>done</code> is 1 and this term is 0. The learning algorithms from Chapter 3 on are all written this way.</p>
 <h4 id="Frozen-lake">Frozen lake<a class="anchor-link" href="#Frozen-lake">¶</a></h4><p>A 4×4 sheet of ice. The states are numbered 0–15 row by row; the start is 0 in the top-left corner, and the goal is 15 in the bottom-right corner. Cells 5, 7, 11 and 12 are holes. The episode ends when you step into a hole or reach the goal. The only reward is 1 for reaching the goal; all others are 0. The ice is slippery: after you choose a direction, you actually move in that direction or in one of the two directions perpendicular to it, with probability 1/3 each. The actions are numbered 0 left, 1 down, 2 right, 3 up.</p>
-<p>The <code>-v1</code> at the end of an environment's name is its version number. When Gymnasium changes the behavior of an environment, it raises the version number, and after a while the old version can no longer be created. The <code>FrozenLake-v0</code> often seen in older code is an example; today you have to use <code>FrozenLake-v1</code>:</p>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=95b33736">
-<div class="input">
-<div class="inner_cell">
-<div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ Old way: FrozenLake-v0 can no longer be created</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
-        <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"FrozenLake-v0"</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">DeprecatedEnv</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"DeprecatedEnv:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
-    <span class="n">old_lake_error</span> <span class="o">=</span> <span class="n">e</span>
-<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">old_lake_error</span><span class="p">,</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">DeprecatedEnv</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="output_wrapper">
-<div class="output">
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>DeprecatedEnv: Environment version v0 for `FrozenLake` is deprecated. Please use `FrozenLake-v1` instead.
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=1f39cdc8"><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>The error is a <code>DeprecatedEnv</code>, and its message tells you the new name to use.</p>
+<p>The environment is called <code>FrozenLake-v1</code>, and the <code>-v1</code> at the end is its version number: when Gymnasium changes the behavior of an environment, it raises the version number, so always give the version when you report results.</p>
 <p>Next we compute the optimal policy of the frozen lake with value iteration ($\gamma=0.9$) and print it with <code>show</code> again. The arrow order <code>"&lt;v&gt;^"</code> that we pass to it matches the action numbers of the frozen lake. The assertions check two things: that both sides of the Bellman optimality equation are equal when you put the computed $V$ back in, and that the only optimal action in the top-left corner is "left".</p>
 </div>
 </div>
@@ -962,8 +927,7 @@ Assertions passed: optimal value = discounted return along the shortest safe rou
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✅ Recommended: FrozenLake-v1, with the transition table in env.unwrapped.P</span>
-<span class="n">V_lake</span><span class="p">,</span> <span class="n">pi_lake</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">value_iteration</span><span class="p">(</span><span class="n">P_lake</span><span class="p">,</span> <span class="n">R_lake</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">V_lake</span><span class="p">,</span> <span class="n">pi_lake</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">value_iteration</span><span class="p">(</span><span class="n">P_lake</span><span class="p">,</span> <span class="n">R_lake</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span>
 <span class="n">show</span><span class="p">(</span><span class="n">V_lake</span><span class="p">,</span> <span class="n">pi_lake</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">term_lake</span><span class="p">,</span> <span class="s2">"&lt;v&gt;^"</span><span class="p">)</span>           <span class="c1"># action order of the frozen lake: left, down, right, up</span>
 
 <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">V_lake</span><span class="p">,</span> <span class="n">q_values</span><span class="p">(</span><span class="n">P_lake</span><span class="p">,</span> <span class="n">R_lake</span><span class="p">,</span> <span class="n">V_lake</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
@@ -1052,12 +1016,7 @@ $$</p>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>    γ   success rate, no limit   success rate within 100 steps
-</pre>
-</div>
-</div>
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>  0.5                   0.4507                          0.4466
+  0.5                   0.4507                          0.4466
   0.9                   0.7805                          0.7298
  0.99                   0.8235                          0.7402
 Optimal policy that takes the steps left into account, within 100 steps: 0.7442
@@ -1075,7 +1034,7 @@ Assertions passed: smaller γ, lower success rate; the finite-horizon optimum al
 <p>The conclusion is the same as in Section 1.5 of Chapter 1: <strong>γ is part of the problem definition</strong>, not a parameter that you can tune at will.</p>
 <p><strong>Section summary</strong></p>
 <ul>
-<li>The optimal values of cliff walking can be checked with the formula for a geometric series. <code>CliffWalking-v1</code> differs from the common hand-written version in three points.</li>
+<li>The optimal values of cliff walking can be checked with the formula for a geometric series. <code>CliffWalking-v1</code> differs in three points from the rule where a fall ends the episode.</li>
 <li>If you ignore the termination flags when you build the arrays, the program reports no error and all results are wrong: the goal is no longer a goal, and in cliff walking all values become $-1/(1-\gamma)$.</li>
 <li>The optimal policy on the frozen lake walks into the wall, because it exploits the rule for sliding.</li>
 <li>On the frozen lake we care about the success rate, which corresponds to $\gamma=1$. If $\gamma$ is too small, the resulting policy has a lower success rate. With a limit on the number of steps, use backward recursion; the optimal action may depend on the steps left.</li>
@@ -1491,7 +1450,17 @@ Assertions passed: same as enumeration; 12 segments take 4,260 model calls and 6
        4                    625       66              260                     20
        8                390,625      366            1,660                     40
       12            244,140,625      906            4,260                     60
-      16        152,587,890,625    1,686            8,060                     80
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>      16        152,587,890,625    1,686            8,060                     80</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>
 </pre>
 </div>
 </div>
@@ -2439,12 +2408,7 @@ going from horizon 25 to 40 with the same number of samples makes it worse
      15   20     2        120,000          21        -136.0   -156.3           -9.5 ± 3.2            -397
      15   10     2         60,000          42        -149.7   -160.2          -13.4 ± 2.9            -384
 The 100 episodes of the first row: best -0.5, worst -373.4, standard deviation 89.4
-</pre>
-</div>
-</div>
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>Seed 51 (horizon 15, population 30): initial angle 2.78 rad (π is straight down), 168 of 200 steps
+Seed 51 (horizon 15, population 30): initial angle 2.78 rad (π is straight down), 168 of 200 steps
 near straight down (|angle| &gt; 2.5 rad); without this episode, the other 99 are only 0.6 points lower on average
 Assertions passed: 7–21 times cheaper costs only a few points on the first 10 initial states;
 42 times cheaper is clearly worse; with horizon 15, one episode didn't swing up
@@ -3368,14 +3332,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=a14c9098"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-mistakes-and-what-this-chapter-does">Common mistakes and what this chapter does<a class="anchor-link" href="#Common-mistakes-and-what-this-chapter-does">¶</a></h2><p>This table collects the common mistakes and poor practices mentioned in this chapter, and what we do instead. Most of them are verified with an <code>assert</code> at the corresponding place in the text.</p>
+<h2 id="Common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them<a class="anchor-link" href="#Common-mistakes-and-how-to-avoid-them">¶</a></h2><p>This table collects the mistakes discussed in this chapter and what to do instead. Most of them are verified with an <code>assert</code> at the corresponding place in the text.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice</th>
+<th>Mistake</th>
 <th>What is wrong with it</th>
-<th>What this chapter does</th>
+<th>What to do instead</th>
 <th>Where</th>
 </tr>
 </thead>
@@ -3396,9 +3360,9 @@ $$</p>
 </tr>
 <tr>
 <td>3</td>
-<td>Treating a hand-written cliff walking environment and <code>CliffWalking-v1</code> as the same environment</td>
+<td>Treating the two rules of cliff walking as the same environment</td>
 <td>They differ in three points (whether falling off the cliff ends the episode, the action numbers, the transitions at the goal); the optimal values are the same, but the values of other policies differ</td>
-<td>Use <code>CliffWalking-v1</code> and list the three differences</td>
+<td>Say which rule you use; this chapter uses <code>CliffWalking-v1</code></td>
 <td>2.4 Cliff walking</td>
 </tr>
 <tr>
@@ -3410,20 +3374,13 @@ $$</p>
 </tr>
 <tr>
 <td>5</td>
-<td><code>gym.make("FrozenLake-v0")</code></td>
-<td>The old version can no longer be created and raises <code>DeprecatedEnv</code></td>
-<td>Use <code>FrozenLake-v1</code>; the transition table is in <code>env.unwrapped.P</code></td>
-<td>2.4 Frozen lake</td>
-</tr>
-<tr>
-<td>6</td>
 <td>Simply using γ = 0.9 on the frozen lake</td>
 <td>What we really care about is the success rate, which corresponds to γ → 1; the smaller γ, the lower the success rate of the resulting policy. There is also a limit of 100 steps per episode</td>
 <td>Evaluate the success rate with γ = 1, and compute the optimal values for the finite horizon with backward recursion</td>
 <td>2.4 Extra: γ and the time limit on the frozen lake</td>
 </tr>
 <tr>
-<td>7</td>
+<td>6</td>
 <td>Treating every model call as a simulation when computing the time</td>
 <td>Calls with the same input can be looked up in a table; of the 4,260 model calls of dynamic programming on the 12-segment beam, only 60 are distinct simulations</td>
 <td>Keep the three ways to count apart: model calls, distinct simulations, full solves</td>
@@ -3447,7 +3404,6 @@ $$</p>
 <li>Silver, D., Huang, A., Maddison, C. J., et al. (2016). Mastering the Game of Go with Deep Neural Networks and Tree Search. <em>Nature</em> 529, 484–489. <a href="https://doi.org/10.1038/nature16961" rel="noopener" target="_blank">10.1038/nature16961</a> (AlphaGo)</li>
 <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd edition). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Online version</a></li>
 <li>Towers, M., et al. (2024). Gymnasium: A Standard Interface for Reinforcement Learning Environments. <a href="https://arxiv.org/abs/2407.17032" rel="noopener" target="_blank">arXiv:2407.17032</a> (accepted by the NeurIPS 2025 Datasets and Benchmarks Track)</li>
-<li>Zhang, W., Shen, J., &amp; Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese). Posts &amp; Telecom Press. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a></li>
 </ul>
 </div>
 </div>

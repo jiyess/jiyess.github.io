@@ -1601,30 +1601,30 @@ $$</p>
 </ul>
 <p>对只是运行环境的人来说，两者都意味着“该调用 <code>reset</code> 了”。对学习算法来说，它们的含义不同：算法要据此决定最后一个状态的价值按不按 0 算，混在一起会把价值算错，第 3 章会量这个错误有多大。悬臂梁走 4 步必然终止，用不着时间上限，所以这个环境的 <code>truncated</code> 永远是 <code>False</code>。</p>
 <p>动作掩码不在 Gymnasium 的标准约定里，各个算法库的做法不统一。本书的约定是：环境提供一个方法 <code>action_mask()</code>，返回当前状态下的 0/1 向量；<code>reset</code> 和 <code>step</code> 把它放进 <code>info["action_mask"]</code> 交给智能体。</p>
-<p>网上的旧代码很多还是旧版 gym（0.26 之前）的写法，两者有三处关键差别：</p>
+<p>写代码时记住三行就够了：</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>旧版 gym</th>
-<th>Gymnasium</th>
+<th>写法</th>
+<th>注意</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>重置</td>
-<td><code>obs = env.reset()</code></td>
 <td><code>obs, info = env.reset(seed=...)</code></td>
+<td>返回两个值，不要把整个元组当成观测</td>
 </tr>
 <tr>
 <td>一步</td>
-<td><code>obs, r, done, info = env.step(a)</code></td>
 <td><code>obs, r, terminated, truncated, info = env.step(a)</code></td>
+<td>返回五个值，少接一个就报错</td>
 </tr>
 <tr>
 <td>结束</td>
-<td>只有一个 <code>done</code></td>
-<td><code>terminated</code>（真正终止）和 <code>truncated</code>（被截断）分开</td>
+<td><code>done = terminated or truncated</code></td>
+<td>只用来判断要不要重置；算价值时只看 <code>terminated</code></td>
 </tr>
 </tbody>
 </table>
@@ -1745,41 +1745,7 @@ $$</p>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=24de143f"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>开始时三档都可选；前两段取了 3、3 之后，观测是 $(k,B)=(2,2)$，只剩高度 1 可选，和手算一致。</p>
-<p>接下来实际走一个回合。先看照旧版 gym 的习惯写会怎样：<code>reset()</code> 只接一个返回值，<code>step()</code> 接四个。</p>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=183f3481">
-<div class="input">
-<div class="inner_cell">
-<div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ 旧写法（旧版 gym）：在 Gymnasium 环境上直接报错</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
-    <span class="n">obs</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
-    <span class="n">old_api_error</span> <span class="o">=</span> <span class="n">e</span>
-<span class="k">assert</span> <span class="s2">"too many values to unpack"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">old_api_error</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="output_wrapper">
-<div class="output">
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>ValueError: too many values to unpack (expected 4)
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=a77bc3a2"><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p><code>step</code> 返回五个值，用四个变量去接，Python 直接报错。<code>reset()</code> 那一行没有报错，但 <code>obs</code> 拿到的其实是 <code>(obs, info)</code> 整个元组，往后用也会出问题。</p>
-<p>按 Gymnasium 的写法，把穷举得到的最优设计 $(3,2,2,1)$ 走一遍：动作编号 2、1、1、0 对应高度 3、2、2、1。每一步把奖励累加到 <code>G</code> 里（γ = 1 时回报就是奖励之和），用 <code>terminated or truncated</code> 判断回合是否结束。</p>
+<p>接下来实际走一个回合。把穷举得到的最优设计 $(3,2,2,1)$ 走一遍：动作编号 2、1、1、0 对应高度 3、2、2、1。每一步把奖励累加到 <code>G</code> 里（γ = 1 时回报就是奖励之和），用 <code>terminated or truncated</code> 判断回合是否结束。</p>
 </div>
 </div>
 </div>
@@ -1787,7 +1753,7 @@ $$</p>
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✅ 推荐写法（Gymnasium）：reset 返回 (obs, info)，step 返回五元组</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># reset 返回两个值，step 返回五个值</span>
 <span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">G</span><span class="p">,</span> <span class="n">done</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">False</span>
 <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]:</span>                                <span class="c1"># 高度 3, 2, 2, 1：穷举得到的最优设计</span>
@@ -1926,7 +1892,12 @@ $$</p>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>8 段，root first：γ = 0.99 比最优高 0.0%，γ = 0.9 比最优高 3.6%
-8 段，tip first：γ = 0.99 比最优高 0.0%，γ = 0.9 比最优高 3.2%
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>8 段，tip first：γ = 0.99 比最优高 0.0%，γ = 0.9 比最优高 3.2%
 </pre>
 </div>
 </div>
@@ -2308,7 +2279,7 @@ UCB（两者之和） 甲 0.75   乙 1.02   → 选乙，去把它看清楚
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=e9221c2b"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>这一次运行里，衰减 ε-贪心的累积懊悔最低（16.0），UCB 最高（79.3）。先不要下结论：后面两个补充会说明，一次运行的排名靠不住，而且累积懊悔未必是设计该看的指标。在那之前，先讲一个做随机实验的习惯。</p>
-<h4 id="❌-全局随机种子：结果会被无关的代码改变">❌ 全局随机种子：结果会被无关的代码改变<a class="anchor-link" href="#❌-全局随机种子：结果会被无关的代码改变">¶</a></h4><p>随机数生成器从一个<strong>种子</strong>出发，产生一串确定的“随机”数；种子固定，实验就能重复。很多入门代码在每次实验前写一句 <code>np.random.seed(1)</code>，设置的是 NumPy 全局生成器的种子。问题是全局随机数是<strong>所有代码共用</strong>的：中间只要有一行别的代码用了一次随机数，后面的结果就全变了，而且很难发现。</p>
+<h4 id="❌-全局随机种子：结果会被无关的代码改变">❌ 全局随机种子：结果会被无关的代码改变<a class="anchor-link" href="#❌-全局随机种子：结果会被无关的代码改变">¶</a></h4><p>随机数生成器从一个<strong>种子</strong>出发，产生一串确定的“随机”数；种子固定，实验就能重复。最省事的写法是在每次实验前加一句 <code>np.random.seed(1)</code>，它设置的是 NumPy 全局生成器的种子。问题是全局随机数是<strong>所有代码共用</strong>的：中间只要有一行别的代码用了一次随机数，后面的结果就全变了，而且很难发现。</p>
 <p>下面的单元用全局随机数写了一个老虎机和 ε-贪心，用同一个种子跑两次。两次唯一的区别是：第二次在中间多调用了一次 <code>np.random.rand()</code>。</p>
 </div>
 </div>
@@ -2317,7 +2288,7 @@ UCB（两者之和） 甲 0.75   乙 1.02   → 选乙，去把它看清楚
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ 旧写法：全局随机种子</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ 有问题的写法：全局随机种子</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GlobalBandit</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">K</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">K</span><span class="p">)</span>
@@ -3272,7 +3243,7 @@ $$</p>
 <li>D. 没有定义</li>
 </ul>
 <details><summary>答案与解析</summary>
-<p><strong>B</strong>。价值是状态的性质，和我们什么时候停止记录无关。截断是人为的时间限制，从 $s'$ 出发本来还能继续获得奖励。只有 <code>terminated=True</code> 的状态，后面不再有奖励，价值才是 0（1.3 节）。旧版 gym 把两者合在一个 <code>done</code> 里，很多老代码因此算错。第 3 章会量这个错误有多大：在那里的例子中，价值被系统性地低估。</p>
+<p><strong>B</strong>。价值是状态的性质，和我们什么时候停止记录无关。截断是人为的时间限制，从 $s'$ 出发本来还能继续获得奖励。只有 <code>terminated=True</code> 的状态，后面不再有奖励，价值才是 0（1.3 节）。把两种结束混成一个标志，价值就会算错。第 3 章会量这个错误有多大：在那里的例子中，价值被系统性地低估。</p>
 </details>
 <p><strong>8.</strong> 关于势函数塑形 $F(s,s')=\gamma\Phi(s')-\Phi(s)$，哪个说法正确？</p>
 <ul>
@@ -3420,14 +3391,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=d25396f8"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见错误与本章的做法">常见错误与本章的做法<a class="anchor-link" href="#常见错误与本章的做法">¶</a></h2><p>下面汇总本章提到的常见错误和不好的做法，以及本章对应的写法。每一条都在正文对应位置用 <code>assert</code> 验证过。</p>
+<h2 id="常见错误与正确做法">常见错误与正确做法<a class="anchor-link" href="#常见错误与正确做法">¶</a></h2><p>下面汇总本章讲到的错误和正确做法。第 6 条是接口的约定，其余各条都在正文对应位置用 <code>assert</code> 验证过。</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见的做法</th>
+<th>容易犯的错误</th>
 <th>有什么问题</th>
-<th>本章怎么做</th>
+<th>正确做法</th>
 <th>位置</th>
 </tr>
 </thead>
@@ -3469,9 +3440,9 @@ $$</p>
 </tr>
 <tr>
 <td>6</td>
-<td>照旧版 gym 的写法：<code>obs = env.reset()</code>、<code>obs, r, done, info = env.step(a)</code></td>
-<td>Gymnasium 的 <code>reset()</code> 返回 <code>(obs, info)</code>，<code>step()</code> 返回五元组，旧写法直接报 <code>ValueError</code></td>
-<td>用 Gymnasium 的接口，<code>terminated</code> 和 <code>truncated</code> 分开</td>
+<td>写成 <code>obs = env.reset()</code>，或者把 <code>terminated</code> 和 <code>truncated</code> 当成一回事</td>
+<td><code>reset()</code> 返回 <code>(obs, info)</code>，<code>obs</code> 拿到的是整个元组；被截断的状态以后还有奖励，当成终止就把价值算低了</td>
+<td><code>obs, info = env.reset()</code>；算价值时只看 <code>terminated</code></td>
 <td>1.5 Gymnasium 接口</td>
 </tr>
 <tr>
@@ -3512,7 +3483,6 @@ $$</p>
 <li>Sutton, R. S., &amp; Barto, A. G.（2018）. <em>Reinforcement Learning: An Introduction</em>（第 2 版）. MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">在线版</a></li>
 <li>Thompson, W. R.（1933）. On the Likelihood that One Unknown Probability Exceeds Another in View of the Evidence of Two Samples. <em>Biometrika</em> 25(3–4), 285–294. <a href="https://doi.org/10.1093/biomet/25.3-4.285" rel="noopener" target="_blank">10.1093/biomet/25.3-4.285</a>（汤普森采样）</li>
 <li>Towers, M., 等（2024）. Gymnasium: A Standard Interface for Reinforcement Learning Environments. <a href="https://arxiv.org/abs/2407.17032" rel="noopener" target="_blank">arXiv:2407.17032</a>（已被 NeurIPS 2025 Datasets and Benchmarks Track 接收）</li>
-<li>张伟楠, 沈键, 俞勇（2022）. 《动手学强化学习》. 人民邮电出版社. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a></li>
 </ul>
 </div>
 </div>

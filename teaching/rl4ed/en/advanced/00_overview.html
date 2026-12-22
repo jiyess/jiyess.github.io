@@ -152,14 +152,14 @@ scikit-learn      1.10.0
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5ce10715"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Some-common-ways-to-write-things-wrong">Some common ways to write things wrong<a class="anchor-link" href="#Some-common-ways-to-write-things-wrong">¶</a></h2><blockquote>
+<h2 id="Places-where-it-is-easy-to-go-wrong">Places where it is easy to go wrong<a class="anchor-link" href="#Places-where-it-is-easy-to-go-wrong">¶</a></h2><blockquote>
 <p>Skip on a first pass, and come back after the matching chapter. The terms in the table (Dyna, probability ratio, termination and truncation, and so on) are all explained in their chapters.</p>
 </blockquote>
-<p>The Basics overview already covers the general usage of Gymnasium, NumPy and PyTorch. This table only lists what is new in the Advanced part. The rows marked ✔ are verified by the next cell, the others in their chapters. "Common mistakes and what this chapter does", at the end of each chapter, has a more detailed list.</p>
+<p>The Basics overview already covers the coding conventions for Gymnasium, NumPy and PyTorch. This table only lists what is new in the Advanced part. The rows marked ✔ are verified by the next cell, the others in their chapters. The end of each chapter has a more detailed list.</p>
 <table>
 <thead>
 <tr>
-<th>Common way</th>
+<th>Wrong way</th>
 <th>Consequence</th>
 <th>The right way</th>
 <th>Ch.</th>
@@ -194,12 +194,6 @@ scikit-learn      1.10.0
 <td>Computing the old probabilities just before the PPO update, with only one update per batch</td>
 <td>The probability ratio is always 1, so the clipping never does anything</td>
 <td>Store the old probabilities when sampling, and update several times per batch</td>
-<td>8</td>
-</tr>
-<tr>
-<td>Cloning <code>ma-gym</code>, or a multi-agent environment that depends on <code>gym==0.10.5</code></td>
-<td>It can't be installed in a current environment</td>
-<td>Write a small environment yourself; then you can also compare with the exact optimum</td>
 <td>8</td>
 </tr>
 </tbody>

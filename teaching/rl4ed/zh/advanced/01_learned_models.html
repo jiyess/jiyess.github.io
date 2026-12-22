@@ -99,7 +99,7 @@ rl4ed_alt: /teaching/rl4ed/en/advanced/01_learned_models/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=62eb0bd4"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>本章提到的几种常见错误写法，汇总在章末的「常见错误与本章的做法」里。</p>
+<p>容易写错的地方，汇总在章末的「常见错误与正确做法」里。</p>
 </blockquote>
 <p>下面的单元导入本章用到的库并打印版本号，先运行它。</p>
 </div>
@@ -288,8 +288,8 @@ $$</p>
 </ol>
 <p>上面带波浪号的量表示“从模型里想象出来的”，不是刚刚真实发生的。$n$ 叫<strong>规划步数</strong>，$n=0$ 时就是 Q-learning。环境是确定的，同一个 $(s,a)$ 的结果永远一样，所以模型只是一张字典，见过一次就完全准确。</p>
 <p>这和基础 3.6 节 DQN 的经验回放很像：都是把旧转移拿出来再用。在“确定的环境 + 字典模型”这个特例里，两者几乎是一回事。区别在后面几节：模型换成回归模型以后，可以回答<strong>没见过</strong>的 $(s,a)$，经验回放只能重复见过的。</p>
-<h4 id="在悬崖漫步上试">在悬崖漫步上试<a class="anchor-link" href="#在悬崖漫步上试">¶</a></h4><p>环境是基础 2.4 节的悬崖漫步，4 行 12 列，每步 −1，但用的是那一节表格里说的“自写版本”：掉下悬崖得 −100 并且<strong>回合结束</strong>，动作编号是 0 上、1 下、2 左、3 右。不掉下去、走最短的路，13 步到终点，回报是 −13。</p>
-<p>先看照着这四步直接写出来的代码，入门代码里常见这种写法：<code>model</code> 是一张字典，键是 <code>(s, a)</code>，值是 <code>(r, s2)</code>；<code>n_planning</code> 就是 $n$；规划时从字典里随机抽一条。每种规划步数只跑一个种子，300 个回合。输出的每一行有 10 个数，每 30 个回合一个，是其中最后 10 个回合的平均回报：</p>
+<h4 id="在悬崖漫步上试">在悬崖漫步上试<a class="anchor-link" href="#在悬崖漫步上试">¶</a></h4><p>环境是基础 2.4 节的悬崖漫步，4 行 12 列，每步 −1，但用的是那一节表格里“掉下就结束”的规则：掉下悬崖得 −100 并且<strong>回合结束</strong>，动作编号是 0 上、1 下、2 左、3 右。不掉下去、走最短的路，13 步到终点，回报是 −13。</p>
+<p>先看照着这四步直接写出来的代码：<code>model</code> 是一张字典，键是 <code>(s, a)</code>，值是 <code>(r, s2)</code>；<code>n_planning</code> 就是 $n$；规划时从字典里随机抽一条。每种规划步数只跑一个种子，300 个回合。输出的每一行有 10 个数，每 30 个回合一个，是其中最后 10 个回合的平均回报：</p>
 </div>
 </div>
 </div>
@@ -3380,14 +3380,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5bad63ee"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见错误与本章的做法">常见错误与本章的做法<a class="anchor-link" href="#常见错误与本章的做法">¶</a></h2><p>下面汇总几种常见的写法、它们的问题和本章的做法。第 2、3、6 条在正文对应位置用 <code>assert</code> 验证过，第 4 条验证的是改写后的动力学和 <code>Pendulum-v1</code> 逐步一致；第 1 条的耗时之比在 1.2 节打印出来；第 5 条是建模上的建议，没有单独的实验。</p>
+<h2 id="常见错误与正确做法">常见错误与正确做法<a class="anchor-link" href="#常见错误与正确做法">¶</a></h2><p>下面汇总本章讲到的错误和正确做法。第 2、3、6 条在正文对应位置用 <code>assert</code> 验证过，第 4 条验证的是批量动力学和 <code>Pendulum-v1</code> 逐步一致；第 1 条的耗时之比在 1.2 节打印出来；第 5 条是建模上的建议，没有单独的实验。</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见的做法</th>
+<th>容易犯的错误</th>
 <th>有什么问题</th>
-<th>本章的做法</th>
+<th>正确做法</th>
 <th>位置</th>
 </tr>
 </thead>
@@ -3415,9 +3415,9 @@ $$</p>
 </tr>
 <tr>
 <td>4</td>
-<td>旧代码里的 <code>Pendulum-v0</code></td>
-<td>已不能创建</td>
-<td>改用 <code>Pendulum-v1</code>；动力学写成批量的 PyTorch 函数，与环境逐步核对</td>
+<td>自己写的批量动力学不和环境核对</td>
+<td>公式或限幅写错一处，规划器照样能跑，不会报错</td>
+<td>写成批量的 PyTorch 函数以后，与 <code>Pendulum-v1</code> 逐步核对</td>
 <td>1.4</td>
 </tr>
 <tr>
@@ -3456,7 +3456,6 @@ $$</p>
 <li>Rasmussen, C. E., &amp; Williams, C. K. I.（2006）. <em>Gaussian Processes for Machine Learning</em>. MIT Press. <a href="https://doi.org/10.7551/mitpress/3206.001.0001" rel="noopener" target="_blank">10.7551/mitpress/3206.001.0001</a></li>
 <li>Sutton, R. S.（1991）. Dyna, an Integrated Architecture for Learning, Planning, and Reacting. <em>ACM SIGART Bulletin</em> 2(4), 160–163. <a href="https://doi.org/10.1145/122344.122377" rel="noopener" target="_blank">10.1145/122344.122377</a>（Dyna）</li>
 <li>Sutton, R. S., &amp; Barto, A. G.（2018）. <em>Reinforcement Learning: An Introduction</em>（第 2 版）. MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">在线版</a>（第 8 章）</li>
-<li>张伟楠, 沈键, 俞勇（2022）. 《动手学强化学习》. 人民邮电出版社. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a>（第 6、16、17 章）</li>
 </ul>
 </div>
 </div>

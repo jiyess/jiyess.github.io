@@ -104,7 +104,7 @@ rl4ed_alt: /teaching/rl4ed/en/advanced/08_multi_agent/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=563aa30e"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>本章的环境都写在 notebook 里，不依赖外部仓库。多智能体的入门代码常要克隆 <code>ma-gym</code>、<code>multiagent-particle-envs</code> 这类环境，后者还要求 2018 年的 <code>gym 0.10.5</code>，和用新版 gym 的代码装不进同一个环境。容易写错的地方和本章的做法，汇总在本章末尾的「常见错误与本章的做法」里。</p>
+<p>本章的环境都写在 notebook 里，不依赖外部仓库。容易写错的地方，汇总在本章末尾的「常见错误与正确做法」里。</p>
 </blockquote>
 <p>下面的单元导入本章用到的库并打印版本号，先运行它。</p>
 </div>
@@ -1172,7 +1172,7 @@ CTDE, blind          [9.28, 9.28, 9.28, 9.28, 9.28]         [47, 29, 80, 37, 26]
 <li><strong>看不到队友的损失很小</strong>：五个种子都是 9.28，只少 0.15 分。下面马上解释这 0.15 分从哪里来。</li>
 <li><strong>集中的价值网络没有带来明显好处。</strong> 最终回报都是 9.28。学会的快慢在种子之间差得很远：IPPO 是 18 到 125 轮，CTDE 是 26 到 80 轮，两组的范围大量重叠，5 个种子分不出高下。别因为“集中训练”听起来更好就默认用它，和 IPPO 比过再说。</li>
 </ol>
-<p>多智能体的入门代码常常只训练一次，也不固定随机种子。像上面这样种子之间差几倍的情况，一个种子看不出来。</p>
+<p>像上面这样种子之间差几倍的情况，只训练一次是看不出来的，所以每种设置都要跑几个种子。</p>
 <p><strong>0.15 分从哪里来。</strong> 看不到队友时，一个自然的办法是事先分好工：1 号总是去 (1,1)，2 号总是去 (3,3)，各走最短的路，到了就一直抬。这样要等两个人都到齐才成功。设两人到各自目标的步数是 $d_1$、$d_2$（横竖格子数之和），成功之前走了 $\max(d_1,d_2)$ 步，每步 0.2，所以回报是 $10-0.2\max(d_1,d_2)$。</p>
 <p>例如 1 号从 (0,0) 出发，$d_1=2$；2 号从 (0,4) 出发，$d_2=3+1=4$，回报是 $10-0.8=9.2$。看得到队友时还可以多做一件事：当前谁离哪一端近，就临时换一下分工，取两种分工里较快的一种。下面对 625 个起点把这两种做法的回报都算出来。</p>
 </div>
@@ -3797,23 +3797,23 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=aa511103"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见错误与本章的做法">常见错误与本章的做法<a class="anchor-link" href="#常见错误与本章的做法">¶</a></h2><p>下面汇总多智能体和 Decision Transformer 的代码里几种常见的做法、它们的问题和本章的做法。“位置”一列标 ✔ 的在本章用 <code>assert</code> 验证过。</p>
+<h2 id="常见错误与正确做法">常见错误与正确做法<a class="anchor-link" href="#常见错误与正确做法">¶</a></h2><p>下面汇总多智能体和 Decision Transformer 里容易犯的错误和正确做法。“位置”一列标 ✔ 的在本章用 <code>assert</code> 验证过。</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见的做法</th>
+<th>容易犯的错误</th>
 <th>有什么问题</th>
-<th>本章怎么做</th>
+<th>正确做法</th>
 <th>位置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>环境从 GitHub 克隆（<code>ma-gym</code>、<code>multiagent-particle-envs</code> 等），后者要把 <code>gym</code> 降到 0.10.5</td>
-<td>降了版本，同一个环境里用新版 gym 的代码就跑不了；这些环境也没有集中决策的最优值可以对照，学得好不好没有参照</td>
-<td>环境写在 notebook 里。“一起抬梁”的联合状态只有 625 个，可以和集中决策的最优值对照；MADDPG 只讲思想，用“价值网络看全局”的 PPO 来比较集中训练</td>
+<td>只在不知道最优值的环境上检验算法</td>
+<td>学得好不好没有参照</td>
+<td>先用能算出最优值的小环境：“一起抬梁”的联合状态只有 625 个，可以和集中决策的最优值对照</td>
 <td>8.4 ✔</td>
 </tr>
 <tr>
@@ -3926,9 +3926,6 @@ $$</p>
 <li>Woldseth, R. V., Aage, N., Bærentzen, J. A., Sigmund, O.（2022）. On the use of artificial neural networks in topology optimisation. <em>Structural and Multidisciplinary Optimization</em> 65(10), 294. <a href="https://doi.org/10.1007/s00158-022-03347-1" rel="noopener" target="_blank">doi:10.1007/s00158-022-03347-1</a></li>
 </ul>
 <p>教材：</p>
-<ul>
-<li>张伟楠, 沈键, 俞勇（2022）. 《动手学强化学习》. 人民邮电出版社. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a></li>
-</ul>
 </div>
 </div>
 </div>

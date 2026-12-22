@@ -175,7 +175,7 @@ rl4ed_alt: /teaching/rl4ed/zh/advanced/07_capstone/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=b3c890fd"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>The three models, the code and the numbers in this chapter were all made for this tutorial. The placement model keeps only the <strong>structure</strong> of this kind of assembly problem (the state can't be compressed, path dependence, noise, the need for a belief). The geometry, the parameters and the costs are illustrative values chosen for teaching. They don't correspond to any real product, and the conclusions can't be carried over directly to real problems. Where this chapter differs from earlier chapters or from common practice, the differences are collected at the end under "Common practice and what this chapter does differently".</p>
+<p>The three models, the code and the numbers in this chapter were all made for this tutorial. The placement model keeps only the <strong>structure</strong> of this kind of assembly problem (the state can't be compressed, path dependence, noise, the need for a belief). The geometry, the parameters and the costs are illustrative values chosen for teaching. They don't correspond to any real product, and the conclusions can't be carried over directly to real problems. The main choices for the models and the experiments are collected at the end, in "Modeling choices and checks".</p>
 </blockquote>
 <p>The cell below imports the libraries used in this chapter and prints their versions. Run it first.</p>
 </div>
@@ -6099,13 +6099,13 @@ D. Halve the number of PPO iterations</p>
 </tr>
 </tbody>
 </table>
-<h2 id="Common-practice-and-what-this-chapter-does-differently">Common practice and what this chapter does differently<a class="anchor-link" href="#Common-practice-and-what-this-chapter-does-differently">¶</a></h2><p>The table below collects where this chapter differs from earlier chapters and from common practice. Items marked ✔ are verified with <code>assert</code> in this chapter.</p>
+<h2 id="Modeling-choices-and-checks">Modeling choices and checks<a class="anchor-link" href="#Modeling-choices-and-checks">¶</a></h2><p>The table lists the main choices made in this chapter for the models and the experiments. Items marked ✔ are verified with <code>assert</code> in this chapter.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
 <th>Section</th>
-<th>Main point</th>
+<th>Choice and reason</th>
 <th>Verified</th>
 </tr>
 </thead>
@@ -6113,7 +6113,7 @@ D. Halve the number of PPO iterations</p>
 <tr>
 <td>1</td>
 <td>7.1</td>
-<td>Basics Chapter 5 judges differences by "does the interval contain 0?"; this chapter adds a tie margin (±1%), which separates "no difference" from "inconclusive"</td>
+<td>To judge a difference, we ask not only "does the interval contain 0?" but also add a tie margin (±1%), which separates "no difference" from "inconclusive"</td>
 <td>✔</td>
 </tr>
 <tr>
@@ -6131,13 +6131,13 @@ D. Halve the number of PPO iterations</p>
 <tr>
 <td>4</td>
 <td>7.4</td>
-<td>The rollout of Advanced Chapter 2 is deterministic; here we sample from the posterior and check that the planner can't see the true friction</td>
+<td>There is noise and the friction is hidden, so the rollout samples from the posterior, and we check that the planner can't see the true friction</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>5</td>
 <td>7.5</td>
-<td>Some work also calls "DAgger with a fixed teacher" expert iteration. Following the original meaning in Anthony et al. (2017), we use the name only when the base policy is replaced too, and report the two stages separately</td>
+<td>We speak of expert iteration only when the base policy is replaced too (Anthony et al., 2017); with a fixed teacher it is DAgger. The two stages are reported separately</td>
 <td>✔</td>
 </tr>
 <tr>
@@ -6149,19 +6149,19 @@ D. Halve the number of PPO iterations</p>
 <tr>
 <td>7</td>
 <td>7.5</td>
-<td>In Advanced 2.6, "student + one step of rollout" is always better, because the model there is deterministic; with noise and few samples it may be worse</td>
+<td>"Student + one step of rollout" has to be tested again: with a deterministic model it is always better (Advanced 2.6); with noise and few samples it may be worse</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>8</td>
 <td>7.5</td>
-<td>In Advanced 2.6, 2,000 beams per round are enough to see the effect of expert iteration. Here there is little room for improvement and the labels are noisy; with the same teacher, a clear gain appears only when training instances and steps are both increased 4 times (at the same budget, it is a tie with DAgger with a fixed teacher)</td>
+<td>The amount of training for expert iteration depends on the room for improvement: on the beam family, 2,000 beams per round are enough to see its effect (Advanced 2.6). On segment-by-segment placement there is little room for improvement and the labels are noisy; with the same teacher, a clear gain appears only when training instances and steps are both increased 4 times (at the same budget, it is a tie with DAgger with a fixed teacher)</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>9</td>
 <td>7.7</td>
-<td>The break-even points of Advanced 3.7 compare two methods at a time; this chapter picks the cheapest of all methods for every pair (N, λ) and draws a region map</td>
+<td>Break-even points don't only compare two methods at a time: for every pair (N, λ) we pick the cheapest of all methods and draw a region map</td>
 <td>✔</td>
 </tr>
 <tr>
@@ -6179,7 +6179,7 @@ D. Halve the number of PPO iterations</p>
 <tr>
 <td>12</td>
 <td>7.1, 7.6, 7.7</td>
-<td>Advanced Chapters 2 and 3 draw new beams in every round of training; when counting distinct simulations, this chapter adds a group with a "fixed training pool". On the beam family, PPO's offline distinct simulations fall by a factor of about 50, with a change in quality within the differences between seeds; on problem D, fixing instances and noise saves two thirds</td>
+<td>Where the training instances come from changes the ledger: besides drawing new beams in every round, we add a group with a "fixed training pool". On the beam family, PPO's offline distinct simulations fall by a factor of about 50, with a change in quality within the differences between seeds; on problem D, fixing instances and noise saves two thirds</td>
 <td>✔</td>
 </tr>
 <tr>

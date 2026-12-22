@@ -101,7 +101,7 @@ rl4ed_alt: /teaching/rl4ed/en/advanced/02_learning_from_teachers/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=bebf785e"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>本章提到的几种常见错误做法，汇总在章末的「常见错误与本章的做法」里。</p>
+<p>容易做错的地方，汇总在章末的「常见错误与正确做法」里。</p>
 </blockquote>
 <p>先导入本章要用的库，打印版本号。</p>
 </div>
@@ -2752,7 +2752,7 @@ expert：库的平均 0%，库里最好的设计 0.0% (0.0%–0.0%)
 <h4 id="🔍-补充：选离线方法时，别偷看在线结果">🔍 补充：选离线方法时，别偷看在线结果<a class="anchor-link" href="#🔍-补充：选离线方法时，别偷看在线结果">¶</a></h4><blockquote>
 <p>🟢 <strong>必读</strong></p>
 </blockquote>
-<p>很多离线强化学习的示例代码在训练时，每一轮都到真实环境里跑一个回合来画曲线。只为画图没有问题；但如果按这条曲线挑“最好的那一轮”或者最好的 α，就已经用了在线仿真，不再是离线了。</p>
+<p>训练离线方法时，很自然会想每一轮都到真实环境里跑一个回合，画一条曲线看进展。只为画图没有问题；但如果按这条曲线挑“最好的那一轮”或者最好的 α，就已经用了在线仿真，不再是离线了。</p>
 <p>老实的做法：</p>
 <ul>
 <li>事先固定训练步数和 α，或者只用历史数据挑（例如留出一部分库，看 TD 误差和动作正确率），并承认这种挑法不太可靠；</li>
@@ -3919,14 +3919,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=1506f2f7"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="常见错误与本章的做法">常见错误与本章的做法<a class="anchor-link" href="#常见错误与本章的做法">¶</a></h2><p>下面汇总几种常见的做法、它们的问题和本章的做法。标 ✔ 的在本章用 <code>assert</code> 验证过。</p>
+<h2 id="常见错误与正确做法">常见错误与正确做法<a class="anchor-link" href="#常见错误与正确做法">¶</a></h2><p>下面汇总本章讲到的错误和正确做法。标 ✔ 的在本章用 <code>assert</code> 验证过。</p>
 <table>
 <thead>
 <tr>
 <th>编号</th>
-<th>常见的做法</th>
+<th>容易犯的错误</th>
 <th>有什么问题</th>
-<th>本章的做法</th>
+<th>正确做法</th>
 <th>位置</th>
 <th>验证</th>
 </tr>
@@ -3958,17 +3958,17 @@ $$</p>
 </tr>
 <tr>
 <td>4</td>
-<td>旧代码里的 <code>CartPole-v0</code>，每回合只有 200 步</td>
-<td>短任务上看不出问题；<code>v1</code> 是 500 步，任务变长，行为克隆的损失加速增长</td>
-<td>用 <code>v1</code>，并按任务长度测损失的步数</td>
+<td>只在很短的任务上检验行为克隆</td>
+<td>短任务上看不出问题；任务变长以后，行为克隆的损失加速增长</td>
+<td>用每回合 500 步的 <code>CartPole-v1</code>，并按任务长度测损失的步数</td>
 <td>2.2</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>5</td>
-<td>离线数据来自 <code>Pendulum</code> 这类只会截断的环境，却把走满 200 步记成 <code>done=True</code>（旧版 gym 的接口就是这样）</td>
+<td>离线数据来自 <code>Pendulum</code> 这类只会截断的环境，却把走满 200 步记成 <code>done=True</code></td>
 <td>目标里的 <code>(1 - dones)</code> 把截断当成了终止</td>
-<td>Gymnasium 把两者分开，只用 <code>terminated</code></td>
+<td>只用 <code>terminated</code></td>
 <td>本节下方</td>
 <td>✔</td>
 </tr>
@@ -4031,7 +4031,6 @@ $$</p>
 <li>Kumar, A., Zhou, A., Tucker, G., Levine, S.（2020）. Conservative Q-Learning for Offline Reinforcement Learning. <em>Advances in Neural Information Processing Systems</em> 33. <a href="https://arxiv.org/abs/2006.04779" rel="noopener" target="_blank">arXiv:2006.04779</a></li>
 <li>Ross, S., Gordon, G. J., Bagnell, J. A.（2011）. A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning. <em>Proceedings of Machine Learning Research</em> 15（AISTATS 2011）, 627–635. <a href="https://proceedings.mlr.press/v15/ross11a.html" rel="noopener" target="_blank">PMLR</a>，<a href="https://arxiv.org/abs/1011.0686" rel="noopener" target="_blank">arXiv:1011.0686</a></li>
 <li>Silver, D., Hubert, T., Schrittwieser, J., 等（2018）. A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. <em>Science</em> 362(6419), 1140–1144. <a href="https://doi.org/10.1126/science.aar6404" rel="noopener" target="_blank">doi:10.1126/science.aar6404</a>（AlphaZero）</li>
-<li>张伟楠, 沈键, 俞勇（2022）. 《动手学强化学习》. 人民邮电出版社. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a></li>
 </ul>
 </div>
 </div>

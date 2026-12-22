@@ -99,7 +99,7 @@ rl4ed_alt: /teaching/rl4ed/zh/advanced/01_learned_models/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=62eb0bd4"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>The common mistakes mentioned in this chapter are collected at the end, in "Common mistakes and what this chapter does".</p>
+<p>The places where it is easy to go wrong are collected at the end, in "Common mistakes and how to avoid them".</p>
 </blockquote>
 <p>The cell below imports the libraries for this chapter and prints their versions. Run it first.</p>
 </div>
@@ -288,8 +288,8 @@ After 200 more imagined ones Q(A), Q(B) = [ 9. 10.]
 </ol>
 <p>The tilde marks quantities that are "imagined with the model" and did not just happen for real. $n$ is called the number of <strong>planning steps</strong>; with $n=0$ you get Q-learning. The environment is deterministic, so the same $(s,a)$ always gives the same result. The model is therefore just a dictionary, and it is exact as soon as it has seen a pair once.</p>
 <p>This is very similar to experience replay in DQN (Basics 3.6): both take out old transitions and use them again. In the special case "deterministic environment + dictionary model", the two are almost the same thing. The difference appears in the later sections: a regression model can answer for $(s,a)$ pairs it has <strong>never seen</strong>, while experience replay can only repeat what it has seen.</p>
-<h4 id="A-test-on-cliff-walking">A test on cliff walking<a class="anchor-link" href="#A-test-on-cliff-walking">¶</a></h4><p>The environment is cliff walking from Basics 2.4: 4 rows and 12 columns, −1 per step. We use the "own version" from the table in that section: falling off the cliff gives −100 and <strong>ends the episode</strong>, and the actions are numbered 0 up, 1 down, 2 left, 3 right. The shortest path that doesn't fall takes 13 steps to the goal, for a return of −13.</p>
-<p>First, here is code that follows the four steps literally. You often see it in introductory code: <code>model</code> is a dictionary with keys <code>(s, a)</code> and values <code>(r, s2)</code>; <code>n_planning</code> is $n$; planning draws a random entry from the dictionary. We run one seed of 300 episodes for each number of planning steps. Each output line has 10 numbers, one for every 30 episodes: the average return over the last 10 of those 30 episodes:</p>
+<h4 id="A-test-on-cliff-walking">A test on cliff walking<a class="anchor-link" href="#A-test-on-cliff-walking">¶</a></h4><p>The environment is cliff walking from Basics 2.4: 4 rows and 12 columns, −1 per step. We use the rule "a fall ends the episode" from the table in that section: falling off the cliff gives −100 and <strong>ends the episode</strong>, and the actions are numbered 0 up, 1 down, 2 left, 3 right. The shortest path that doesn't fall takes 13 steps to the goal, for a return of −13.</p>
+<p>First, here is code that follows the four steps literally: <code>model</code> is a dictionary with keys <code>(s, a)</code> and values <code>(r, s2)</code>; <code>n_planning</code> is $n$; planning draws a random entry from the dictionary. We run one seed of 300 episodes for each number of planning steps. Each output line has 10 numbers, one for every 30 episodes: the average return over the last 10 of those 30 episodes:</p>
 </div>
 </div>
 </div>
@@ -3375,14 +3375,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5bad63ee"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-mistakes-and-what-this-chapter-does">Common mistakes and what this chapter does<a class="anchor-link" href="#Common-mistakes-and-what-this-chapter-does">¶</a></h2><p>The table below collects some common ways of writing things, what is wrong with them, and what this chapter does. Items 2, 3 and 6 are verified with <code>assert</code> at the corresponding place in the text; for item 4 we verify that the rewritten dynamics agree with <code>Pendulum-v1</code> step by step. The time ratio of item 1 is printed in Section 1.2; item 5 is modeling advice without an experiment of its own.</p>
+<h2 id="Common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them<a class="anchor-link" href="#Common-mistakes-and-how-to-avoid-them">¶</a></h2><p>The table collects the mistakes discussed in this chapter and what to do instead. Items 2, 3 and 6 are verified with <code>assert</code> at the corresponding place in the text; for item 4 we verify that the batched dynamics agree with <code>Pendulum-v1</code> step by step. The time ratio of item 1 is printed in Section 1.2; item 5 is modeling advice without an experiment of its own.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice</th>
+<th>Mistake</th>
 <th>What is wrong with it</th>
-<th>What this chapter does</th>
+<th>What to do instead</th>
 <th>Section</th>
 </tr>
 </thead>
@@ -3410,9 +3410,9 @@ $$</p>
 </tr>
 <tr>
 <td>4</td>
-<td><code>Pendulum-v0</code> in old code</td>
-<td>Can no longer be created</td>
-<td>Use <code>Pendulum-v1</code>; write the dynamics as a batched PyTorch function and check it against the environment step by step</td>
+<td>Not checking your own batched dynamics against the environment</td>
+<td>If one formula or clipping limit is wrong, the planner still runs and nothing raises an error</td>
+<td>After writing the dynamics as a batched PyTorch function, check it against <code>Pendulum-v1</code> step by step</td>
 <td>1.4</td>
 </tr>
 <tr>
@@ -3451,7 +3451,6 @@ $$</p>
 <li>Rasmussen, C. E., &amp; Williams, C. K. I. (2006). <em>Gaussian Processes for Machine Learning</em>. MIT Press. <a href="https://doi.org/10.7551/mitpress/3206.001.0001" rel="noopener" target="_blank">10.7551/mitpress/3206.001.0001</a></li>
 <li>Sutton, R. S. (1991). Dyna, an Integrated Architecture for Learning, Planning, and Reacting. <em>ACM SIGART Bulletin</em> 2(4), 160–163. <a href="https://doi.org/10.1145/122344.122377" rel="noopener" target="_blank">10.1145/122344.122377</a> (Dyna)</li>
 <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Online version</a> (Chapter 8)</li>
-<li>Zhang, W., Shen, J., &amp; Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (in Chinese). Posts &amp; Telecom Press. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a> (Chapters 6, 16 and 17)</li>
 </ul>
 </div>
 </div>

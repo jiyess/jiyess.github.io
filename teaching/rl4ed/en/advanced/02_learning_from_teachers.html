@@ -101,7 +101,7 @@ rl4ed_alt: /teaching/rl4ed/zh/advanced/02_learning_from_teachers/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=bebf785e"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>The common mistakes mentioned in this chapter are collected at the end, in "Common mistakes and what this chapter does".</p>
+<p>The places where it is easy to go wrong are collected at the end, in "Common mistakes and how to avoid them".</p>
 </blockquote>
 <p>First we import the libraries for this chapter and print their versions.</p>
 </div>
@@ -2772,7 +2772,7 @@ Same expert library, single-network / batch version: gap 120% / 142% for α = 0,
 <h4 id="🔍-Extra:-don't-peek-at-online-results-when-you-choose-an-offline-method">🔍 Extra: don't peek at online results when you choose an offline method<a class="anchor-link" href="#🔍-Extra:-don't-peek-at-online-results-when-you-choose-an-offline-method">¶</a></h4><blockquote>
 <p>🟢 <strong>Must read</strong></p>
 </blockquote>
-<p>Many code examples for offline RL run an episode in the real environment in every round of training to draw a curve. As long as it is only for the plot, that is fine. But if you pick "the best round" or the best α from this curve, you have used online simulations, and it is no longer offline.</p>
+<p>When you train an offline method, it is natural to run an episode in the real environment in every round and draw a curve of the progress. As long as it is only for the plot, that is fine. But if you pick "the best round" or the best α from this curve, you have used online simulations, and it is no longer offline.</p>
 <p>The honest way:</p>
 <ul>
 <li>Fix the number of training steps and α in advance, or choose them with old data only (for example, hold out part of the library and look at the TD error and the action accuracy), and admit that this way of choosing is not very reliable;</li>
@@ -3951,14 +3951,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=1506f2f7"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-mistakes-and-what-this-chapter-does">Common mistakes and what this chapter does<a class="anchor-link" href="#Common-mistakes-and-what-this-chapter-does">¶</a></h2><p>The table collects some common practices, what is wrong with them, and what this chapter does. The ones marked ✔ are checked with an <code>assert</code> in this chapter.</p>
+<h2 id="Common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them<a class="anchor-link" href="#Common-mistakes-and-how-to-avoid-them">¶</a></h2><p>The table collects the mistakes discussed in this chapter and what to do instead. The ones marked ✔ are checked with an <code>assert</code> in this chapter.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice</th>
+<th>Mistake</th>
 <th>What is wrong with it</th>
-<th>What this chapter does</th>
+<th>What to do instead</th>
 <th>Where</th>
 <th>Checked</th>
 </tr>
@@ -3990,17 +3990,17 @@ $$</p>
 </tr>
 <tr>
 <td>4</td>
-<td><code>CartPole-v0</code> in old code, with only 200 steps per episode</td>
-<td>The problem doesn't show in a short task; <code>v1</code> has 500 steps, and with a longer task the loss of behavior cloning grows faster and faster</td>
-<td>Use <code>v1</code>, and measure the steps lost for different task lengths</td>
+<td>Testing behavior cloning only on a very short task</td>
+<td>The problem doesn't show in a short task; as the task gets longer, the loss of behavior cloning grows faster and faster</td>
+<td>Use <code>CartPole-v1</code> with 500 steps per episode, and measure the steps lost for different task lengths</td>
 <td>2.2</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Taking offline data from an environment that only truncates, such as <code>Pendulum</code>, but recording the end after 200 steps as <code>done=True</code> (as the interface of old gym versions did)</td>
+<td>Taking offline data from an environment that only truncates, such as <code>Pendulum</code>, but recording the end after 200 steps as <code>done=True</code></td>
 <td>The <code>(1 - dones)</code> in the target treats a truncation as a termination</td>
-<td>Gymnasium separates the two; use only <code>terminated</code></td>
+<td>Use only <code>terminated</code></td>
 <td>Below in this section</td>
 <td>✔</td>
 </tr>
@@ -4063,7 +4063,6 @@ $$</p>
 <li>Kumar, A., Zhou, A., Tucker, G., Levine, S. (2020). Conservative Q-Learning for Offline Reinforcement Learning. <em>Advances in Neural Information Processing Systems</em> 33. <a href="https://arxiv.org/abs/2006.04779" rel="noopener" target="_blank">arXiv:2006.04779</a></li>
 <li>Ross, S., Gordon, G. J., Bagnell, J. A. (2011). A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning. <em>Proceedings of Machine Learning Research</em> 15 (AISTATS 2011), 627–635. <a href="https://proceedings.mlr.press/v15/ross11a.html" rel="noopener" target="_blank">PMLR</a>, <a href="https://arxiv.org/abs/1011.0686" rel="noopener" target="_blank">arXiv:1011.0686</a></li>
 <li>Silver, D., Hubert, T., Schrittwieser, J., et al. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. <em>Science</em> 362(6419), 1140–1144. <a href="https://doi.org/10.1126/science.aar6404" rel="noopener" target="_blank">doi:10.1126/science.aar6404</a> (AlphaZero)</li>
-<li>Zhang, W., Shen, J., &amp; Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese). Posts &amp; Telecom Press. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a></li>
 </ul>
 </div>
 </div>

@@ -108,7 +108,7 @@ rl4ed_alt: /teaching/rl4ed/zh/advanced/05_structural_design/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=5ec302e9"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>Common practices and common claims that don't survive a measurement are collected in "Common practice and what this chapter does differently" at the end of the chapter. General methods for handling constraints are in Advanced Chapter 4, and classical optimization with adjoint gradients is in Advanced Chapter 6. Here we only use their conclusions.</p>
+<p>Claims that sound plausible but don't survive a measurement are collected in "Common misconceptions" at the end of the chapter. General methods for handling constraints are in Advanced Chapter 4, and classical optimization with adjoint gradients is in Advanced Chapter 6. Here we only use their conclusions.</p>
 <p><strong>How this chapter counts simulations.</strong> Neither trusses nor continua can be computed segment by segment. Change one spot, and you have to solve the whole structure again. So this chapter always counts <strong>full solves</strong>: one design, one finite element analysis (two load cases share one factorization and count as one). The same design may be asked about many times, so we also distinguish the number of <strong>requests</strong> (repeats included) from the number of <strong>distinct solves</strong> (results are stored and looked up afterwards). For example, if you ask 5 times and 2 of those are about designs that have already been computed, that's 5 requests and 3 distinct solves. The three ways of counting are defined in Basics 2.5. From Section 5.8 on, this chapter reports both columns.</p>
 <p>⏱ <strong>Estimated time</strong>: about 12–13 hours for a first pass (the main text of each section, the extras marked 🟢, and the required Exercises A and D), about 17–18 hours to read and do everything (estimated from the length, not measured in a real class). This is the longest chapter of the whole tutorial. We suggest reading it in three sittings: 5.1–5.4 (finite elements and exact solutions), 5.5–5.8 (removing bars, graph networks and the ledger), 5.9–5.11 (component placement, building an environment, and the exercises).</p>
 </blockquote>
@@ -5531,12 +5531,12 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=3528bb2f"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-practice-and-what-this-chapter-does-differently">Common practice and what this chapter does differently<a class="anchor-link" href="#Common-practice-and-what-this-chapter-does-differently">¶</a></h2><p>The table collects common practices and claims that didn't agree with our measurements:</p>
+<h2 id="Common-misconceptions">Common misconceptions<a class="anchor-link" href="#Common-misconceptions">¶</a></h2><p>These practices and claims sound reasonable, but our measurements in this chapter say otherwise:</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice or claim</th>
+<th>Practice or claim</th>
 <th>What we measured</th>
 <th>Where</th>
 </tr>

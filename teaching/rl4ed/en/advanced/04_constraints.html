@@ -109,7 +109,7 @@ rl4ed_alt: /teaching/rl4ed/zh/advanced/04_constraints/
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=ebca94d4"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <blockquote>
-<p>Most of this chapter uses a stepped cantilever beam with 12 segments. It is small enough to solve exactly, so for every method we can compute how far it is from the optimum. Section 4.10 uses a ten-bar truss that can be enumerated completely (the topology comes from the literature, the numbers are our own); larger trusses are left to Advanced Chapter 5. The points where we differ from common practice in the literature are collected at the end of the chapter, in "Common practice and what this chapter does differently".</p>
+<p>Most of this chapter uses a stepped cantilever beam with 12 segments. It is small enough to solve exactly, so for every method we can compute how far it is from the optimum. Section 4.10 uses a ten-bar truss that can be enumerated completely (the topology comes from the literature, the numbers are our own); larger trusses are left to Advanced Chapter 5. The main modeling choices of this chapter are collected at the end, in "Modeling choices and checks".</p>
 </blockquote>
 <p>First run the cell below, which imports the libraries for this chapter.</p>
 </div>
@@ -4818,13 +4818,13 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=16bc5cbd"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-practice-and-what-this-chapter-does-differently">Common practice and what this chapter does differently<a class="anchor-link" href="#Common-practice-and-what-this-chapter-does-differently">¶</a></h2><p>The table lists where this chapter differs from the literature or from common practice. Items marked ✔ are verified with <code>assert</code> in this chapter.</p>
+<h2 id="Modeling-choices-and-checks">Modeling choices and checks<a class="anchor-link" href="#Modeling-choices-and-checks">¶</a></h2><p>The table lists the main choices made in this chapter for the models and the experiments, and the reasons for them. Items marked ✔ are verified with <code>assert</code> in this chapter.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
 <th>Section</th>
-<th>Main point</th>
+<th>Choice and reason</th>
 <th>Verified</th>
 </tr>
 </thead>
@@ -4832,7 +4832,7 @@ $$</p>
 <tr>
 <td>1</td>
 <td>4.1</td>
-<td>The literature mostly starts from constrained MDPs. This chapter first separates four levels and stresses that many constraints in design problems can be guaranteed with a mask, without multipliers</td>
+<td>First separate four levels of constraints, then choose a method: many constraints in design problems can be guaranteed with a mask, without multipliers; only the ones that can't are written as a constrained MDP</td>
 <td>✔</td>
 </tr>
 <tr>
@@ -4850,19 +4850,19 @@ $$</p>
 <tr>
 <td>4</td>
 <td>4.4</td>
-<td>Stooke et al. (2020) show the oscillation in robot simulations. This chapter reproduces it with exact gradients, which rules out sampling noise, and explains the connection with the augmented Lagrangian</td>
+<td>The oscillation of the multiplier is demonstrated with exact gradients, which rules out sampling noise, and the connection with the augmented Lagrangian is explained (for an analysis of the oscillation from the viewpoint of control, see Stooke et al., 2020)</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>5</td>
 <td>4.4</td>
-<td>The theory guarantees the average of the past policies; most implementations deliver only the last network</td>
+<td>The theory guarantees the average of the past policies, not the last network; say clearly which one you deliver</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>6</td>
 <td>4.5</td>
-<td>The constraints in papers on constrained RL are usually expectation constraints; this chapter also reports the share of single designs over the limit</td>
+<td>An expectation constraint only controls the average, so the share of single designs over the limit is reported as well</td>
 <td>✔</td>
 </tr>
 <tr>
@@ -4874,13 +4874,13 @@ $$</p>
 <tr>
 <td>8</td>
 <td>4.7</td>
-<td>Dalal et al. (2018) learn a linear constraint model from data; this chapter uses a known model and concentrates on why looking one step ahead is not enough</td>
+<td>The safety layer uses a known constraint model, and the emphasis is on why looking one step ahead is not enough; if you have no model, you can learn a linear one from data (Dalal et al., 2018)</td>
 <td>✔</td>
 </tr>
 <tr>
 <td>9</td>
 <td>4.8</td>
-<td>Simulation failures are rarely discussed in the literature on constrained RL; this chapter compares six treatments (including random search) and charges failures to the budget</td>
+<td>Simulation failures need their own treatment: six treatments are compared (including random search), and failures are charged to the budget</td>
 <td>✔</td>
 </tr>
 <tr>
@@ -4892,7 +4892,7 @@ $$</p>
 <tr>
 <td>11</td>
 <td>4.10</td>
-<td>The safety budget of Sauté RL accumulates step by step. In a statically indeterminate structure, the remaining margin is only known after a full solve, so every step costs one more solve. The comparison uses the optimum from enumeration as the reference</td>
+<td>In a statically indeterminate structure, the remaining margin can't be added up step by step (as the safety budget of Sauté RL is); it is only known after a full solve, so every step costs one more solve. The comparison uses the optimum from enumeration as the reference</td>
 <td>✔</td>
 </tr>
 </tbody>

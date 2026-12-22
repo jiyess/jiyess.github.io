@@ -1604,30 +1604,30 @@ $$</p>
 </ul>
 <p>If you only run the environment, both mean "time to call <code>reset</code>". For a learning algorithm they mean different things: it uses them to decide whether the value of the last state counts as 0. If you mix them up, you get wrong values; Chapter 3 measures how large this error is. The cantilever beam always terminates after 4 steps and needs no time limit, so in this environment <code>truncated</code> is always <code>False</code>.</p>
 <p>Action masks are not part of the standard Gymnasium convention, and different algorithm libraries handle them differently. The convention in this tutorial is: the environment provides a method <code>action_mask()</code> that returns the 0/1 vector for the current state, and <code>reset</code> and <code>step</code> pass it to the agent in <code>info["action_mask"]</code>.</p>
-<p>Much of the old code online still uses the old gym interface (before 0.26). There are three key differences:</p>
+<p>When you write code, these three lines are all you need to remember:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Old gym</th>
-<th>Gymnasium</th>
+<th>How to write it</th>
+<th>Watch out</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Reset</td>
-<td><code>obs = env.reset()</code></td>
 <td><code>obs, info = env.reset(seed=...)</code></td>
+<td>Returns two values; don't take the whole tuple for the observation</td>
 </tr>
 <tr>
 <td>One step</td>
-<td><code>obs, r, done, info = env.step(a)</code></td>
 <td><code>obs, r, terminated, truncated, info = env.step(a)</code></td>
+<td>Returns five values; unpacking into fewer raises an error</td>
 </tr>
 <tr>
 <td>End</td>
-<td>Only one <code>done</code></td>
-<td><code>terminated</code> (truly terminated) and <code>truncated</code> (cut off) are separate</td>
+<td><code>done = terminated or truncated</code></td>
+<td>Only for deciding whether to reset; for computing values, look only at <code>terminated</code></td>
 </tr>
 </tbody>
 </table>
@@ -1749,41 +1749,7 @@ After 3 and 3:   observation (k, B) = [2. 2.]  mask = [1 0 0]
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=24de143f"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>At the start all three heights are available. After 3 and 3 for the first two segments, the observation is $(k,B)=(2,2)$ and only height 1 is available, as computed by hand.</p>
-<p>Next we run one real episode. First see what happens if you follow the habits of old gym: <code>reset()</code> with one return value and <code>step()</code> with four.</p>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered" id="cell-id=183f3481">
-<div class="input">
-<div class="inner_cell">
-<div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ Old way (old gym): raises an error right away on a Gymnasium environment</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
-    <span class="n">obs</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"ValueError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
-    <span class="n">old_api_error</span> <span class="o">=</span> <span class="n">e</span>
-<span class="k">assert</span> <span class="s2">"too many values to unpack"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">old_api_error</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="output_wrapper">
-<div class="output">
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>ValueError: too many values to unpack (expected 4)
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered" id="cell-id=a77bc3a2"><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p><code>step</code> returns five values, and Python raises an error when you unpack them into four variables. The line with <code>reset()</code> doesn't raise an error, but <code>obs</code> is now the whole tuple <code>(obs, info)</code>, which will cause trouble later.</p>
-<p>Now the Gymnasium way. We run the optimal design $(3,2,2,1)$ found by enumeration: action indices 2, 1, 1, 0 stand for heights 3, 2, 2, 1. The reward of each step is added to <code>G</code> (with γ = 1 the return is simply the sum of the rewards), and <code>terminated or truncated</code> tells whether the episode has ended.</p>
+<p>Next we run one real episode, with the optimal design $(3,2,2,1)$ found by enumeration: action indices 2, 1, 1, 0 stand for heights 3, 2, 2, 1. The reward of each step is added to <code>G</code> (with γ = 1 the return is simply the sum of the rewards), and <code>terminated or truncated</code> tells whether the episode has ended.</p>
 </div>
 </div>
 </div>
@@ -1791,7 +1757,7 @@ After 3 and 3:   observation (k, B) = [2. 2.]  mask = [1 0 0]
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✅ Recommended (Gymnasium): reset returns (obs, info), step returns five values</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># reset returns two values, step returns five</span>
 <span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">G</span><span class="p">,</span> <span class="n">done</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">False</span>
 <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]:</span>                                <span class="c1"># heights 3, 2, 2, 1: the optimal design from enumeration</span>
@@ -1931,7 +1897,17 @@ with a compliance 42% above that of the true optimum
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>8 segments, root first: 0.0% above the optimum with γ = 0.99, 3.6% with γ = 0.9
-8 segments, tip first: 0.0% above the optimum with γ = 0.99, 3.2% with γ = 0.9
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>8 segments, tip first: 0.0% above the optimum with γ = 0.99, 3.2% with γ = 0.9</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>
 </pre>
 </div>
 </div>
@@ -2315,7 +2291,7 @@ Probability that Thompson sampling picks B: 19%
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=e9221c2b"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>In this run, decaying ε-greedy has the lowest cumulative regret (16.0) and UCB the highest (79.3). Don't draw conclusions yet: the two Extras below show that a ranking from a single run isn't reliable, and that cumulative regret isn't necessarily the measure to look at in design. Before that, we discuss a habit for experiments with randomness.</p>
-<h4 id="❌-Global-random-seeds:-unrelated-code-changes-your-results">❌ Global random seeds: unrelated code changes your results<a class="anchor-link" href="#❌-Global-random-seeds:-unrelated-code-changes-your-results">¶</a></h4><p>A random number generator starts from a <strong>seed</strong> and produces a fixed sequence of "random" numbers; with a fixed seed, an experiment can be repeated. Much introductory code calls <code>np.random.seed(1)</code> before each experiment, which sets the seed of NumPy's global generator. The problem is that the global random numbers are <strong>shared by all code</strong>. If a single line of other code in between uses one random number, all later results change, and this is hard to notice.</p>
+<h4 id="❌-Global-random-seeds:-unrelated-code-changes-your-results">❌ Global random seeds: unrelated code changes your results<a class="anchor-link" href="#❌-Global-random-seeds:-unrelated-code-changes-your-results">¶</a></h4><p>A random number generator starts from a <strong>seed</strong> and produces a fixed sequence of "random" numbers; with a fixed seed, an experiment can be repeated. The easiest way is to call <code>np.random.seed(1)</code> before each experiment, which sets the seed of NumPy's global generator. The problem is that the global random numbers are <strong>shared by all code</strong>. If a single line of other code in between uses one random number, all later results change, and this is hard to notice.</p>
 <p>The cell below writes a bandit and ε-greedy with global random numbers and runs them twice with the same seed. The only difference between the two runs is that the second one calls <code>np.random.rand()</code> one extra time in between.</p>
 </div>
 </div>
@@ -2324,7 +2300,7 @@ Probability that Thompson sampling picks B: 19%
 <div class="input">
 <div class="inner_cell">
 <div class="input_area">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ Old way: global random seed</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ❌ Problematic: global random seed</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GlobalBandit</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">K</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">K</span><span class="p">)</span>
@@ -3281,7 +3257,7 @@ $$</p>
 <li>D. It isn't defined</li>
 </ul>
 <details><summary>Answer and explanation</summary>
-<p><strong>B</strong>. A value is a property of the state and has nothing to do with when we stop recording. Truncation is an artificial time limit; starting from $s'$, the agent could have gone on receiving rewards. Only for a state with <code>terminated=True</code> are there no more rewards afterwards, and only then is the value 0 (Section 1.3). Old gym merged the two into one <code>done</code>, and a lot of old code computes wrong values for this reason. Chapter 3 measures how large this error is: in the example there, the values are systematically underestimated.</p>
+<p><strong>B</strong>. A value is a property of the state and has nothing to do with when we stop recording. Truncation is an artificial time limit; starting from $s'$, the agent could have gone on receiving rewards. Only for a state with <code>terminated=True</code> are there no more rewards afterwards, and only then is the value 0 (Section 1.3). If you merge the two kinds of ending into one flag, you compute wrong values. Chapter 3 measures how large this error is: in the example there, the values are systematically underestimated.</p>
 </details>
 <p><strong>8.</strong> Which statement about potential-based shaping $F(s,s')=\gamma\Phi(s')-\Phi(s)$ is correct?</p>
 <ul>
@@ -3429,14 +3405,14 @@ $$</p>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=d25396f8"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Common-mistakes-and-what-this-chapter-does">Common mistakes and what this chapter does<a class="anchor-link" href="#Common-mistakes-and-what-this-chapter-does">¶</a></h2><p>The table collects the common mistakes and poor practices mentioned in this chapter and what we do instead. Each entry is verified with an <code>assert</code> at the corresponding place in the text.</p>
+<h2 id="Common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them<a class="anchor-link" href="#Common-mistakes-and-how-to-avoid-them">¶</a></h2><p>The table collects the mistakes discussed in this chapter and what to do instead. Entry 6 is about the convention of the interface; all the others are verified with an <code>assert</code> at the corresponding place in the text.</p>
 <table>
 <thead>
 <tr>
 <th>No.</th>
-<th>Common practice</th>
+<th>Mistake</th>
 <th>What is wrong with it</th>
-<th>What this chapter does</th>
+<th>What to do instead</th>
 <th>Where</th>
 </tr>
 </thead>
@@ -3478,9 +3454,9 @@ $$</p>
 </tr>
 <tr>
 <td>6</td>
-<td>Writing code for old gym: <code>obs = env.reset()</code>, <code>obs, r, done, info = env.step(a)</code></td>
-<td>In Gymnasium, <code>reset()</code> returns <code>(obs, info)</code> and <code>step()</code> returns five values, so the old way raises a <code>ValueError</code></td>
-<td>Use the Gymnasium interface, with <code>terminated</code> and <code>truncated</code> kept separate</td>
+<td>Writing <code>obs = env.reset()</code>, or treating <code>terminated</code> and <code>truncated</code> as the same thing</td>
+<td><code>reset()</code> returns <code>(obs, info)</code>, so <code>obs</code> is the whole tuple; a truncated state still has rewards ahead, and treating it as terminated makes the value too low</td>
+<td><code>obs, info = env.reset()</code>; for computing values, look only at <code>terminated</code></td>
 <td>1.5 The Gymnasium interface</td>
 </tr>
 <tr>
@@ -3521,7 +3497,6 @@ $$</p>
 <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd edition). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Online version</a></li>
 <li>Thompson, W. R. (1933). On the Likelihood that One Unknown Probability Exceeds Another in View of the Evidence of Two Samples. <em>Biometrika</em> 25(3–4), 285–294. <a href="https://doi.org/10.1093/biomet/25.3-4.285" rel="noopener" target="_blank">10.1093/biomet/25.3-4.285</a> (Thompson sampling)</li>
 <li>Towers, M., et al. (2024). Gymnasium: A Standard Interface for Reinforcement Learning Environments. <a href="https://arxiv.org/abs/2407.17032" rel="noopener" target="_blank">arXiv:2407.17032</a> (accepted by the NeurIPS 2025 Datasets and Benchmarks Track)</li>
-<li>Zhang, W., Shen, J., &amp; Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese). Posts &amp; Telecom Press. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a></li>
 </ul>
 </div>
 </div>
