@@ -1,0 +1,766 @@
+---
+layout: single
+title: "基础 · 总目录"
+permalink: /teaching/rl4ed/zh/basics/00_overview/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: zh
+rl4ed_alt: /teaching/rl4ed/en/basics/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "zh", alt: "/teaching/rl4ed/en/basics/00_overview/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← 教程目录</a><span class="rl-bar__part">基础篇</span><span class="rl-bar__actions"><a class="rl-btn rl-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/rl4ed/zh/basics/00_overview.ipynb" target="_blank" rel="noopener">在 Colab 中打开</a><a class="rl-btn" href="/files/rl4ed/zh/basics/00_overview.ipynb" download>下载 .ipynb</a></span></nav><p class="rl-note">本页提到的 <code>starter/</code>、<code>tools/</code>、<code>docs/</code> 等文件夹在课程的代码仓库里，仓库目前没有公开；读正文、运行代码和做练习都用不到它们。</p><div class="rl-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=1bbaaac2"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>这套笔记讲的是<strong>怎样把强化学习用到工程设计上</strong>，尤其是结构设计。它写给有工科背景、想弄清强化学习能不能用到自己设计问题上的研究生和工程师：不要求学过强化学习（见下面的「先修要求」），但默认你手里有模型或仿真，也有现成的优化方法可用。内容从马尔可夫决策过程、动态规划讲起，经过 Q-learning、DQN、PPO、SAC 这些核心算法，一直到 rollout 与 MPC、拟合 Q 迭代、向规划器学习、评估方法、约束处理和结构设计案例。要回答的问题始终是同一个：<strong>在这个设计问题上，学习值不值得？</strong></p>
+<p>每章是一个 notebook，代码都在 Python 3.12 / NumPy 2.5 / Gymnasium 1.4 / CPU 上跑过，输出也保存在文件里，不运行也能直接看结果。</p>
+<p>整套教程分两部分：<strong>基础篇</strong>（就是这里，第 0–5 章）讲强化学习的核心方法，每一章都从设计问题出发；<strong>进阶篇</strong>（第 0–8 章，见<a href="/teaching/rl4ed/zh/advanced/00_overview/">进阶篇目录</a>）讲让学习在工程设计中真正划算的方法。</p>
+<p><strong>这套笔记的特点</strong></p>
+<ul>
+<li><strong>顺序按设计问题排，不按算法家族排。</strong> 先问“这是不是一个决策问题”，再问“有模型时最强的经典方法是什么”，最后才是无模型的强化学习。</li>
+<li><strong>每章都有一个贯穿全书的设计例子</strong>：阶梯悬臂梁（基础篇），桁架和构件布置（进阶篇）。主要的例子都小到能精确求解，学习方法离最优差多少可以直接算出来；少数较大的例子（大网格桁架、构件摆放）和已知最好的解对照。</li>
+<li><strong>始终和最强的经典方法比</strong>，并且算清楚计算成本。</li>
+<li><strong>代码用现在推荐的接口</strong>：Gymnasium（不是已经停止维护的 gym）、独立的随机数生成器（不是全局种子）。读旧代码时会碰到的过时写法和流传很广的错误，正文里都用 <code># ❌</code> / <code># ✅</code> 对照着指出来。</li>
+</ul>
+<p><strong>怎么用</strong></p>
+<ol>
+<li>在 VS Code 或 Jupyter 里打开 notebook，内核选「Python (RL4ED)」，也就是 <code>工程设计强化学习/.venv</code> 里的 <code>rl4ed</code> 内核。</li>
+<li>每章的顺序是：讲解 → 代码 → 🔍 补充 → 练习 → 测验（答案折叠着）→ 小结与速查表 → 常见错误与本章的做法 → 参考文献 → 附录：练习参考答案。</li>
+<li>做练习：第一遍做每章练习开头标着「📌 第一遍必做」的那几道就够了，时间够再做其余的。在题目下面的「✍️ 作答区」写代码，然后运行紧跟着的「🧪 自检」。✅ 表示通过；⏳ 表示题目要的名字还没定义；别的报错会告诉你哪里不对。自检会换一组新的输入来检查，不会透露答案。参考答案都在每章最后的附录里。</li>
+</ol>
+<p><strong>阅读约定</strong></p>
+<ul>
+<li>过时的接口放在 <code># ❌ 旧写法</code> 单元里，会出错的做法放在 <code># ❌ 有问题的写法</code> 单元里，后面都紧跟 <code># ✅ 推荐写法</code>。</li>
+<li>「🔍 补充」下面标着 🟢 <strong>必读</strong> 的属于主线；标着 ⚪ <strong>选读</strong> 的，第一遍可以跳过。</li>
+<li>重要结论都配了 <code>assert</code>。重新运行时只要不报错，就说明这些结论在你的环境里依然成立。</li>
+<li>每章末尾的「常见错误与本章的做法」把这一章提到的常见错误汇总成一张表：常见的做法、它的问题、本章怎么做、在哪一节。</li>
+<li>图里的文字一律用英文，这样在 Colab 和网页上都不会缺字体。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=a2eb3d19"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="先修要求">先修要求<a class="anchor-link" href="#先修要求">¶</a></h2><p>不需要学过强化学习。下面这些会用到，每项都写了“够用”的程度：</p>
+<table>
+<thead>
+<tr>
+<th>需要</th>
+<th>够用的程度</th>
+<th>不够怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 和 NumPy</td>
+<td>会写函数和类，熟悉数组的形状、广播和切片</td>
+<td>NumPy 官网的入门教程（<em>NumPy: the absolute basics for beginners</em>），大约半天</td>
+</tr>
+<tr>
+<td>线性代数和微积分</td>
+<td>解线性方程组、特征值、偏导数、链式法则</td>
+<td>本科教材即可；基础 1.2 节就会用到线性方程组</td>
+</tr>
+<tr>
+<td>概率</td>
+<td>期望、方差、条件概率、正态分布</td>
+<td>基础 1.4 节和 1.6 节会边用边解释；不熟悉条件期望的，先复习这一项</td>
+</tr>
+<tr>
+<td>梁和有限元基础</td>
+<td>知道弯矩、惯性矩、柔度是什么，知道有限元在解 $Ku=f$</td>
+<td>基础篇只用悬臂梁，公式都给出；计算机背景的读者，读桁架和连续体之前先看进阶 5.2 节（从头组装刚度矩阵）和进阶 6.2 节（伴随法）</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td><strong>不要求</strong></td>
+<td>基础 3.6 节的 DQN 之前有一个最小入门，先学张量、自动微分和训练循环</td>
+</tr>
+<tr>
+<td>JAX</td>
+<td><strong>不要求</strong></td>
+<td>进阶 6.1 节有最小入门</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个简单的自测</strong>：能看懂 <code>R + gamma * P @ V</code>（<code>P</code> 形状 <code>(S, A, S)</code>，<code>V</code> 形状 <code>(S,)</code>）结果的形状为什么是 <code>(S, A)</code>，并且能手算一根悬臂梁端部受力时的弯矩图，就可以开始了。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=e0903e6d"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="章节索引">章节索引<a class="anchor-link" href="#章节索引">¶</a></h2><h3 id="基础篇：强化学习的设计视角">基础篇：强化学习的设计视角<a class="anchor-link" href="#基础篇：强化学习的设计视角">¶</a></h3><table>
+<thead>
+<tr>
+<th>章</th>
+<th>Notebook</th>
+<th>核心内容</th>
+<th>设计视角</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/">01_把设计写成决策问题</a></td>
+<td>MRP、MDP、价值函数、最优价值与贝尔曼最优方程、蒙特卡洛、访问分布与占用度量、老虎机（ε-贪心、UCB、汤普森采样）、POMDP</td>
+<td>三种模板；状态设计与充分统计量；奖励分解与动作掩码；γ 和决策顺序改变最优设计；简单懊悔</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/rl4ed/zh/basics/02_planning/">02_有模型先规划</a></td>
+<td>策略迭代、价值迭代、rollout、MCTS、MPC + CEM</td>
+<td>规划是学习方法必须胜过的基线，也是以后的老师；状态压缩让动态规划精确求解 12 段梁；设计规则当基策略，代价改进性质和它失效的条件；仿真次数的三种数法</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/rl4ed/zh/basics/03_value_learning/">03_从样本学价值</a></td>
+<td>蒙特卡洛与时序差分、SARSA、Q-learning、多步方法、DQN、Double DQN、拟合 Q 迭代；PyTorch 最小入门</td>
+<td>带掩码的 Q-learning 精确求解 12 段梁；罚分太小会学会故意违约；过估计就是“钻代理模型的空子”；从固定数据里学设计</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/">04_直接优化策略</a></td>
+<td>策略梯度定理、REINFORCE 与基线、GAE、TRPO 思想、手写 PPO、DDPG 思想、手写 SAC、混合动作</td>
+<td>带掩码的 PPO 设计 12 段梁并与规划比账本；哪些实现细节真的重要；一步设计上与 CEM、差分进化、L-BFGS 公平比较；段数 + 形状的混合决策</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/">05_实战专题</a></td>
+<td>多种子、配对自助法、IQM、公平调参、账本与平衡点、环境单元测试、从手写到 SB3</td>
+<td>综合项目：双工况、有应力约束的 12 段梁，从规则、动态规划到 MaskablePPO；单个实例上学习不值得</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="进阶篇：让学习在工程设计中划算">进阶篇：让学习在工程设计中划算<a class="anchor-link" href="#进阶篇：让学习在工程设计中划算">¶</a></h3><table>
+<thead>
+<tr>
+<th>章</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><a href="/teaching/rl4ed/zh/advanced/00_overview/">00_进阶目录</a>：章节索引、建议顺序、环境自检、几种常见的错误写法、每章的坑、按问题查章节</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="/teaching/rl4ed/zh/advanced/01_learned_models/">01_学一个模型代替仿真</a>：Dyna-Q、PETS 与两种不确定性、模型利用、MBPO、多保真（校准、残差、从零学）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/">02_向数据和老师学习</a>：行为克隆与复合误差、DAgger、蒸馏 rollout、专家迭代、离线强化学习与 CQL</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/">03_一个策略服务一族设计</a>：条件策略、HER、连续的摊销、无量纲化、域随机化、摊销平衡点与热启动、多目标设计与 Pareto 前沿</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/rl4ed/zh/advanced/04_constraints/">04_约束与安全探索</a>：约束的四种层次、最优罚分与对偶变量、约束 MDP、PI 拉格朗日 PPO、机会约束与 CVaR、安全层、仿真失败的处理、跑完仿真才知道的约束（增广拉格朗日、约束贝叶斯优化）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/rl4ed/zh/advanced/05_structural_design/">05_结构设计案例</a>：桁架拓扑（塑性布局、整数规划、删杆 MDP、图神经网络策略、推广与回本、树搜索）和平面构件摆放（小规模 PPO），和整数规划、遗传算法、CMA-ES、SIMP 对照</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/">06_与经典设计优化的分界</a>：伴随法与自动微分（JAX）、SLSQP、OC 与 MMA、SIMP、多工况与应力约束、贝叶斯优化、可微分仿真训练策略、“问题特征 → 方法”决策表</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="/teaching/rl4ed/zh/advanced/07_capstone/">07_学习什么时候划算</a>：综合项目。逐节安放、梁族、框架三个问题上比较规划、PPO、DAgger、专家迭代、拟合 Q；预算曲线、账本与平衡点、稳健性、判断流程</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/">08_多智能体与决策大模型</a>（选学）：什么时候需要多个决策者、IPPO 与集中训练、差分奖励、对抗载荷、Decision Transformer、大语言模型与扩散模型的位置</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>建议顺序是 2 → 3 → 1 → 4 → 5 → 6 → 7，第 8 章选学，理由见<a href="/teaching/rl4ed/zh/advanced/00_overview/">进阶篇目录</a>。进阶 6.1–6.3 节（JAX、三种求梯度的办法、SIMP）要在进阶第 5 章之前读，5.9 节直接用到 SIMP；有结构优化背景的读者可以一开始就读这三节，它们是最熟悉的落脚点，也是后面最强的对手。时间不多时，按<a href="/teaching/rl4ed/zh/core-path/">核心学习路径</a>只读 🟢 必读的部分；查某个概念或接口在哪里讲，用<a href="/teaching/rl4ed/zh/keyword-index/">关键词索引</a>。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7e6b3315"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="环境自检">环境自检<a class="anchor-link" href="#环境自检">¶</a></h2><p>运行下面的单元，确认内核用的是 <code>.venv</code> 里的版本。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1dc4ff79">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python    :"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy     :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SciPy     :"</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Matplotlib:"</span><span class="p">,</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gymnasium :"</span><span class="p">,</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PyTorch   :"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v1"</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">truncated</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CartPole-v1 观测:"</span><span class="p">,</span> <span class="n">obs</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">" 奖励:"</span><span class="p">,</span> <span class="n">reward</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"1."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python    : 3.12.11
+NumPy     : 2.5.4
+SciPy     : 1.18.1
+Matplotlib: 3.11.2
+Gymnasium : 1.4.0
+PyTorch   : 2.16.0
+CartPole-v1 观测: [ 0.013  0.173 -0.047 -0.355]  奖励: 1.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=b2206ada"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="三条贯穿线">三条贯穿线<a class="anchor-link" href="#三条贯穿线">¶</a></h2><p>从第 1 章起，每个实验都要写清下面三项。基础第 5 章会把它们系统化。</p>
+<ol>
+<li><strong>基线</strong>：同一个问题上，最强的经典方法是什么？结果要和它比，而不是只和随机策略比。</li>
+<li><strong>账本</strong>：离线训练和在线求解每个新设计，各做多少次仿真、花多少时间？次数要说明是哪种数法（见下面的「符号与约定」），默认用<strong>不重复仿真</strong>。只有当要解的设计个数 $N$ 达到平衡点 $N^\star=\lceil C_{\text{离线}}/(C_{\text{经典}}-C_{\text{策略}})\rceil$ 时，训练才划算；分母不是正数，平衡点就不存在。全书统一三条：$N^\star$ 向上取整，意思是“学习的总成本不高于经典方法的最小件数”；策略每件的成本里含一次交付前的验算；两边的设计质量不一样时，把质量差按折算率 λ 折合成仿真次数加进策略的成本。还有一条容易忽略：<strong>经典方法自己已经共享了什么</strong>（多工况叠加、缓存）决定了它每件的成本，见进阶 7.7 节的补充。</li>
+<li><strong>公平</strong>：比较双方是否用相同的随机数、相当的调参预算、多个随机种子、配对的置信区间？</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=fcd23ceb"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="符号与约定">符号与约定<a class="anchor-link" href="#符号与约定">¶</a></h2><p>强化学习和结构优化的符号有不少重名，各种教材的写法也不统一。全书按下表使用；第一遍扫一眼，读到不确定的地方再回来查。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>本书的意思</th>
+<th>容易混的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$R_t$、$r_t$</td>
+<td>在时刻 $t$ 做完动作得到的奖励，$G_t=R_t+\gamma R_{t+1}+\cdots$</td>
+<td>Sutton &amp; Barto 把同一个奖励记作 $R_{t+1}$，回报写成 $G_t=R_{t+1}+\gamma R_{t+2}+\cdots$。对照着读时下标差 1</td>
+</tr>
+<tr>
+<td>$V^\pi,Q^\pi$；$V^\star,Q^\star$</td>
+<td>策略 $\pi$ 的价值；最优价值</td>
+<td>星号一律表示最优</td>
+</tr>
+<tr>
+<td>$\nu^\pi(s)$</td>
+<td>状态访问分布（折扣的、归一化的）；$\nu_0$ 是初始状态分布，代码里叫 <code>mu0</code></td>
+<td>有的书写成 $\mu$ 或 $d^\pi$</td>
+</tr>
+<tr>
+<td>$\rho^\pi(s,a)$</td>
+<td>占用度量，$\rho^\pi(s,a)=\nu^\pi(s)\,\pi(a\mid s)$</td>
+<td>$\rho$ 只用于这个</td>
+</tr>
+<tr>
+<td>$\mu$、$\mu_\theta(s)$</td>
+<td>均值（高斯策略、老虎机的拉杆）；确定性策略的输出</td>
+<td>不表示状态访问分布</td>
+</tr>
+<tr>
+<td>$\mathrm{ratio}_t$</td>
+<td>PPO 里新旧策略的概率比 $\pi_\theta(a_t\mid s_t)/\pi_{\text{old}}(a_t\mid s_t)$</td>
+<td>论文里常写成 $r_t(\theta)$，和奖励重名</td>
+</tr>
+<tr>
+<td>$J(\pi)$、$J(\theta)$</td>
+<td>策略的期望回报，<strong>越大越好</strong></td>
+<td>和下一行方向相反，回报 = −成本</td>
+</tr>
+<tr>
+<td>$J(\mathbf h)$、$J^\star$</td>
+<td>一个设计的成本、最优成本，<strong>越小越好</strong></td>
+<td>括号里是设计就是成本，是策略或参数就是回报</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>步长（学习率）；SAC 的熵系数；CVaR 的<strong>置信水平</strong></td>
+<td>$\mathrm{CVaR}_{0.99}$ 是最差 1% 的平均。要说“最差的比例”时写 $q=1-\alpha$</td>
+</tr>
+<tr>
+<td>$\kappa$</td>
+<td>增广拉格朗日法的罚系数</td>
+<td>很多教材写 $\rho$ 或 $\mu$</td>
+</tr>
+<tr>
+<td>$\lambda$</td>
+<td>没有固定含义：焊接成本（基础篇的梁）、GAE 的参数、拉格朗日乘子、质量差的折算率（算平衡点时都是这个意思）</td>
+<td>每次用到都会重新定义，以当时的定义为准</td>
+</tr>
+</tbody>
+</table>
+<p><strong>仿真次数的三种数法</strong>（基础 2.5 节正式定义，2.9 节有完整的例子）</p>
+<table>
+<thead>
+<tr>
+<th>名字</th>
+<th>数什么</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型调用</td>
+<td>算法向模型提出的转移请求，重复的也算</td>
+<td>衡量算法本身要问多少次</td>
+</tr>
+<tr>
+<td>不重复仿真</td>
+<td>输入不同的仿真计算；同样的输入算过一次就存下来查表</td>
+<td>折算成时间、算平衡点</td>
+</tr>
+<tr>
+<td>整体求解</td>
+<td>一个完整设计算一次</td>
+<td>不能按段拆开的结构：超静定结构、连续体</td>
+</tr>
+</tbody>
+</table>
+<p>差别可以很大：12 段的悬臂梁上，动态规划是 4,260 次模型调用，但只有 60 次不重复仿真。读任何一张账本表之前，先看它数的是哪一种。</p>
+<p><strong>两个容易混的词</strong></p>
+<ul>
+<li><strong>异策略</strong>（off-policy）和<strong>同策略</strong>（on-policy）：用来学习的数据，是不是由正在学的这个策略产生的。异策略的方法可以重复使用旧数据，但仍然可以一边学一边采新数据。有的中文资料译作“离线策略”和“在线策略”，不要和下面的“离线”混起来。</li>
+<li><strong>离线</strong>（offline）：数据是事先固定的，学习过程中<strong>不能再采新数据</strong>。离线强化学习一定是异策略的，反过来不成立：DQN 是异策略，但不是离线。“离线成本”指上线之前一次性付出的训练成本，“在线成本”指以后每来一个新设计要付的成本。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=a4ec1ce2"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="选方法：从问题特征到章节">选方法：从问题特征到章节<a class="anchor-link" href="#选方法：从问题特征到章节">¶</a></h2><blockquote>
+<p>⚪ <strong>第一遍可以跳过</strong>：表里有很多词还没讲到，看不懂很正常。学完对应的章再回来看，它会变成一张有用的索引。</p>
+</blockquote>
+<p>这张表也是整套教程的骨架。注意无模型强化学习排在最后：在工程设计里它通常是最后的选择，但它是理解其他方法的基础。</p>
+<table>
+<thead>
+<tr>
+<th>问题特征</th>
+<th>先考虑</th>
+<th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一次给出全部参数，只解一个规格</td>
+<td>经典优化：贝叶斯优化、遗传算法、梯度法。不需要强化学习</td>
+<td>基础 1、进阶 6</td>
+</tr>
+<tr>
+<td>一次给出全部参数，要解很多规格</td>
+<td>上下文老虎机；摊销策略</td>
+<td>基础 1、进阶 3</td>
+</tr>
+<tr>
+<td>序贯决策，有便宜准确的模型</td>
+<td>规划：动态规划、rollout、MCTS、MPC</td>
+<td>基础 2</td>
+</tr>
+<tr>
+<td>同上，但在线要求快，或要解很多实例</td>
+<td>向规划器学习：行为克隆 → DAgger → 专家迭代</td>
+<td>进阶 2、3</td>
+</tr>
+<tr>
+<td>序贯决策，仿真贵，有历史数据或现成优化器</td>
+<td>离线强化学习、模仿学习</td>
+<td>进阶 2</td>
+</tr>
+<tr>
+<td>序贯决策，仿真贵，没有数据</td>
+<td>学一个模型：Dyna、PETS、MBPO、多保真</td>
+<td>进阶 1</td>
+</tr>
+<tr>
+<td>以上都不行</td>
+<td>无模型强化学习：DQN、PPO、SAC（样本消耗最大）</td>
+<td>基础 3、4</td>
+</tr>
+<tr>
+<td>有硬约束、不可行设计会让仿真失败</td>
+<td>动作掩码、约束 MDP</td>
+<td>基础 1、进阶 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=55378e08"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="读旧代码时的对照：旧写法-→-现在的写法">读旧代码时的对照：旧写法 → 现在的写法<a class="anchor-link" href="#读旧代码时的对照：旧写法-→-现在的写法">¶</a></h2><blockquote>
+<p>⚪ <strong>第一遍可以跳过</strong>：学完「章」那一列对应的章再回来；或者照着旧代码写、报了错的时候来查。下一个代码单元只是验证其中和接口有关的几条，可以直接运行。</p>
+</blockquote>
+<p>网上的强化学习代码和不少书里的例子，还在用旧版 gym（0.26 之前）和 NumPy 的全局随机数接口；照着写，有的直接报错，有的不报错但结果不对。下表以 Gymnasium 1.4、NumPy 2.5 为准，每一行是：旧写法、它现在会怎样（也就是为什么要改）、现在的写法、在本书哪一章讲。前面几行是接口变了；从“把旧版 <code>done</code> 存进经验回放”起，是接口没变、但容易写错或者不够好的常见写法。</p>
+<table>
+<thead>
+<tr>
+<th>旧写法或常见写法</th>
+<th>现在会怎样</th>
+<th>现在的写法</th>
+<th>章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import gym</code></td>
+<td>gym 已停止维护</td>
+<td><code>import gymnasium as gym</code></td>
+<td>全部</td>
+</tr>
+<tr>
+<td><code>obs = env.reset()</code></td>
+<td>返回的是 <code>(obs, info)</code> 二元组</td>
+<td><code>obs, info = env.reset(seed=...)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>obs, r, done, info = env.step(a)</code></td>
+<td><code>ValueError: too many values to unpack</code></td>
+<td><code>obs, r, terminated, truncated, info = env.step(a)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>env.seed(0)</code></td>
+<td><code>AttributeError</code></td>
+<td><code>env.reset(seed=0)</code>；动作空间用 <code>env.action_space.seed(0)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>gym.make("Pendulum-v0")</code>、<code>"FrozenLake-v0"</code>、<code>"CliffWalking-v0"</code></td>
+<td><code>DeprecatedEnv</code></td>
+<td>改用 <code>-v1</code></td>
+<td>2–4</td>
+</tr>
+<tr>
+<td><code>gym.make("CartPole-v0")</code></td>
+<td>还能用，但每回合最多 200 步</td>
+<td><code>CartPole-v1</code>（最多 500 步）；比较结果时注意上限不同</td>
+<td>3、4</td>
+</tr>
+<tr>
+<td><code>np.random.seed(0)</code> + <code>np.random.rand()</code></td>
+<td>能用，但所有代码共用一个状态，结果会被无关的代码改变</td>
+<td><code>rng = np.random.default_rng(0)</code>，<code>rng.random()</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>torch.tensor([ndarray, ...])</code></td>
+<td>能用，但警告 “extremely slow”</td>
+<td>预先分配数组，用 <code>torch.from_numpy</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>把旧版 <code>done</code> 存进经验回放</td>
+<td>时间截断被当成终止，价值系统性低估</td>
+<td>只存 <code>terminated</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>连续策略的 tanh 修正 <code>1 - tanh(action)**2</code>（<code>action</code> 已经过 tanh）</td>
+<td>多套了一层，熵算错，动作贴边</td>
+<td><code>1 - action**2</code>，用 <code>2*(ln2 - u - softplus(-2u))</code> 计算更稳定</td>
+<td>4</td>
+</tr>
+<tr>
+<td>离散 SAC 的目标熵取 −1</td>
+<td>离散分布的熵不会是负数，目标永远达不到</td>
+<td>取 $\ln\lvert A\rvert$ 的一部分</td>
+<td>4</td>
+</tr>
+<tr>
+<td>SB3 <code>model.predict(obs)</code></td>
+<td>带探索噪声，成绩被低估</td>
+<td><code>model.predict(obs, deterministic=True)</code>；MaskablePPO 还要传 <code>action_masks</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>设计完成时返回 <code>truncated=True</code></td>
+<td>下一状态被继续自举，价值算错</td>
+<td>返回 <code>terminated=True</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>np.linalg.inv(A) @ b</code></td>
+<td>能用，但更慢、更不稳定</td>
+<td><code>np.linalg.solve(A, b)</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=264e1e46">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v1"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">)</span>                       <span class="c1"># reset 返回 (obs, info)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="o">==</span> <span class="mi">5</span>                                      <span class="c1"># step 返回五元组</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">)</span>                                   <span class="c1"># env.seed 已移除</span>
+
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>                               <span class="c1"># 下面故意用旧的版本号，不看警告</span>
+    <span class="k">for</span> <span class="n">old</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Pendulum-v0"</span><span class="p">,</span> <span class="s2">"FrozenLake-v0"</span><span class="p">,</span> <span class="s2">"CliffWalking-v0"</span><span class="p">]:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">old</span><span class="si">}</span><span class="s2"> 竟然还能创建"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">DeprecatedEnv</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">assert</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v0"</span><span class="p">)</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">max_episode_steps</span> <span class="o">==</span> <span class="mi">200</span>
+<span class="k">assert</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v1"</span><span class="p">)</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">max_episode_steps</span> <span class="o">==</span> <span class="mi">500</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"断言通过：对照表里和 Gymnasium 接口有关的几条都成立"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>断言通过：对照表里和 Gymnasium 接口有关的几条都成立
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0bf18c58"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="每章最容易踩的坑">每章最容易踩的坑<a class="anchor-link" href="#每章最容易踩的坑">¶</a></h2><blockquote>
+<p>⚪ <strong>第一遍可以跳过</strong>：每学完一章，回来读对应的那一条，检查自己是不是真懂了。</p>
+</blockquote>
+<ul>
+<li><strong>第 1 章</strong>：总目标拆成每一步的奖励时，γ &lt; 1 可能改变最优设计，影响还和决策顺序有关：用 γ = 1，或者检查最优解变没变。用采样估计占用度量时，分母要用全部轨迹数；只除以“还没结束的轨迹数”，算出的是条件概率，结果偏高约两成。比较算法只看一次运行的排名不可靠。设计关心的是简单懊悔，不是累积懊悔。</li>
+<li><strong>第 2 章</strong>：价值迭代的变化量小于 θ，不等于误差小于 θ，最多差 $\gamma/(1-\gamma)$ 倍。从转移表造数组时忘了终止标志，不报错但结果全错。rollout 的代价改进性质只对算准了的期望成立，样本太少时会比基策略更差；比较动作时用相同随机数。UCT 的探索常数要和回报的量级匹配。没有焊接成本的悬臂梁，等强度规则已经最优，先看规则再上算法。把重复的模型调用当成仿真来算时间，会把动态规划的代价高估几十倍：4,260 次调用里只有 60 次不重复仿真。</li>
+<li><strong>第 3 章</strong>：缓冲区只存 <code>terminated</code>；把时间截断当终止，价值会低估 9%–36%。n 步方法要处理短于 n 步的回合，否则很快失败的设计永远学不到。确定性模型里步长取 1，照搬 0.1 要多花八倍调用。罚分太小，智能体会学会故意违约；能判断可行性就用掩码，但不要写 <code>Q * mask</code>（Q 为负时会选中不可行动作）。DQN 的结果随种子差别很大。$Q$ 或代理模型的预测值不能当结果报告，要用真实仿真验证。</li>
+<li><strong>第 4 章</strong>：采样时用了动作掩码，PPO 更新时忘了用：不报错，但概率比一开始就不等于 1。更新任何参数之前先断言概率比全为 1。SAC 的 tanh 修正如果对已经过 tanh 的动作又套一层（写成 <code>1 - tanh(action)**2</code>），算法以为的熵和真实的熵差得很远，动作大多贴在边界上。离散 SAC 的目标熵必须为正。</li>
+<li><strong>第 5 章</strong>：选错对照。综合项目里 Q-learning 只用 2,340 次模型调用，动态规划要 63,266 次，看似学习大胜；但实时动态规划只要 2,132 次，而且有最优性证明。去掉重复以后差别更小：三者分别只有 30、39、33 次不重复仿真。在同一批实例上又调参又报告成绩，会把成绩高估一倍。只跑 <code>check_env</code> 抓不到掩码、奖励之和这类错误。</li>
+</ul>
+<h2 id="建议学习路线">建议学习路线<a class="anchor-link" href="#建议学习路线">¶</a></h2><ol>
+<li><p><strong>完整路线</strong>：基础篇 1 → 5，再按 2 → 3 → 1 → 4 → 5 → 6 → 7 读进阶篇。进阶 6.1–6.3 节（JAX、三种求梯度的办法、SIMP）要在进阶第 5 章之前读，5.9 节直接用到 SIMP；有结构优化背景的读者可以一开始就读这三节，它们是最熟悉的落脚点，也是后面最强的对手。基础 4 第一遍可以读到 4.6 节停下，4.7–4.8 节在开始进阶第 3 章之前回来读。</p>
+<p>用时估计（小时）如下。“第一遍”指必读小节加必做练习。数字是按篇幅算的：正文每分钟约 140 字（包括停下来跟着手算），每个代码单元约 4 分钟，再加上练习标注的时间。没有在真实课堂上量过，请按自己的进度调整。</p>
+<p>| 章 | 第一遍 | 全读全做 | | 章 | 第一遍 | 全读全做 |
+|---|---|---|---|---|---|---|
+| 基础 1 | 9–10 | 12–13 | | 进阶 1 | 7–8 | 10–11 |
+| 基础 2 | 9–10 | 12 | | 进阶 2 | 8–9 | 11–12 |
+| 基础 3 | 10–11 | 13–14 | | 进阶 3 | 11–12 | 14–15 |
+| 基础 4 | 9–10（到 4.6） | 15–16 | | 进阶 4 | 10–11 | 14–15 |
+| 基础 5 | 10–11 | 14–15 | | 进阶 5 | 12–13 | 17–18 |
+| | | | | 进阶 6 | 10–11 | 14–15 |
+| | | | | 进阶 7 | 11–12 | 15–16 |
+| | | | | 进阶 8 | 9–10 | 12–13 |</p>
+<p>合计：第一遍约 <strong>130 小时</strong>，全读全做约 <strong>180 小时</strong>。按每周 6–8 小时算，第一遍是 4 到 5 个月；没学过 PyTorch 的再加 6–10 小时。</p>
+</li>
+<li><p><strong>规划优先路线</strong>：手里已有便宜的仿真模型、只想尽快用到自己的问题上时，按下面的阶段走：</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 共同语言</td>
+<td>基础 1；基础 2.1–2.5（动态规划）</td>
+</tr>
+<tr>
+<td>1 规划</td>
+<td>基础 2.6（rollout）、2.8（MPC）、2.9（账本）</td>
+</tr>
+<tr>
+<td>2 从数据学价值</td>
+<td>基础 3.1–3.7；基础 3.8（拟合 Q 迭代）；进阶 2.7（离线强化学习，只需要基础 3 的 DQN）</td>
+</tr>
+<tr>
+<td>3 策略优化</td>
+<td>基础 4.1–4.6</td>
+</tr>
+<tr>
+<td>4 从规划器学习</td>
+<td>进阶 2.1–2.6、2.9；进阶 3.1、3.5、3.7</td>
+</tr>
+<tr>
+<td>5 模型与多保真</td>
+<td>进阶 1.1–1.4（Dyna、集成、PETS）、1.7–1.9（多保真、账本）；1.6 的 MBPO 要先读基础 4.8</td>
+</tr>
+<tr>
+<td>每个阶段都要回答的三个问题</td>
+<td>基础 5（三条贯穿线）</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><p><strong>接自己的问题</strong>：仓库里的 starter/ 是一个能搬走的最小骨架：通用的记账工具、进阶 7 的统一接口、最小的掩码 PPO、一个 <code>gym.Env</code> 版的桁架截面选型环境，以及两个从经典基线做到平衡点的完整例子。读完基础篇就能看懂，做完进阶 7 再用最顺手。</p>
+</li>
+<li><p><strong>配套阅读</strong>：每章章首的“延伸阅读”列出了 Sutton &amp; Barto 第 2 版里对应的章节和相关论文，想看更完整的推导时去那里找。读过其他强化学习教材、想知道各章对应关系的读者，见本页末尾的「来源与致谢」。</p>
+</li>
+</ol>
+<h2 id="维护：以后怎么更新这些笔记">维护：以后怎么更新这些笔记<a class="anchor-link" href="#维护：以后怎么更新这些笔记">¶</a></h2><p>学习时用不到。改内容、改练习、生成索引和构建脚本的做法见维护说明。只有两件事和读者有关：</p>
+<ul>
+<li><strong>想确认结论在你的电脑上成立</strong>：运行 <code>.venv/bin/python tools/run_all.py -k &lt;关键词&gt;</code>，它会执行整本 notebook 并检查所有 assert，不会改动文件。</li>
+<li><strong>升级依赖之后</strong>：先跑一遍 <code>tools/run_all.py</code>，失败的 assert 就是行为变了的地方，再去改对应的说明。</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=dae48a61"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="来源与致谢">来源与致谢<a class="anchor-link" href="#来源与致谢">¶</a></h2><p>这套笔记的强化学习部分，最初是参照三份材料来组织的：《动手学强化学习》（张伟楠、沈键、俞勇著，在线版 <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">hrl.boyuai.com</a>）、上海交通大学张伟楠老师的强化学习课件，以及 Sutton &amp; Barto 的《Reinforcement Learning: An Introduction》第 2 版。一部分标准环境上的例子（6 状态的 MRP 和 5 状态的 MDP、伯努利老虎机、悬崖漫步、冰湖、CartPole、Pendulum）沿用了它们的设置。在此向这些材料的作者致谢。</p>
+<p><strong>读这套笔记不需要读过这些材料</strong>：用到的概念和例子，正文里都从头讲。仓库根目录的 <code>Hands-on-RL/</code>、<code>课件/</code>、<code>参考书/</code> 里保留了它们，只是为了方便核对出处，学习时用不到。</p>
+<p>许可：《动手学强化学习》的代码以 Apache-2.0 许可发布；正文、课件和图片的版权归原作者所有。</p>
+<p><strong>给读过这些材料的读者</strong>：下表是各章和它们的对应关系，“—”表示没有对应的内容。</p>
+<table>
+<thead>
+<tr>
+<th>本书</th>
+<th>《动手学强化学习》</th>
+<th>课件</th>
+<th>Sutton &amp; Barto（第 2 版）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础 1 把设计写成决策问题</td>
+<td>第 2 章（多臂老虎机）、第 3 章（马尔可夫决策过程）</td>
+<td>课件 1（第 10–12、49–74 页）、课件 2（第 1–15 页）</td>
+<td>第 2、3 章；§1.1–1.3、§5.1、§17.3</td>
+</tr>
+<tr>
+<td>基础 2 有模型先规划</td>
+<td>第 4 章（动态规划算法）、第 16 章的 16.2 节（打靶法）</td>
+<td>课件 2（第 16–29 页）、课件 5（第 3–10、43–56 页）</td>
+<td>第 4 章；§8.7–8.11</td>
+</tr>
+<tr>
+<td>基础 3 从样本学价值</td>
+<td>第 5 章（时序差分算法）、第 7 章（DQN 算法）、第 8 章（DQN 改进算法）</td>
+<td>课件 3（第 19–30 页）、课件 4（第 4–44 页）、课件 6（第 4–32 页）、课件 7（第 11–33 页）</td>
+<td>第 5–7 章、第 9 章；§10.1、§11.2–11.3、§16.5</td>
+</tr>
+<tr>
+<td>基础 4 直接优化策略</td>
+<td>第 9–14 章（策略梯度、Actor-Critic、TRPO、PPO、DDPG、SAC）</td>
+<td>课件 6（第 33–51 页）、课件 8、课件 12</td>
+<td>第 13 章</td>
+</tr>
+<tr>
+<td>基础 5 实战专题</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>进阶 1 学一个模型代替仿真</td>
+<td>第 6 章（Dyna-Q 算法）、第 16 章的 16.3–16.4 节（PETS）、第 17 章（基于模型的策略优化）</td>
+<td>课件 5（第 11–28 页）、课件 9（第 3–29 页）</td>
+<td>§8.1–8.3</td>
+</tr>
+<tr>
+<td>进阶 2 向数据和老师学习</td>
+<td>第 15 章（模仿学习）、第 18 章（离线强化学习）</td>
+<td>课件 10（第 4–16 页）、课件 11（第 5–21 页）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>进阶 3 一个策略服务一族设计</td>
+<td>第 19 章（目标导向的强化学习）</td>
+<td>课件 13（第 3–8 页）</td>
+<td>§2.9、§17.1</td>
+</tr>
+<tr>
+<td>进阶 4 约束与安全探索</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>进阶 5 结构设计案例</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>进阶 6 与经典设计优化的分界</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>进阶 7 学习什么时候划算</td>
+<td>—</td>
+<td>—</td>
+<td>§8.10、§17.3</td>
+</tr>
+<tr>
+<td>进阶 8 多智能体与决策大模型</td>
+<td>第 20 章（多智能体强化学习入门）、第 21 章（多智能体强化学习进阶）</td>
+<td>课件 14（第 5–38 页）、课件 15（第 13–23、48–50 页）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=28a9341b"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="参考文献">参考文献<a class="anchor-link" href="#参考文献">¶</a></h2><p>全书通用的参考书和环境库。各章引用的论文列在各章末尾。</p>
+<ul>
+<li>Sutton, R. S., &amp; Barto, A. G.（2018）. <em>Reinforcement Learning: An Introduction</em>（第 2 版）. MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">在线版</a></li>
+<li>Towers, M., 等（2024）. Gymnasium: A Standard Interface for Reinforcement Learning Environments. <a href="https://arxiv.org/abs/2407.17032" rel="noopener" target="_blank">arXiv:2407.17032</a>（已被 NeurIPS 2025 Datasets and Benchmarks Track 接收）</li>
+<li>张伟楠, 沈键, 俞勇（2022）. 《动手学强化学习》. 人民邮电出版社. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">在线版</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div><nav class="rl-pager"><a class="rl-pager__next" href="/teaching/rl4ed/zh/basics/01_design_as_decisions/"><small>下一章</small>第 1 章　把设计写成决策问题</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

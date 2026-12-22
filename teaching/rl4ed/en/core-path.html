@@ -1,0 +1,129 @@
+---
+layout: single
+title: "Core learning path (first pass)"
+permalink: /teaching/rl4ed/en/core-path/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: en
+rl4ed_alt: /teaching/rl4ed/zh/core-path/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "en", alt: "/teaching/rl4ed/zh/core-path/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← Tutorial contents</a></nav><div class="rl-nb rl-doc">
+<p><strong>52</strong> must-read extras in total; <strong>29</strong> optional parts can be skipped on a first pass.</p>
+<p><strong>How to use it</strong>: work through the <strong>main text</strong> of each notebook in this order (all unmarked text and code belongs to the main line), plus the 🟢 Must read extras listed below. Skip everything marked ⚪ Optional on a first pass, and come back when you need it. For the exercises, start with the required ones listed for each chapter: write your code in the ✍️ Your answer cell and check it with the 🧪 Self-check. The reference solutions are in the appendix of each chapter.</p>
+<h2>Stage 1: the Basics</h2>
+<h3><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/">Basics Chapter 1: Design as a Decision Problem</a> (8 must read · 1 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-when-you-don't-need-reinforcement-learning">🔍 Extra: when you don't need reinforcement learning</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-can-the-equation-still-be-solved-when-γ-=-1?">🔍 Extra: can the equation still be solved when γ = 1?</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-two-ways-to-treat-a-terminal-state">🔍 Extra: two ways to treat a terminal state</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#Optimal-values,-optimal-policies-and-the-Bellman-optimality-equation">Optimal values, optimal policies and the Bellman optimality equation</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-why-the-occupancy-measure-matters-for-design">🔍 Extra: why the occupancy measure matters for design</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-γ-and-the-decision-order-can-change-the-optimal-design">🔍 Extra: γ and the decision order can change the optimal design</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-a-ranking-from-one-run-is-not-a-conclusion">🔍 Extra: a ranking from one run is not a conclusion</a></li>
+<li><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#🔍-Extra:-design-cares-about-simple-regret">🔍 Extra: design cares about simple regret</a></li>
+</ul>
+<p>Required exercises: Exercises D, E and F. (In D you work out yourself how γ changes the choice. E gives the environment a new action mask; you have to think through how much volume to leave for the remaining segments and whether the state is still sufficient. It's the exercise in this chapter that comes closest to design work. F is the most common situation in design: "a fixed budget, pick the best one".) Do the others if you have time.</p>
+<h3><a href="/teaching/rl4ed/en/basics/02_planning/">Basics Chapter 2: Plan First When You Have a Model</a> (5 must read · 1 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/basics/02_planning/#🔍-Extra:-the-stopping-condition-is-not-the-true-error">🔍 Extra: the stopping condition is not the true error</a></li>
+<li><a href="/teaching/rl4ed/en/basics/02_planning/#🔍-Extra:-γ-and-the-time-limit-on-the-frozen-lake">🔍 Extra: γ and the time limit on the frozen lake</a></li>
+<li><a href="/teaching/rl4ed/en/basics/02_planning/#🔍-Extra:-why-dynamic-programming-is-so-much-faster-than-enumeration">🔍 Extra: why dynamic programming is so much faster than enumeration</a></li>
+<li><a href="/teaching/rl4ed/en/basics/02_planning/#🔍-Extra:-with-a-noisy-model,-the-cost-improvement-property-can-fail">🔍 Extra: with a noisy model, the cost-improvement property can fail</a></li>
+<li><a href="/teaching/rl4ed/en/basics/02_planning/#🔍-Extra:-with-an-inaccurate-model,-why-plan-again-in-every-step?">🔍 Extra: with an inaccurate model, why plan again in every step?</a></li>
+</ul>
+<p>Required exercises: Exercises C and D. (C uses a different manufacturing constraint. If you copy the approach of Section 2.5, you run into dead ends and have to redesign the state yourself, which is a good test of whether you really understand dynamic programming. D passes several existing design rules to rollout together, which is the first thing to try when you have a model and some rules.) Do the others if you have time.</p>
+<h3><a href="/teaching/rl4ed/en/basics/03_value_learning/">Basics Chapter 3: Learning Values from Samples</a> (4 must read · 2 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/basics/03_value_learning/#🔍-Extra:-what-to-do-with-infeasible-designs">🔍 Extra: what to do with infeasible designs</a></li>
+<li><a href="/teaching/rl4ed/en/basics/03_value_learning/#🔍-Extra:-keep-terminated-and-truncated-apart-in-the-target">🔍 Extra: keep terminated and truncated apart in the target</a></li>
+<li><a href='/teaching/rl4ed/en/basics/03_value_learning/#🔍-Extra:-overestimation-is-"an-optimizer-exploiting-a-surrogate-model"'>🔍 Extra: overestimation is "an optimizer exploiting a surrogate model"</a></li>
+<li><a href="/teaching/rl4ed/en/basics/03_value_learning/#🔍-Extra:-other-structures-don't-have-the-convenience-of-only-60-simulations">🔍 Extra: other structures don't have the convenience of only 60 simulations</a></li>
+</ul>
+<p>Required exercises: Exercises C and E (in C you change the training loop of Q-learning yourself and use the mask correctly in two places; in E you write the target of DQN-type algorithms with tensors, and have to handle the mask, termination and overestimation correctly). Do the others if you have time. F needs Section 3.8 first.</p>
+<h3><a href="/teaching/rl4ed/en/basics/04_policy_optimization/">Basics Chapter 4: Optimizing Policies Directly</a> (3 must read · 6 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/basics/04_policy_optimization/#🔍-Extra:-what-does-it-cost-compared-with-the-adjoint-gradient?">🔍 Extra: what does it cost compared with the adjoint gradient?</a></li>
+<li><a href="/teaching/rl4ed/en/basics/04_policy_optimization/#🔍-Extra:-what-happens-when-a-truncation-is-treated-as-a-termination?">🔍 Extra: what happens when a truncation is treated as a termination?</a></li>
+<li><a href="/teaching/rl4ed/en/basics/04_policy_optimization/#🔍-Extra:-how-to-run-PPO-fairly">🔍 Extra: how to run PPO fairly</a></li>
+</ul>
+<p>Required exercises: Exercises B and G (B is a step you can't avoid when you write PPO, and the one that most easily goes wrong; in G you modify the PPO training loop yourself, move it to a beam with a different spec, and check the result by exhaustive enumeration). Do the others if you have time, starting with A.</p>
+<h3><a href="/teaching/rl4ed/en/basics/05_evaluation_practice/">Basics Chapter 5: Evaluation and a Full Project</a> (3 must read · 1 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#🔍-Extra:-don't-report-a-Q-value-or-a-surrogate-model's-prediction-as-a-result">🔍 Extra: don't report a Q value or a surrogate model's prediction as a result</a></li>
+<li><a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#🔍-Extra:-with-few-samples,-bootstrap-intervals-are-too-narrow">🔍 Extra: with few samples, bootstrap intervals are too narrow</a></li>
+<li><a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#🔍-Extra:-which-question-does-the-interval-answer?">🔍 Extra: which question does the interval answer?</a></li>
+</ul>
+<p>Required exercises: Exercises A, D and E (A writes a paired interval for a ratio, D computes the ledger correctly, E checks whether the state leaves out information; all three need only Sections 5.1–5.6). If you have time, do the others as well: F and G need Section 5.8 first, and G is closest to real work.</p>
+<h2>Stage 2: making learning pay off (Advanced 2 → 3 → 1)</h2>
+<h3><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/">Advanced Chapter 2: Learning from Data and Teachers</a> (4 must read · 3 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/#🔍-Extra:-when-you-don't-need-DAgger">🔍 Extra: when you don't need DAgger</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/#🔍-Extra:-what-to-use-as-the-label:-the-best-action,-or-the-cost-of-every-action">🔍 Extra: what to use as the label: the best action, or the cost of every action</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/#🔍-Extra:-a-student-can-be-better-than-a-noisy-teacher">🔍 Extra: a student can be better than a noisy teacher</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/#🔍-Extra:-don't-peek-at-online-results-when-you-choose-an-offline-method">🔍 Extra: don't peek at online results when you choose an offline method</a></li>
+</ul>
+<p>Required exercises: Exercises C and E (C asks you to write the complete loop "student walks, teacher labels, accumulate, train again", the procedure used most often in this chapter; E shows why you cannot simply copy a teacher that has different information). Do the others if you have time. Each exercise is marked with a difficulty (★ follow the main text, ★★ you have to think through one or two points yourself, ★★★ you have to design it yourself) and an expected time; the times are estimates and have not been measured.</p>
+<h3><a href="/teaching/rl4ed/en/advanced/03_amortized_design/">Advanced Chapter 3: One Policy for a Family of Designs</a> (3 must read · 3 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/03_amortized_design/#🔍-Extra:-design-data-lend-themselves-to-relabeling">🔍 Extra: design data lend themselves to relabeling</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/03_amortized_design/#🔍-Extra:-training-time-counts-too">🔍 Extra: training time counts too</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/03_amortized_design/#🔍-Extra:-you-have-already-trained-a-multi-objective-policy">🔍 Extra: you have already trained a multi-objective policy</a></li>
+</ul>
+<p>Required exercises: Exercises A, C and G. (A is the step "sample, replace the goal, recompute the reward" from the training loop of Section 3.2; if you get it wrong, the training still runs, it just doesn't learn. C computes the break-even point and G lists a complete Pareto front, the two things from this chapter that you will use most.) Do the others if you have time. Each exercise has a difficulty (★ adapt the code from the text, ★★ think through one or two points yourself, ★★★ design it yourself) and an expected time. The times are estimates and haven't been measured.</p>
+<h3><a href="/teaching/rl4ed/en/advanced/01_learned_models/">Advanced Chapter 1: Learning a Model to Replace Simulation</a> (6 must read · 2 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/01_learned_models/#🔍-Extra:-compounding-error:-the-farther-you-roll-out,-the-less-accurate-it-gets">🔍 Extra: compounding error: the farther you roll out, the less accurate it gets</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/01_learned_models/#🔍-Extra:-treat-the-planned-return-as-a-forecast-and-check-it">🔍 Extra: treat the planned return as a forecast and check it</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/01_learned_models/#🔍-Extra:-who-really-deserves-the-credit-for-the-saved-samples?">🔍 Extra: who really deserves the credit for the saved samples?</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/01_learned_models/#🔍-Extra:-Gaussian-processes-in-half-a-page">🔍 Extra: Gaussian processes in half a page</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/01_learned_models/#🔍-Extra:-when-to-use-which">🔍 Extra: when to use which</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/01_learned_models/#🔍-Extra:-multi-fidelity-also-saves-samples">🔍 Extra: multi-fidelity also saves samples</a></li>
+</ul>
+<p>Required exercises: exercises A, C and F (A asks you to write the planning loop of Dyna, the one exercise in this chapter where you touch the training loop, and it only needs Section 1.2; C is a check that every learned model should go through; F cuts the sampling you need several-fold with just a few high-fidelity runs). Do the others if you have time.</p>
+<h2>Stage 3: constraints, structural cases and classical methods (Advanced 4 → 5 → 6; read 6.1–6.3 before Chapter 5)</h2>
+<h3><a href="/teaching/rl4ed/en/advanced/04_constraints/">Advanced Chapter 4: Constraints and Safe Exploration</a> (4 must read · 2 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/04_constraints/#🔍-Extra:-why-learning-is-hard-when-the-penalty-is-too-large">🔍 Extra: why learning is hard when the penalty is too large</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/04_constraints/#What-this-means-when-you-have-to-deliver-one-design">What this means when you have to deliver one design</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/04_constraints/#🔍-Extra:-the-relation-to-the-augmented-Lagrangian-method">🔍 Extra: the relation to the augmented Lagrangian method</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/04_constraints/#🔍-Extra:-when-to-use-which">🔍 Extra: when to use which</a></li>
+</ul>
+<p>Required exercises: Exercises E and G (the two things you need most often in design problems. In E you work on the environment: for a discrete system, compute what the action mask should block; it uses Sections 4.1 and 4.7. G is about choosing points under black-box constraints; it uses Section 4.10). Do the others if you have time.</p>
+<h3><a href="/teaching/rl4ed/en/advanced/05_structural_design/">Advanced Chapter 5: Structural Design Case Studies</a> (2 must read · 1 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/05_structural_design/#🔍-Extra:-you-can't-detect-a-mechanism-by-counting-bars">🔍 Extra: you can't detect a mechanism by counting bars</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/05_structural_design/#🔍-Extra:-if-we-only-take-feasible-steps,-can-we-miss-the-optimum?">🔍 Extra: if we only take feasible steps, can we miss the optimum?</a></li>
+</ul>
+<p>Required exercises: Exercises A and D. (Any truss environment you build needs the mechanism check of A. D turns bar removal into a Gymnasium environment that passes <code>check_env</code>, which is the first step in taking the approach of this chapter to your own problem.) Do the others if you have time; among them, the cache of C is the one you will use most often.</p>
+<h3><a href="/teaching/rl4ed/en/advanced/06_classical_optimization/">Advanced Chapter 6: Where Classical Optimization Wins</a> (4 must read · 3 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/06_classical_optimization/#🔍-Extra:-what-if-the-simulator-isn't-written-in-JAX?">🔍 Extra: what if the simulator isn't written in JAX?</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/06_classical_optimization/#🔍-Extra:-the-checkerboard-is-the-optimizer-exploiting-the-finite-element-model">🔍 Extra: the checkerboard is the optimizer exploiting the finite element model</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/06_classical_optimization/#🔍-Extra:-buckling-of-compression-bars,-which-this-chapter-doesn't-handle">🔍 Extra: buckling of compression bars, which this chapter doesn't handle</a></li>
+<li><a href='/teaching/rl4ed/en/advanced/06_classical_optimization/#🔍-Extra:-contact-and-jumps-make-the-pathwise-gradient-"exactly-wrong"'>🔍 Extra: contact and jumps make the pathwise gradient "exactly wrong"</a></li>
+</ul>
+<p>Required exercises: Exercises A, E and G. (A is a check you will do every time you write a gradient; it uses Section 6.2. E is the competitor to try first in discrete selection; it uses Section 6.5. In G you write one step of an environment and a policy that uses feedback yourself; it is the exercise in this chapter where you work with environment and state, and it uses the Extra of Section 6.6 and Section 6.8.) Do the others if you have time.</p>
+<h2>Stage 4: the capstone project; Advanced 8 is optional</h2>
+<h3><a href="/teaching/rl4ed/en/advanced/07_capstone/">Advanced Chapter 7: Capstone: Is Training a Policy Worth It?</a> (1 must read · 1 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/07_capstone/#🔍-Extra:-What-classical-methods-already-share:-cache-granularity-and-superposition">🔍 Extra: What classical methods already share: cache granularity and superposition</a></li>
+</ul>
+<p>Required exercises: Exercises G, H, C. G checks whether you can count correctly for the ledger. In H you connect a new problem to the interface of Section 7.4: you write the mask, <code>step</code>, the charging and <code>branch</code>, and pass the interface check. C checks whether you can use the ledger to make a decision. Together, the three make up the main line of this chapter. Do the others if you have time.</p>
+<h3><a href="/teaching/rl4ed/en/advanced/08_multi_agent/">Advanced Chapter 8: Multi-Agent RL and Decision Models</a> (5 must read · 3 optional, skip for now)</h3>
+<ul>
+<li><a href="/teaching/rl4ed/en/advanced/08_multi_agent/#🔍-Extra:-experience-replay-goes-out-of-date">🔍 Extra: experience replay goes out of date</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/08_multi_agent/#Penalize-too-early,-and-nobody-dares-to-try">Penalize too early, and nobody dares to try</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/08_multi_agent/#🔍-Extra:-two-questions-to-ask-before-you-use-min-max">🔍 Extra: two questions to ask before you use min-max</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/08_multi_agent/#🔍-Extra:-use-it-as-a-generator-and-let-the-simulation-choose">🔍 Extra: use it as a generator and let the simulation choose</a></li>
+<li><a href="/teaching/rl4ed/en/advanced/08_multi_agent/#🔍-Extra:-how-diffusion-models,-neural-operators-and-reinforcement-learning-share-the-work">🔍 Extra: how diffusion models, neural operators and reinforcement learning share the work</a></li>
+</ul>
+<p>Required exercises: Exercises D and E (luck in historical data, and the verification loop that doesn't trust the proposer, are the two points of this chapter that you are most likely to use at work. In E you write the complete cycle "propose, check, evaluate, record" yourself, with the budget and the duplicates handled inside the loop; D uses Section 8.9 and E uses Section 8.10). Do the others if you have time.</p>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

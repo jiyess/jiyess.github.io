@@ -1,0 +1,311 @@
+---
+layout: single
+title: "Advanced · Overview"
+permalink: /teaching/rl4ed/en/advanced/00_overview/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: en
+rl4ed_alt: /teaching/rl4ed/zh/advanced/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "en", alt: "/teaching/rl4ed/zh/advanced/00_overview/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← Tutorial contents</a><span class="rl-bar__part">Advanced</span><span class="rl-bar__actions"><a class="rl-btn rl-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/rl4ed/en/advanced/00_overview.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="rl-btn" href="/files/rl4ed/en/advanced/00_overview.ipynb" download>Download .ipynb</a></span></nav><p class="rl-note">Folders such as <code>starter/</code>, <code>tools/</code> and <code>docs/</code> mentioned on this page are in the course repository, which is not public at the moment. You don't need them to read the text, run the code or do the exercises.</p><div class="rl-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=1e2d2175"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<blockquote>
+<p>📌 <strong>The suggested order differs from the file numbers: read Chapter 2 first, then Chapter 3, and only then Chapter 1.</strong></p>
+<p><strong>2 → 3 → 1 → 4 → 5 → 6 → 7</strong>. Chapter 8 is optional and can be read at any time.</p>
+<p>One exception: read Advanced 6.1–6.3 before Advanced Chapter 5. These three sections cover JAX (a numerical library that can differentiate your code automatically), three ways to get gradients, and SIMP for topology optimization (each element gets a "density" between 0 and 1, which decides whether there is material). Section 5.9 uses SIMP directly. If you have a background in structural optimization, you can even start with these three sections: they are the most familiar ground, and the strongest competitor later on.</p>
+<p>Why this order: a design problem usually comes with a solver already, so we first learn how to learn from it (Chapter 2). Spreading the training cost over a family of designs (Chapter 3) builds directly on the distillation in Chapter 2 (<strong>distillation</strong>: a fast network learns to imitate a slow solver). Learning a model yourself (Chapter 1) takes the most training and has the most details, so it comes later.</p>
+</blockquote>
+<p>The Basics covered the core methods, and left us with a conclusion that isn't very flattering: on a single design problem, a learned method usually doesn't beat planning and classical optimization (the capstone project in Basics Chapter 5 is an example). The Advanced part asks the next question: <strong>then when does learning pay off?</strong> Each chapter answers it from one direction:</p>
+<ul>
+<li>The simulation is too expensive: learn a cheap model (Chapter 1).</li>
+<li>You already have historical data or a good solver: learn from them (Chapter 2).</li>
+<li>You design many similar things, or have to trade off several objectives: spread the training cost over a family of designs (Chapter 3).</li>
+<li>There are hard constraints, or the design is built from discrete pieces: handle the constraints and the representation of the structure with care (Chapters 4 and 5).</li>
+<li>You have gradients and a mature optimizer: don't use reinforcement learning (Chapter 6).</li>
+</ul>
+<p>Chapter 7 puts all of this into one evaluation framework and adds up the total. Chapter 8 is optional.</p>
+<p><strong>Prerequisites</strong>: Basics Chapters 1–5. At the very least, read Basics 2 (planning), Basics 4 (PPO) and Basics 5 (evaluation). If you stopped after Section 4.6 on your first pass through Basics 4, go back and read Basics 4.7–4.8 before you start Chapter 3: Section 3.2 uses the idea of DDPG (a common algorithm for continuous actions, Section 4.7), and the MBPO in Chapter 1 uses SAC (a more stable algorithm for continuous actions, Section 4.8). The chapter format, the exercises and the self-checks work as in the Basics; see the <a href="/teaching/rl4ed/en/basics/00_overview/">Basics overview</a>.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=4950cea2"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Chapters">Chapters<a class="anchor-link" href="#Chapters">¶</a></h2><p>The "Core content" column lists the methods you will learn in the chapter. The abbreviations are names of algorithms, and the words in parentheses say roughly what they do. You don't need to understand them now; each one is explained from the beginning in its chapter. When you look at the table for the first time, the last column, "Design question answered", is enough.</p>
+<table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Notebook</th>
+<th>Core content</th>
+<th>Design question answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/rl4ed/en/advanced/01_learned_models/">01_learned_models</a></td>
+<td>Dyna-Q (act for real, and practice a few extra times in a model along the way), PETS (several networks predict together, and we plan with the learned model) and two kinds of uncertainty, model exploitation (the optimizer goes straight to where the model is wrong), MBPO (training a policy inside the learned model; also when to consider DreamerV3 and TD-MPC2), multi-fidelity (a cheap coarse model plus a few expensive accurate simulations: calibration, residuals, learning from scratch)</td>
+<td>Simulation is expensive: how much can a model save? What if the optimizer exploits the model?</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/">02_learning_from_teachers</a></td>
+<td>Behavior cloning (learning by copying demonstrations) and compounding error (one wrong step leads to more and more), DAgger (asking the teacher again at the states the student reaches), distilling a rollout (a network imitates a slow planner), expert iteration (teacher and student take turns getting stronger), offline RL (learning from a fixed batch of old data; CQL, IQL)</td>
+<td>You have past designs or a slow solver: how do you use them?</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/rl4ed/en/advanced/03_amortized_design/">03_amortized_design</a></td>
+<td>Conditional policies (the design specification is also an input), HER (data that missed its goal is reused with another goal), amortization with continuous variables, nondimensionalization, domain randomization (varying the parameters on purpose during training), break-even point (how many designs until the training has paid off) and warm starts, multi-objective design and Pareto fronts</td>
+<td>How many specifications do you have to solve before training pays off? How do you trade off several objectives?</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/rl4ed/en/advanced/04_constraints/">04_constraints</a></td>
+<td>Four levels of constraints, penalties and dual variables (the "price" of a constraint), constrained MDPs (satisfied only on average), PI-Lagrangian PPO (the price adjusts itself during training), chance constraints (limiting the failure probability) and CVaR (the average of the worst small fraction), safety layers, handling failed simulations, black-box constraints that you only know after the simulation</td>
+<td>How do stress and displacement constraints enter the training? What if every single design has to satisfy them?</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/rl4ed/en/advanced/05_structural_design/">05_structural_design</a></td>
+<td>Finite elements for trusses, linear programming for plastic layout, integer programming, a bar-removal MDP (start from the full structure and remove one bar per step), graph neural network policies (computing directly on the graph of nodes and bars), generalization and paying off, tree search; plane component placement (classical opponents and a small-scale PPO)</td>
+<td>On real structural problems, how far apart are reinforcement learning and classical methods?</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/rl4ed/en/advanced/06_classical_optimization/">06_classical_optimization</a></td>
+<td>The adjoint method and automatic differentiation (two cheap ways to get gradients, with JAX), SLSQP (a general algorithm for constrained optimization), OC and MMA (update methods made for structural optimization: optimality criteria and the method of moving asymptotes), SIMP (topology optimization), several load cases and stress constraints, Bayesian optimization (for expensive simulations with few variables), training a policy through a differentiable simulation</td>
+<td>When should you not use reinforcement learning at all?</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="/teaching/rl4ed/en/advanced/07_capstone/">07_capstone</a></td>
+<td>Three problems: segment-by-segment placement, a family of beams, frames; budget curves (how good a result you get for how many simulations) of planning, PPO, DAgger, expert iteration and fitted Q (learning values from fixed data); ledgers with two ways of counting, and the break-even points of the whole tutorial side by side; model mismatch; a decision procedure, and a checklist for going from simulation to hardware</td>
+<td>With the same ledger for everyone, who wins?</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="/teaching/rl4ed/en/advanced/08_multi_agent/">08_multi_agent</a> ⚪ Optional</td>
+<td>Non-stationarity (others learn too, so the environment keeps changing), IPPO (each agent runs its own PPO) and centralized training, difference rewards (working out what each agent contributed), adversarial loads, Decision Transformer (treating a design process like a string of text), how generative models and reinforcement learning share the work, large language models as design assistants</td>
+<td>When do you need several decision makers, a sequence model or a generative model?</td>
+</tr>
+</tbody>
+</table>
+<p>The table is sorted by file number. Read the chapters in the order given above: <strong>2 → 3 → 1 → 4 → 5 → 6 → 7</strong> (with Sections 6.1–6.3 moved up before Chapter 5). The hours for each chapter, for a first pass and for everything, are under "Suggested learning paths" in the <a href="/teaching/rl4ed/en/basics/00_overview/">Basics overview</a>. When you turn to your own problem, start from starter/ in the repository.</p>
+<p><strong>How the ledgers count</strong>: every chapter lists two numbers for the simulation cost, <strong>model calls</strong> (repeats included) and <strong>distinct simulations</strong> (the same input counts once; used to convert into time and to compute break-even points). They are defined in Basics 2.5. The <strong>break-even point</strong> is "how many designs you have to make before the simulations saved make up for those spent on training". It is defined in Basics 5.5. Why the break-even points differ between chapters is explained by the comparison table in Section 7.7.</p>
+<p><strong>Choosing a method</strong>: Section 6.8 has a decision table from problem features to methods. Look at it before you start on your own problem.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=ea0b1db1"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Environment-check">Environment check<a class="anchor-link" href="#Environment-check">¶</a></h2><p>Compared with the Basics, the Advanced part also uses JAX (a numerical library with automatic differentiation), <code>cma</code> (an implementation of CMA-ES, an optimization algorithm that needs no gradients) and Stable-Baselines3 (a library of ready-made reinforcement learning algorithms). Run the cell below to check the versions.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=28926b1c">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">md</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">pkg</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"numpy"</span><span class="p">,</span> <span class="s2">"scipy"</span><span class="p">,</span> <span class="s2">"gymnasium"</span><span class="p">,</span> <span class="s2">"torch"</span><span class="p">,</span> <span class="s2">"stable-baselines3"</span><span class="p">,</span> <span class="s2">"sb3-contrib"</span><span class="p">,</span> <span class="s2">"jax"</span><span class="p">,</span> <span class="s2">"cma"</span><span class="p">,</span> <span class="s2">"scikit-learn"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pkg</span><span class="si">:</span><span class="s2">18s</span><span class="si">}{</span><span class="n">md</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">pkg</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"1."</span><span class="p">)</span> <span class="ow">and</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"2."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python: 3.12.11
+numpy             2.5.4
+scipy             1.18.1
+gymnasium         1.4.0
+torch             2.16.0
+stable-baselines3 2.9.2
+sb3-contrib       2.9.2
+jax               0.12.1
+cma               4.6.0
+scikit-learn      1.10.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5ce10715"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Some-common-ways-to-write-things-wrong">Some common ways to write things wrong<a class="anchor-link" href="#Some-common-ways-to-write-things-wrong">¶</a></h2><blockquote>
+<p>Skip on a first pass, and come back after the matching chapter. The terms in the table (Dyna, probability ratio, termination and truncation, and so on) are all explained in their chapters.</p>
+</blockquote>
+<p>The Basics overview already covers the general usage of Gymnasium, NumPy and PyTorch. This table only lists what is new in the Advanced part. The rows marked ✔ are verified by the next cell, the others in their chapters. "Common mistakes and what this chapter does", at the end of each chapter, has a more detailed list.</p>
+<table>
+<thead>
+<tr>
+<th>Common way</th>
+<th>Consequence</th>
+<th>The right way</th>
+<th>Ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recording <code>done=True</code> when <code>Pendulum</code> reaches 200 steps ✔</td>
+<td>The episode is only truncated, but the <code>(1 - dones)</code> in the target treats it as terminated</td>
+<td>Use only <code>terminated</code></td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>Writing finite element code with JAX's default settings ✔</td>
+<td>The default is single precision; with many beam elements the error reaches several percent, and nothing raises an error</td>
+<td>Start with <code>jax.config.update("jax_enable_x64", True)</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>Calling <code>random.choice(list(model.items()))</code> in every Dyna step</td>
+<td>It copies the whole dictionary each time, so learning gets slower and slower</td>
+<td>Keep a separate list of the keys</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Storing only $(r,s')$ in the Dyna model</td>
+<td>With optimistic initial values, the value of terminal states is wrong</td>
+<td>Store $(r,s',\text{done})$</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Computing the old probabilities just before the PPO update, with only one update per batch</td>
+<td>The probability ratio is always 1, so the clipping never does anything</td>
+<td>Store the old probabilities when sampling, and update several times per batch</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Cloning <code>ma-gym</code>, or a multi-agent environment that depends on <code>gym==0.10.5</code></td>
+<td>It can't be installed in a current environment</td>
+<td>Write a small environment yourself; then you can also compare with the exact optimum</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=2bcb3584">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1) Pendulum is only ever truncated, never terminated</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"Pendulum-v1"</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">steps</span><span class="p">,</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">truncated</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="p">(</span><span class="n">terminated</span> <span class="ow">or</span> <span class="n">truncated</span><span class="p">):</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">truncated</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
+    <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="k">assert</span> <span class="n">steps</span> <span class="o">==</span> <span class="mi">200</span> <span class="ow">and</span> <span class="n">truncated</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">terminated</span>
+
+<span class="c1"># 2) JAX uses single precision by default; only with x64 enabled does it use double precision</span>
+<span class="k">assert</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">jnp</span><span class="o">.</span><span class="n">float32</span>
+<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_enable_x64"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">jnp</span><span class="o">.</span><span class="n">float64</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Assertions passed: both rows marked ✔ in the table hold"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Assertions passed: both rows marked ✔ in the table hold
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5fed2d05"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="The-pitfalls-of-each-chapter">The pitfalls of each chapter<a class="anchor-link" href="#The-pitfalls-of-each-chapter">¶</a></h2><blockquote>
+<p>Skip on a first pass, and come back after the matching chapter. Before that, it's normal that the abbreviations and numbers here make no sense. "Chapters" above says roughly what the abbreviations mean.</p>
+</blockquote>
+<ul>
+<li><strong>Chapter 1</strong>: If MBPO and SAC are compared with different update ratios (how many network updates per real environment step), the benefit of "more updates" gets credited to the model. When the low-fidelity model has a systematic bias, a residual model with zero mean makes the designs that haven't been computed look better than they are; subtract the mean residual first. A smaller one-step error doesn't mean better control.</li>
+<li><strong>Chapter 2</strong>: The historical database contains only good designs, and you run offline Q-learning on it directly: the cost predicted by the network is even below the theoretical optimum (520 against 661 on average over 8 databases), while the actual cost is 1,702. Run behavior cloning first as a baseline, and keep the failed designs in the database too.</li>
+<li><strong>Chapter 3</strong>: Claiming "it can't learn without HER" from a single seed: over 10 seeds, the success rate without HER ranges from 0 to 98%, so what HER buys is reliability. Announcing that "learning has paid off" after comparing only the number of calls: once the quality gap is converted and included, an approximate policy may never pay off. When a specification is outside the training range, the student is worse than rollout; nondimensionalize the inputs first, and check at deployment whether the specification is within the training range.</li>
+<li><strong>Chapter 4</strong>: Writing a constraint that "every design must satisfy" as a constraint on the expectation. With a volume limit of 26.5, the optimal policy of the constrained MDP lets 75% of the designs exceed the limit while the average meets it exactly. When a trained stochastic policy is executed greedily, the volume becomes 27, which also exceeds the limit.</li>
+<li><strong>Chapter 5</strong>: Using "an untuned rule, run once" as the opponent. On the 3×2 grid, sampling 64 completely random removal orders and taking the best is only 0.4% from the exact optimum. On the 4×4 and 5×3 grids, with 16 samples each, the gap is 24.5% for the untuned rule, 13.3% for the tuned rule and 9.5% for the network (5 training seeds): more than half of the improvement comes from tuning, and the network is only about 4 percentage points better than the tuned rule. The opponent also needs a large enough budget: with 1,024 samples per problem, the tuned rule is no worse than integer programming with 1,000 search nodes on any of the 12 problems, and the latter uses 3.5% more on average. This is the result of a big-M formulation with default solver settings, not the limit of what integer programming can do.</li>
+<li><strong>Chapter 6</strong>: Drawing conclusions before the opponent is tuned. Just loosening the stopping tolerance of L-BFGS-B from its default made the multi-start result almost twice as good for the same number of evaluations. JAX uses single precision by default; with many beam elements the error reaches several percent, and nothing raises an error. Enable x64 first.</li>
+<li><strong>Chapter 7</strong>: Treating repeated requests as simulations. For the same expert-iteration policy, the break-even point against dynamic programming is 77 beams counted in model calls and 882 counted in distinct simulations. <strong>Changing the way of counting but letting only one side adapt</strong> is a pitfall of the same kind: when PPO gets a new beam in every episode, it needs 25,850 beams to pay off in distinct simulations; when it draws from a fixed set of 500 training beams, the quality hardly changes and it needs only 498. Also ask first what the classical method already shares: this family of beams is linear and statically determinate, so with superposition over load cases, dynamic programming needs no new simulation at all for a new beam, and there is no break-even point (the Extra in Section 7.7). Another pitfall is to draw a conclusion from a single training budget. The same PPO is 1.6% worse than a 16-sample rollout at about 400,000 calls, and from about 800,000 calls on no gap can be seen; against a 128-sample rollout, PPO with 2.5 million calls is still 1.2% behind. Plot curves over both the training budget and the number of samples of the planner, and compare after they level off. Finally, when the rollouts are noisy, adding a rollout with few samples to a very good student makes it worse.</li>
+<li><strong>Chapter 8</strong>: Learning from "the projects with the best results in the past" takes luck for skill. When the environment is random, a higher target gives a worse actual result, and more data doesn't help. Compare expectations, not the best individual cases.</li>
+</ul>
+<h2 id="Finding-a-chapter-by-the-problem-at-hand">Finding a chapter by the problem at hand<a class="anchor-link" href="#Finding-a-chapter-by-the-problem-at-hand">¶</a></h2><table>
+<thead>
+<tr>
+<th>Problem at hand</th>
+<th>Read first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A rollout planner (try the remaining steps to the end before deciding, Basics 2.6) is too slow, and you want a network instead</td>
+<td>Chapter 2 (distillation, DAgger, expert iteration), then the break-even point in Chapter 3</td>
+</tr>
+<tr>
+<td>One policy has to cover a family of design specifications</td>
+<td>Chapter 3 (conditional policies, nondimensionalization, domain randomization)</td>
+</tr>
+<tr>
+<td>You have to trade mass against stiffness, or cost against performance, and want to see the whole front (all designs where you can't improve one without losing on the other)</td>
+<td>Section 3.9 (multi-objective design)</td>
+</tr>
+<tr>
+<td>The accurate (high-fidelity) simulation is expensive, and you also have a cheap simplified (low-fidelity) model</td>
+<td>Chapter 1 (multi-fidelity, model exploitation)</td>
+</tr>
+<tr>
+<td>Stress, displacement or fatigue constraints that you can only check after the simulation; or the simulation can fail</td>
+<td>Chapter 4: start with the table of constraint levels in Section 4.1; for constraints known only afterwards see Section 4.10, for failed simulations Section 4.8</td>
+</tr>
+<tr>
+<td>You want to generate designs with a generative model such as a diffusion model</td>
+<td>The Extra in Section 8.10 (how diffusion models, neural operators and reinforcement learning share the work)</td>
+</tr>
+<tr>
+<td>You are about to use the policy on real hardware</td>
+<td>The checklist in Section 7.9</td>
+</tr>
+<tr>
+<td>Only continuous geometry parameters, a single specification</td>
+<td>Chapter 6: use a gradient method or Bayesian optimization first</td>
+</tr>
+<tr>
+<td>You have to explain to reviewers why you use (or don't use) reinforcement learning</td>
+<td>The evaluation framework in Chapter 7, plus Basics Chapter 5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="Maintenance">Maintenance<a class="anchor-link" href="#Maintenance">¶</a></h2><p>Changing content or exercises and upgrading dependencies work as in the Basics; see the last sections of the <a href="/teaching/rl4ed/en/basics/00_overview/">Basics overview</a>. To run only one chapter of the Advanced part, include the folder in the filter, for example <code>tools/run_all.py --root notebooks_en -k advanced/03_</code>; with only <code>03_</code>, Basics Chapter 3 would run as well.</p>
+</div>
+</div>
+</div>
+</div><nav class="rl-pager"><a class="rl-pager__prev" href="/teaching/rl4ed/en/basics/05_evaluation_practice/"><small>Previous</small>Chapter 5: Evaluation and a Full Project</a><a class="rl-pager__next" href="/teaching/rl4ed/en/advanced/01_learned_models/"><small>Next</small>Chapter 1: Learning a Model to Replace Simulation</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

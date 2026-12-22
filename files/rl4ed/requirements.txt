@@ -1,0 +1,18 @@
+# 《工程设计中的强化学习》运行环境（Python 3.12，CPU）
+# 安装：.venv/bin/pip install -r requirements.txt
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+gymnasium==1.4.0
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0
+# 基础第 3 章起
+torch==2.16.0
+scikit-learn==1.10.0
+# 基础第 5 章起
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2
+# 进阶第 6 章
+jax==0.12.1
+cma==4.6.0

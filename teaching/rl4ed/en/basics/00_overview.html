@@ -1,0 +1,766 @@
+---
+layout: single
+title: "Basics · Overview"
+permalink: /teaching/rl4ed/en/basics/00_overview/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: en
+rl4ed_alt: /teaching/rl4ed/zh/basics/00_overview/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "en", alt: "/teaching/rl4ed/zh/basics/00_overview/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← Tutorial contents</a><span class="rl-bar__part">Basics</span><span class="rl-bar__actions"><a class="rl-btn rl-btn--colab" href="https://colab.research.google.com/github/jiyess/jiyess.github.io/blob/master/files/rl4ed/en/basics/00_overview.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="rl-btn" href="/files/rl4ed/en/basics/00_overview.ipynb" download>Download .ipynb</a></span></nav><p class="rl-note">Folders such as <code>starter/</code>, <code>tools/</code> and <code>docs/</code> mentioned on this page are in the course repository, which is not public at the moment. You don't need them to read the text, run the code or do the exercises.</p><div class="rl-nb"><div class="cell border-box-sizing text_cell rendered" id="cell-id=1bbaaac2"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>These notes are about <strong>how to use reinforcement learning in engineering design</strong>, and structural design in particular. They are written for graduate students and engineers who want to find out whether reinforcement learning can help with their own design problem. You don't need to know any reinforcement learning (see "Prerequisites" below), but we assume that you have a model or a simulation at hand, and existing optimization methods to compare with. We start from Markov decision processes and dynamic programming, go through the core algorithms (Q-learning, DQN, PPO, SAC), and end up at rollout and MPC, fitted Q iteration, learning from a planner, evaluation methods, constraint handling and structural design case studies. The question stays the same throughout: <strong>for this design problem, is learning worth it?</strong></p>
+<p>Each chapter is one notebook. All the code has been run with Python 3.12 / NumPy 2.5 / Gymnasium 1.4 on a CPU, and the outputs are saved in the files, so you can read the results without running anything.</p>
+<p>The tutorial has two parts. The <strong>Basics</strong> (this part, Chapters 0–5) cover the core methods of reinforcement learning, and every chapter starts from a design problem. The <strong>Advanced</strong> part (Chapters 0–8, see the <a href="/teaching/rl4ed/en/advanced/00_overview/">Advanced overview</a>) covers the methods that make learning actually pay off in engineering design.</p>
+<p><strong>What is special about these notes</strong></p>
+<ul>
+<li><strong>The order follows the design problem, not the families of algorithms.</strong> First we ask "is this a decision problem at all?", then "with a model available, what is the strongest classical method?", and only then do we turn to model-free reinforcement learning.</li>
+<li><strong>The same design examples run through the whole tutorial</strong>: a stepped cantilever beam (Basics), then trusses and component layout (Advanced). The main examples are small enough to solve exactly, so we can compute directly how far a learned method is from the optimum. The few larger examples (trusses on large grids, component placement) are compared with the best known solution.</li>
+<li><strong>We always compare with the strongest classical method</strong>, and we count the computational cost properly.</li>
+<li><strong>The code uses the interfaces recommended today</strong>: Gymnasium (not gym, which is no longer maintained) and separate random number generators (not a global seed). Outdated usage that you will meet in older code, and mistakes that are widely copied, are shown side by side with the right way, marked <code># ❌</code> and <code># ✅</code>.</li>
+</ul>
+<p><strong>How to use the notes</strong></p>
+<ol>
+<li>Open a notebook in VS Code or Jupyter and choose the "Python (RL4ED)" kernel, which is the <code>rl4ed</code> kernel in the <code>.venv</code> of the course folder.</li>
+<li>Every chapter has the same order: explanation → code → 🔍 Extra → exercises → quiz (answers folded) → chapter summary and cheat sheet → common mistakes and what this chapter does → references → appendix with the reference solutions.</li>
+<li>Exercises: on a first pass, the ones listed after "📌 Do these on a first pass" at the start of the exercises are enough. Do the others if you have time. Write your code in the "✍️ Your answer" cell below the exercise, then run the "🧪 Self-check" right after it. ✅ means you passed; ⏳ means that a name the exercise asks for isn't defined yet; any other error tells you what is wrong. The self-check uses a new set of inputs and doesn't give away the answer. The reference solutions are all in the appendix at the end of each chapter.</li>
+</ol>
+<p><strong>Conventions</strong></p>
+<ul>
+<li>Outdated interfaces are in cells marked <code># ❌ Old way</code>, and approaches that go wrong are in cells marked <code># ❌ Problematic</code>. Both are followed directly by a <code># ✅ Recommended</code> cell.</li>
+<li>A "🔍 Extra" marked 🟢 <strong>Must read</strong> belongs to the main line. One marked ⚪ <strong>Optional</strong> can be skipped on a first pass.</li>
+<li>Every important conclusion comes with an <code>assert</code>. If the notebook runs without an error, those conclusions still hold in your environment.</li>
+<li>"Common mistakes and what this chapter does", at the end of each chapter, collects the mistakes mentioned in that chapter in one table: the common practice, what is wrong with it, what we do instead, and in which section.</li>
+<li>Text inside the plots uses only fonts that ship with Matplotlib, so nothing is missing on Colab or on the web page.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=a2eb3d19"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Prerequisites">Prerequisites<a class="anchor-link" href="#Prerequisites">¶</a></h2><p>You don't need to have studied reinforcement learning. You will use the things below; for each one we say how much is enough:</p>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>How much is enough</th>
+<th>If you are not there yet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python and NumPy</td>
+<td>You can write functions and classes, and you know array shapes, broadcasting and slicing</td>
+<td>The beginner's guide on the NumPy website (<em>NumPy: the absolute basics for beginners</em>), about half a day</td>
+</tr>
+<tr>
+<td>Linear algebra and calculus</td>
+<td>Solving linear systems, eigenvalues, partial derivatives, the chain rule</td>
+<td>Any undergraduate textbook; Basics 1.2 already uses a linear system</td>
+</tr>
+<tr>
+<td>Probability</td>
+<td>Expectation, variance, conditional probability, the normal distribution</td>
+<td>Basics 1.4 and 1.6 explain these as we use them; if conditional expectation is new to you, review that first</td>
+</tr>
+<tr>
+<td>Beams and basic finite elements</td>
+<td>You know what bending moment, second moment of area and compliance are, and that the finite element method solves $Ku=f$</td>
+<td>The Basics only use a cantilever beam, and all formulas are given. If your background is computer science, read Advanced 5.2 (assembling a stiffness matrix from scratch) and Advanced 6.2 (the adjoint method) before the parts on trusses and continua</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td><strong>Not required</strong></td>
+<td>There is a minimal introduction before the DQN in Basics 3.6: tensors, automatic differentiation and a training loop</td>
+</tr>
+<tr>
+<td>JAX</td>
+<td><strong>Not required</strong></td>
+<td>Advanced 6.1 has a minimal introduction</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A quick self-test</strong>: if you can explain why the result of <code>R + gamma * P @ V</code> (with <code>P</code> of shape <code>(S, A, S)</code> and <code>V</code> of shape <code>(S,)</code>) has shape <code>(S, A)</code>, and you can draw by hand the bending moment diagram of a cantilever beam with a load at its tip, you are ready to start.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=e0903e6d"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Chapters">Chapters<a class="anchor-link" href="#Chapters">¶</a></h2><h3 id="Basics:-reinforcement-learning-from-the-designer's-point-of-view">Basics: reinforcement learning from the designer's point of view<a class="anchor-link" href="#Basics:-reinforcement-learning-from-the-designer's-point-of-view">¶</a></h3><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Notebook</th>
+<th>Core content</th>
+<th>Design perspective</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="/teaching/rl4ed/en/basics/01_design_as_decisions/">01_design_as_decisions</a></td>
+<td>MRPs, MDPs, value functions, optimal values and the Bellman optimality equation, Monte Carlo, visitation distribution and occupancy measure, bandits (ε-greedy, UCB, Thompson sampling), POMDPs</td>
+<td>Three templates; state design and sufficient statistics; splitting up the reward, and action masks; γ and the decision order change the optimal design; simple regret</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/rl4ed/en/basics/02_planning/">02_planning</a></td>
+<td>Policy iteration, value iteration, rollout, MCTS, MPC + CEM</td>
+<td>Planning is the baseline that a learned method has to beat, and later on it is the teacher; state compression lets dynamic programming solve a 12-segment beam exactly; design rules as base policies, the cost-improvement property and when it fails; three ways to count simulations</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/rl4ed/en/basics/03_value_learning/">03_value_learning</a></td>
+<td>Monte Carlo and temporal differences, SARSA, Q-learning, multi-step methods, DQN, Double DQN, fitted Q iteration; a minimal introduction to PyTorch</td>
+<td>Q-learning with a mask solves the 12-segment beam exactly; if the penalty is too small, the agent learns to violate the constraint on purpose; overestimation is the same thing as exploiting a surrogate model; learning designs from fixed data</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/rl4ed/en/basics/04_policy_optimization/">04_policy_optimization</a></td>
+<td>The policy gradient theorem, REINFORCE with a baseline, GAE, the idea of TRPO, PPO from scratch, the idea of DDPG, SAC from scratch, hybrid actions</td>
+<td>PPO with a mask designs the 12-segment beam, and we compare its ledger with planning; which implementation details really matter; a fair comparison with CEM, differential evolution and L-BFGS on one-step designs; hybrid decisions with a number of segments and a shape</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/rl4ed/en/basics/05_evaluation_practice/">05_evaluation_practice</a></td>
+<td>Several seeds, paired bootstrap, IQM, fair tuning, ledger and break-even point, unit tests for environments, from handwritten code to SB3</td>
+<td>Capstone project: a 12-segment beam with two load cases and a stress constraint, from rules and dynamic programming to MaskablePPO; for a single instance, learning is not worth it</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Advanced:-making-learning-pay-off-in-engineering-design">Advanced: making learning pay off in engineering design<a class="anchor-link" href="#Advanced:-making-learning-pay-off-in-engineering-design">¶</a></h3><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Content</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><a href="/teaching/rl4ed/en/advanced/00_overview/">00_overview</a>: chapters, suggested order, environment check, some common ways to write things wrong, the pitfalls of each chapter, finding a chapter by problem</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="/teaching/rl4ed/en/advanced/01_learned_models/">01_learned_models</a>: Dyna-Q, PETS and two kinds of uncertainty, model exploitation, MBPO, multi-fidelity (calibration, residuals, learning from scratch)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/">02_learning_from_teachers</a>: behavior cloning and compounding error, DAgger, distilling a rollout, expert iteration, offline RL and CQL</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/teaching/rl4ed/en/advanced/03_amortized_design/">03_amortized_design</a>: conditional policies, HER, amortization with continuous variables, nondimensionalization, domain randomization, break-even point and warm starts, multi-objective design and Pareto fronts</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="/teaching/rl4ed/en/advanced/04_constraints/">04_constraints</a>: four levels of constraints, the best penalty and dual variables, constrained MDPs, PI-Lagrangian PPO, chance constraints and CVaR, safety layers, handling failed simulations, constraints you only know after the simulation (augmented Lagrangian, constrained Bayesian optimization)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="/teaching/rl4ed/en/advanced/05_structural_design/">05_structural_design</a>: truss topology (plastic layout, integer programming, a bar-removal MDP, graph neural network policies, generalization and paying off, tree search) and plane component placement (small-scale PPO), compared with integer programming, genetic algorithms, CMA-ES and SIMP</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="/teaching/rl4ed/en/advanced/06_classical_optimization/">06_classical_optimization</a>: the adjoint method and automatic differentiation (JAX), SLSQP, OC and MMA, SIMP, several load cases and stress constraints, Bayesian optimization, training a policy through a differentiable simulation, a decision table from problem features to methods</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="/teaching/rl4ed/en/advanced/07_capstone/">07_capstone</a>: capstone project. Planning, PPO, DAgger, expert iteration and fitted Q compared on three problems (segment-by-segment placement, a family of beams, frames); budget curves, ledger and break-even points, robustness, a decision procedure</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="/teaching/rl4ed/en/advanced/08_multi_agent/">08_multi_agent</a> (optional): when you need several decision makers, IPPO and centralized training, difference rewards, adversarial loads, Decision Transformer, where large language models and diffusion models fit in</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>The suggested order is 2 → 3 → 1 → 4 → 5 → 6 → 7, with Chapter 8 optional; the <a href="/teaching/rl4ed/en/advanced/00_overview/">Advanced overview</a> explains why. Read Advanced 6.1–6.3 (JAX, three ways to get gradients, SIMP) before Advanced Chapter 5, because Section 5.9 there uses SIMP directly. If you have a background in structural optimization, you can even start with these three sections: they are the most familiar ground, and the strongest competitor later on. If you are short of time, follow the <a href="/teaching/rl4ed/en/core-path/">Core learning path</a> and read only the parts marked 🟢 Must read. To find where a concept or an interface is explained, use the <a href="/teaching/rl4ed/en/keyword-index/">Keyword index</a>.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7e6b3315"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Environment-check">Environment check<a class="anchor-link" href="#Environment-check">¶</a></h2><p>Run the cell below to confirm that the kernel uses the versions in <code>.venv</code>.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1dc4ff79">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python    :"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy     :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SciPy     :"</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Matplotlib:"</span><span class="p">,</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gymnasium :"</span><span class="p">,</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PyTorch   :"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v1"</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">truncated</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CartPole-v1 observation:"</span><span class="p">,</span> <span class="n">obs</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">" reward:"</span><span class="p">,</span> <span class="n">reward</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"1."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Python    : 3.12.11
+NumPy     : 2.5.4
+SciPy     : 1.18.1
+Matplotlib: 3.11.2
+Gymnasium : 1.4.0
+PyTorch   : 2.16.0
+CartPole-v1 observation: [ 0.013 -0.217 -0.047  0.23 ]  reward: 1.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=b2206ada"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Three-threads-that-run-through-everything">Three threads that run through everything<a class="anchor-link" href="#Three-threads-that-run-through-everything">¶</a></h2><p>From Chapter 1 on, every experiment states the three items below. Basics Chapter 5 turns them into a system.</p>
+<ol>
+<li><strong>Baseline</strong>: what is the strongest classical method for the same problem? Compare with that, not only with a random policy.</li>
+<li><strong>Ledger</strong>: how many simulations and how much time go into offline training, and how many into solving each new design online? Say which way of counting you use (see "Symbols and conventions" below); the default is <strong>distinct simulations</strong>. Training only pays off when the number of designs $N$ reaches the break-even point $N^\star=\lceil C_{\text{offline}}/(C_{\text{classical}}-C_{\text{policy}})\rceil$; if the denominator is not positive, there is no break-even point. Three rules hold throughout: $N^\star$ is rounded up, so it means "the smallest number of designs for which learning costs no more in total than the classical method"; the policy's cost per design includes one verification run before delivery; and when the two sides reach different design quality, the quality gap is converted into simulations at the rate λ and added to the policy's cost. One more point is easy to miss: <strong>what the classical method already shares between designs</strong> (superposing load cases, caching) determines its cost per design. See the Extra in Advanced 7.7.</li>
+<li><strong>Fairness</strong>: do both sides use the same random numbers, comparable tuning budgets, several random seeds and paired confidence intervals?</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=fcd23ceb"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Symbols-and-conventions">Symbols and conventions<a class="anchor-link" href="#Symbols-and-conventions">¶</a></h2><p>Reinforcement learning and structural optimization use many of the same symbols for different things, and textbooks don't agree among themselves either. The whole tutorial follows the table below. Glance at it on a first pass, and come back when you are unsure.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning here</th>
+<th>What it is easily confused with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$R_t$, $r_t$</td>
+<td>The reward for the action taken at time $t$; $G_t=R_t+\gamma R_{t+1}+\cdots$</td>
+<td>Sutton &amp; Barto write the same reward as $R_{t+1}$ and the return as $G_t=R_{t+1}+\gamma R_{t+2}+\cdots$. When you read both, the index differs by 1</td>
+</tr>
+<tr>
+<td>$V^\pi,Q^\pi$; $V^\star,Q^\star$</td>
+<td>The values of policy $\pi$; the optimal values</td>
+<td>A star always means optimal</td>
+</tr>
+<tr>
+<td>$\nu^\pi(s)$</td>
+<td>State visitation distribution (discounted, normalized); $\nu_0$ is the initial state distribution, called <code>mu0</code> in the code</td>
+<td>Some books write $\mu$ or $d^\pi$</td>
+</tr>
+<tr>
+<td>$\rho^\pi(s,a)$</td>
+<td>Occupancy measure, $\rho^\pi(s,a)=\nu^\pi(s)\,\pi(a\mid s)$</td>
+<td>$\rho$ is used only for this</td>
+</tr>
+<tr>
+<td>$\mu$, $\mu_\theta(s)$</td>
+<td>A mean (Gaussian policy, bandit arm); the output of a deterministic policy</td>
+<td>It never means the state visitation distribution</td>
+</tr>
+<tr>
+<td>$\mathrm{ratio}_t$</td>
+<td>In PPO, the probability ratio of the new and old policy, $\pi_\theta(a_t\mid s_t)/\pi_{\text{old}}(a_t\mid s_t)$</td>
+<td>Papers often write $r_t(\theta)$, the same letter as the reward</td>
+</tr>
+<tr>
+<td>$J(\pi)$, $J(\theta)$</td>
+<td>The expected return of a policy, <strong>larger is better</strong></td>
+<td>Opposite direction to the next row; return = −cost</td>
+</tr>
+<tr>
+<td>$J(\mathbf h)$, $J^\star$</td>
+<td>The cost of a design, the optimal cost, <strong>smaller is better</strong></td>
+<td>If the argument is a design, it's a cost; if it's a policy or its parameters, it's a return</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>Step size (learning rate); the entropy coefficient in SAC; the <strong>confidence level</strong> in CVaR</td>
+<td>$\mathrm{CVaR}_{0.99}$ is the average of the worst 1%. When we mean "the worst fraction" we write $q=1-\alpha$</td>
+</tr>
+<tr>
+<td>$\kappa$</td>
+<td>The penalty coefficient in the augmented Lagrangian method</td>
+<td>Many textbooks write $\rho$ or $\mu$</td>
+</tr>
+<tr>
+<td>$\lambda$</td>
+<td>No fixed meaning: welding cost (the beam in the Basics), the parameter of GAE, a Lagrange multiplier, the conversion rate for a quality gap (always this one when computing a break-even point)</td>
+<td>It is redefined every time it's used; go by the definition given there</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three ways to count simulations</strong> (defined in Basics 2.5, with a complete example in 2.9)</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it counts</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model calls</td>
+<td>Transition requests that the algorithm makes to the model, repeats included</td>
+<td>To measure how often the algorithm itself has to ask</td>
+</tr>
+<tr>
+<td>Distinct simulations</td>
+<td>Simulation runs with different inputs; once an input has been computed, the result is stored and looked up</td>
+<td>To convert into time and to compute break-even points</td>
+</tr>
+<tr>
+<td>Full solves</td>
+<td>One complete design counts as one</td>
+<td>Structures that can't be split into segments: statically indeterminate structures, continua</td>
+</tr>
+</tbody>
+</table>
+<p>The difference can be large. For the 12-segment cantilever beam, dynamic programming makes 4,260 model calls but only 60 distinct simulations. Before you read any ledger table, check which of these it counts.</p>
+<p><strong>Two terms that are easily confused</strong></p>
+<ul>
+<li><strong>Off-policy</strong> and <strong>on-policy</strong>: whether the data used for learning was generated by the policy being learned. Off-policy methods can reuse old data, but they may still collect new data while they learn. The name sounds a little like "offline" below, but it means something else.</li>
+<li><strong>Offline</strong>: the data is fixed in advance, and <strong>no new data can be collected</strong> during learning. Offline RL is always off-policy, but not the other way round: DQN is off-policy but not offline. "Offline cost" means the one-off training cost paid before deployment, and "online cost" means what each new design costs afterwards.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=a4ec1ce2"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Choosing-a-method:-from-problem-features-to-chapters">Choosing a method: from problem features to chapters<a class="anchor-link" href="#Choosing-a-method:-from-problem-features-to-chapters">¶</a></h2><blockquote>
+<p>⚪ <strong>Skip on a first pass</strong>: many words in this table haven't been explained yet, so it's normal if you can't follow it. Come back after the matching chapters, and it becomes a useful index.</p>
+</blockquote>
+<p>This table is also the skeleton of the whole tutorial. Notice that model-free reinforcement learning comes last. In engineering design it is usually the last choice, but it is the basis for understanding the other methods.</p>
+<table>
+<thead>
+<tr>
+<th>Problem features</th>
+<th>Consider first</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All parameters are given at once, only one specification to solve</td>
+<td>Classical optimization: Bayesian optimization, genetic algorithms, gradient methods. No reinforcement learning needed</td>
+<td>Basics 1, Advanced 6</td>
+</tr>
+<tr>
+<td>All parameters are given at once, many specifications to solve</td>
+<td>Contextual bandits; an amortized policy</td>
+<td>Basics 1, Advanced 3</td>
+</tr>
+<tr>
+<td>Sequential decisions, with a cheap and accurate model</td>
+<td>Planning: dynamic programming, rollout, MCTS, MPC</td>
+<td>Basics 2</td>
+</tr>
+<tr>
+<td>Same as above, but answers must come fast online, or there are many instances to solve</td>
+<td>Learning from a planner: behavior cloning → DAgger → expert iteration</td>
+<td>Advanced 2, 3</td>
+</tr>
+<tr>
+<td>Sequential decisions, expensive simulation, with historical data or an existing optimizer</td>
+<td>Offline RL, imitation learning</td>
+<td>Advanced 2</td>
+</tr>
+<tr>
+<td>Sequential decisions, expensive simulation, no data</td>
+<td>Learning a model: Dyna, PETS, MBPO, multi-fidelity</td>
+<td>Advanced 1</td>
+</tr>
+<tr>
+<td>None of the above works</td>
+<td>Model-free reinforcement learning: DQN, PPO, SAC (needs the most samples)</td>
+<td>Basics 3, 4</td>
+</tr>
+<tr>
+<td>Hard constraints, or infeasible designs make the simulation fail</td>
+<td>Action masks, constrained MDPs</td>
+<td>Basics 1, Advanced 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=55378e08"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Reading-older-code:-old-usage-→-current-usage">Reading older code: old usage → current usage<a class="anchor-link" href="#Reading-older-code:-old-usage-→-current-usage">¶</a></h2><blockquote>
+<p>⚪ <strong>Skip on a first pass</strong>: come back after the chapter in the "Ch." column, or look here when code you copied from an old source raises an error. The next code cell only verifies the rows about interfaces; you can simply run it.</p>
+</blockquote>
+<p>Much of the reinforcement learning code online, and many examples in books, still use old versions of gym (before 0.26) and NumPy's global random number interface. If you copy them, some raise an error right away, and some run but give wrong results. The table below is for Gymnasium 1.4 and NumPy 2.5. Each row lists the old usage, what happens now (that is, why you should change it), the current usage, and the chapter that explains it. In the first rows the interface has changed. From "Storing the old <code>done</code> in the replay buffer" on, the interface is the same, but the common way of writing it is easy to get wrong or not good enough.</p>
+<table>
+<thead>
+<tr>
+<th>Old or common usage</th>
+<th>What happens now</th>
+<th>Current usage</th>
+<th>Ch.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import gym</code></td>
+<td>gym is no longer maintained</td>
+<td><code>import gymnasium as gym</code></td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>obs = env.reset()</code></td>
+<td>Returns a tuple <code>(obs, info)</code></td>
+<td><code>obs, info = env.reset(seed=...)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>obs, r, done, info = env.step(a)</code></td>
+<td><code>ValueError: too many values to unpack</code></td>
+<td><code>obs, r, terminated, truncated, info = env.step(a)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>env.seed(0)</code></td>
+<td><code>AttributeError</code></td>
+<td><code>env.reset(seed=0)</code>; for the action space, <code>env.action_space.seed(0)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>gym.make("Pendulum-v0")</code>, <code>"FrozenLake-v0"</code>, <code>"CliffWalking-v0"</code></td>
+<td><code>DeprecatedEnv</code></td>
+<td>Use <code>-v1</code></td>
+<td>2–4</td>
+</tr>
+<tr>
+<td><code>gym.make("CartPole-v0")</code></td>
+<td>Still works, but an episode has at most 200 steps</td>
+<td><code>CartPole-v1</code> (at most 500 steps); mind the different limits when you compare results</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td><code>np.random.seed(0)</code> + <code>np.random.rand()</code></td>
+<td>Works, but all code shares one state, so unrelated code can change your results</td>
+<td><code>rng = np.random.default_rng(0)</code>, <code>rng.random()</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>torch.tensor([ndarray, ...])</code></td>
+<td>Works, but warns "extremely slow"</td>
+<td>Allocate an array first and use <code>torch.from_numpy</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Storing the old <code>done</code> in the replay buffer</td>
+<td>A time limit is treated as termination, and values are systematically underestimated</td>
+<td>Store only <code>terminated</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>The tanh correction <code>1 - tanh(action)**2</code> for continuous policies (when <code>action</code> has already been through tanh)</td>
+<td>Applies tanh twice; the entropy is wrong and actions stick to the bounds</td>
+<td><code>1 - action**2</code>; computing it as <code>2*(ln2 - u - softplus(-2u))</code> is more stable</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Target entropy of −1 in discrete SAC</td>
+<td>The entropy of a discrete distribution is never negative, so the target can't be reached</td>
+<td>Use a fraction of $\ln\lvert A\rvert$</td>
+<td>4</td>
+</tr>
+<tr>
+<td>SB3 <code>model.predict(obs)</code></td>
+<td>Includes exploration noise, so the score is underestimated</td>
+<td><code>model.predict(obs, deterministic=True)</code>; MaskablePPO also needs <code>action_masks</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Returning <code>truncated=True</code> when the design is finished</td>
+<td>The next state is still bootstrapped, so the values are wrong</td>
+<td>Return <code>terminated=True</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>np.linalg.inv(A) @ b</code></td>
+<td>Works, but slower and less stable</td>
+<td><code>np.linalg.solve(A, b)</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=264e1e46">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v1"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">)</span>                       <span class="c1"># reset returns (obs, info)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="o">==</span> <span class="mi">5</span>                                      <span class="c1"># step returns five values</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">)</span>                                   <span class="c1"># env.seed has been removed</span>
+
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>                               <span class="c1"># we use old version numbers on purpose, so hide the warnings</span>
+    <span class="k">for</span> <span class="n">old</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Pendulum-v0"</span><span class="p">,</span> <span class="s2">"FrozenLake-v0"</span><span class="p">,</span> <span class="s2">"CliffWalking-v0"</span><span class="p">]:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">old</span><span class="si">}</span><span class="s2"> can still be created"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">gym</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">DeprecatedEnv</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">assert</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v0"</span><span class="p">)</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">max_episode_steps</span> <span class="o">==</span> <span class="mi">200</span>
+<span class="k">assert</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"CartPole-v1"</span><span class="p">)</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">max_episode_steps</span> <span class="o">==</span> <span class="mi">500</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Assertions passed: the rows about the Gymnasium interface all hold"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Assertions passed: the rows about the Gymnasium interface all hold
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0bf18c58"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="The-pitfalls-of-each-chapter">The pitfalls of each chapter<a class="anchor-link" href="#The-pitfalls-of-each-chapter">¶</a></h2><blockquote>
+<p>⚪ <strong>Skip on a first pass</strong>: after each chapter, come back and read its entry to check whether you really understood it.</p>
+</blockquote>
+<ul>
+<li><strong>Chapter 1</strong>: When you split the overall objective into a reward for each step, γ &lt; 1 can change the optimal design, and the effect also depends on the decision order. Use γ = 1, or check whether the optimal solution has changed. When you estimate the occupancy measure from samples, divide by the total number of trajectories. If you divide only by the number of trajectories that haven't ended yet, you get a conditional probability, and the result is about 20% too high. A ranking of algorithms based on a single run is not reliable. In design we care about simple regret, not cumulative regret.</li>
+<li><strong>Chapter 2</strong>: In value iteration, a change smaller than θ doesn't mean an error smaller than θ; the error can be up to $\gamma/(1-\gamma)$ times larger. If you forget the termination flags when you build arrays from a transition table, nothing raises an error, but all the results are wrong. The cost-improvement property of rollout only holds for exact expectations; with too few samples, rollout can be worse than its base policy. Use common random numbers when you compare actions. The exploration constant of UCT has to match the scale of the returns. For the cantilever beam without welding cost, the equal-stress rule is already optimal, so look at the rule before you reach for an algorithm. If you treat repeated model calls as simulations when you work out the time, you overestimate the cost of dynamic programming by a factor of several tens: of its 4,260 calls, only 60 are distinct simulations.</li>
+<li><strong>Chapter 3</strong>: Store only <code>terminated</code> in the replay buffer. If you treat a time limit as termination, values are underestimated by 9%–36%. An n-step method has to handle episodes shorter than n steps; otherwise it never learns from designs that fail quickly. In a deterministic model the step size should be 1; copying the usual 0.1 costs eight times more calls. If the penalty is too small, the agent learns to violate the constraint on purpose. Use a mask whenever you can tell what is feasible, but don't write <code>Q * mask</code> (when Q is negative, that selects an infeasible action). DQN results vary a lot between seeds. Don't report the prediction of $Q$ or of a surrogate model as a result; verify it with a real simulation.</li>
+<li><strong>Chapter 4</strong>: You use an action mask when sampling and forget it in the PPO update. Nothing raises an error, but the probability ratio is different from 1 from the very start. Before you update any parameter, assert that all probability ratios are 1. If the tanh correction in SAC is applied to an action that has already been through tanh (written as <code>1 - tanh(action)**2</code>), the entropy the algorithm believes in is far from the real one, and most actions stick to the bounds. The target entropy of discrete SAC must be positive.</li>
+<li><strong>Chapter 5</strong>: Comparing with the wrong opponent. In the capstone project, Q-learning needs only 2,340 model calls while dynamic programming needs 63,266, which looks like a big win for learning. But real-time dynamic programming needs only 2,132, and it comes with a proof of optimality. Without the repeats the difference is even smaller: 30, 39 and 33 distinct simulations respectively. If you tune and report on the same set of instances, you overestimate the score by a factor of two. Running only <code>check_env</code> doesn't catch mistakes in the mask or in the sum of rewards.</li>
+</ul>
+<h2 id="Suggested-learning-paths">Suggested learning paths<a class="anchor-link" href="#Suggested-learning-paths">¶</a></h2><ol>
+<li><p><strong>The full path</strong>: Basics 1 → 5, then the Advanced part in the order 2 → 3 → 1 → 4 → 5 → 6 → 7. Read Advanced 6.1–6.3 (JAX, three ways to get gradients, SIMP) before Advanced Chapter 5, because Section 5.9 there uses SIMP directly. If you have a background in structural optimization, you can even start with these three sections: they are the most familiar ground, and the strongest competitor later on. On a first pass through Basics Chapter 4 you can stop after Section 4.6, and come back for Sections 4.7–4.8 before you start Advanced Chapter 3.</p>
+<p>The table gives estimated times in hours. "First pass" means the must-read sections plus the required exercises. The numbers come from the length of the text: reading time in proportion to the amount of text (including pauses to follow the hand calculations), about 4 minutes per code cell, plus the times stated for the exercises. They haven't been measured in a real class, so adjust them to your own pace.</p>
+<p>| Chapter | First pass | Everything | | Chapter | First pass | Everything |
+|---|---|---|---|---|---|---|
+| Basics 1 | 9–10 | 12–13 | | Advanced 1 | 7–8 | 10–11 |
+| Basics 2 | 9–10 | 12 | | Advanced 2 | 8–9 | 11–12 |
+| Basics 3 | 10–11 | 13–14 | | Advanced 3 | 11–12 | 14–15 |
+| Basics 4 | 9–10 (up to 4.6) | 15–16 | | Advanced 4 | 10–11 | 14–15 |
+| Basics 5 | 10–11 | 14–15 | | Advanced 5 | 12–13 | 17–18 |
+| | | | | Advanced 6 | 10–11 | 14–15 |
+| | | | | Advanced 7 | 11–12 | 15–16 |
+| | | | | Advanced 8 | 9–10 | 12–13 |</p>
+<p>In total: about <strong>130 hours</strong> for a first pass and about <strong>180 hours</strong> for everything. At 6–8 hours per week, a first pass takes 4 to 5 months. Add 6–10 hours if you have never used PyTorch.</p>
+</li>
+<li><p><strong>The planning-first path</strong>: if you already have a cheap simulation model and just want to use it on your own problem as soon as possible, follow these stages:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Common language</td>
+<td>Basics 1; Basics 2.1–2.5 (dynamic programming)</td>
+</tr>
+<tr>
+<td>1 Planning</td>
+<td>Basics 2.6 (rollout), 2.8 (MPC), 2.9 (ledger)</td>
+</tr>
+<tr>
+<td>2 Learning values from data</td>
+<td>Basics 3.1–3.7; Basics 3.8 (fitted Q iteration); Advanced 2.7 (offline RL, which only needs the DQN from Basics 3)</td>
+</tr>
+<tr>
+<td>3 Policy optimization</td>
+<td>Basics 4.1–4.6</td>
+</tr>
+<tr>
+<td>4 Learning from a planner</td>
+<td>Advanced 2.1–2.6, 2.9; Advanced 3.1, 3.5, 3.7</td>
+</tr>
+<tr>
+<td>5 Models and multi-fidelity</td>
+<td>Advanced 1.1–1.4 (Dyna, ensembles, PETS), 1.7–1.9 (multi-fidelity, ledger); for the MBPO in 1.6, read Basics 4.8 first</td>
+</tr>
+<tr>
+<td>Three questions to answer at every stage</td>
+<td>Basics 5 (the three threads)</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><p><strong>Your own problem</strong>: starter/ in the repository is a minimal skeleton that you can take with you. It has a general-purpose ledger, the common interface from Advanced 7, a minimal PPO with masks, a <code>gym.Env</code> for choosing truss sections, and two complete examples that go from a classical baseline to a break-even point. You can follow it after the Basics, and it's easiest to use after Advanced 7.</p>
+</li>
+<li><p><strong>Companion reading</strong>: "Further reading" at the start of each chapter lists the matching chapters of Sutton &amp; Barto (2nd edition) and related papers. Go there for more complete derivations. If you have read another reinforcement learning textbook and want to know which chapters correspond, see "Sources and acknowledgements" at the end of this page.</p>
+</li>
+</ol>
+<h2 id="Maintenance:-how-to-update-these-notes">Maintenance: how to update these notes<a class="anchor-link" href="#Maintenance:-how-to-update-these-notes">¶</a></h2><p>You don't need this for learning. How to change the content or the exercises, generate the indexes and use the build scripts is described in the maintenance notes (in Chinese). Only two things matter to readers:</p>
+<ul>
+<li><strong>To confirm that the conclusions hold on your computer</strong>: run <code>.venv/bin/python tools/run_all.py --root notebooks_en -k &lt;keyword&gt;</code>. It executes the whole notebook and checks every assert, without changing the file.</li>
+<li><strong>After upgrading a dependency</strong>: run <code>tools/run_all.py</code> first. The asserts that fail are the places where the behavior has changed; then update the text there.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=dae48a61"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Sources-and-acknowledgements">Sources and acknowledgements<a class="anchor-link" href="#Sources-and-acknowledgements">¶</a></h2><p>The reinforcement learning part of these notes was first organized with three sources at hand: <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese) by Weinan Zhang, Jian Shen and Yong Yu, online at <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">hrl.boyuai.com</a>; the reinforcement learning slides by Weinan Zhang at Shanghai Jiao Tong University; and <em>Reinforcement Learning: An Introduction</em>, 2nd edition, by Sutton &amp; Barto. Some of the examples on standard environments (the 6-state MRP and the 5-state MDP, the Bernoulli bandit, cliff walking, frozen lake, CartPole, Pendulum) keep their settings. We thank the authors of these materials.</p>
+<p><strong>You don't need to have read any of them</strong>: every concept and example used here is explained from the beginning. The folders <code>Hands-on-RL/</code>, <code>课件/</code> (slides) and <code>参考书/</code> (books) in the root of the repository keep copies only so that sources can be checked. You don't need them for learning.</p>
+<p>License: the code of <em>Hands-on Reinforcement Learning</em> is released under Apache-2.0. The copyright of its text, of the slides and of the figures belongs to the original authors.</p>
+<p><strong>If you have read these materials</strong>: the table below shows how the chapters correspond. "—" means that there is no matching content.</p>
+<table>
+<thead>
+<tr>
+<th>These notes</th>
+<th><em>Hands-on Reinforcement Learning</em></th>
+<th>Slides</th>
+<th>Sutton &amp; Barto (2nd edition)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basics 1: Design as a Decision Problem</td>
+<td>Chapter 2 (multi-armed bandits), Chapter 3 (Markov decision processes)</td>
+<td>Slides 1 (pp. 10–12, 49–74), Slides 2 (pp. 1–15)</td>
+<td>Chapters 2, 3; §1.1–1.3, §5.1, §17.3</td>
+</tr>
+<tr>
+<td>Basics 2: Plan First When You Have a Model</td>
+<td>Chapter 4 (dynamic programming), Section 16.2 (shooting methods) in Chapter 16</td>
+<td>Slides 2 (pp. 16–29), Slides 5 (pp. 3–10, 43–56)</td>
+<td>Chapter 4; §8.7–8.11</td>
+</tr>
+<tr>
+<td>Basics 3: Learning Values from Samples</td>
+<td>Chapter 5 (temporal differences), Chapter 7 (DQN), Chapter 8 (improvements to DQN)</td>
+<td>Slides 3 (pp. 19–30), Slides 4 (pp. 4–44), Slides 6 (pp. 4–32), Slides 7 (pp. 11–33)</td>
+<td>Chapters 5–7, Chapter 9; §10.1, §11.2–11.3, §16.5</td>
+</tr>
+<tr>
+<td>Basics 4: Optimizing Policies Directly</td>
+<td>Chapters 9–14 (policy gradient, actor-critic, TRPO, PPO, DDPG, SAC)</td>
+<td>Slides 6 (pp. 33–51), Slides 8, Slides 12</td>
+<td>Chapter 13</td>
+</tr>
+<tr>
+<td>Basics 5: Evaluation and a Full Project</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Advanced 1: Learning a Model to Replace Simulation</td>
+<td>Chapter 6 (Dyna-Q), Sections 16.3–16.4 (PETS) in Chapter 16, Chapter 17 (model-based policy optimization)</td>
+<td>Slides 5 (pp. 11–28), Slides 9 (pp. 3–29)</td>
+<td>§8.1–8.3</td>
+</tr>
+<tr>
+<td>Advanced 2: Learning from Data and Teachers</td>
+<td>Chapter 15 (imitation learning), Chapter 18 (offline reinforcement learning)</td>
+<td>Slides 10 (pp. 4–16), Slides 11 (pp. 5–21)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Advanced 3: One Policy for a Family of Designs</td>
+<td>Chapter 19 (goal-conditioned reinforcement learning)</td>
+<td>Slides 13 (pp. 3–8)</td>
+<td>§2.9, §17.1</td>
+</tr>
+<tr>
+<td>Advanced 4: Constraints and Safe Exploration</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Advanced 5: Structural Design Case Studies</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Advanced 6: Where Classical Optimization Wins</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Advanced 7: Capstone: Is Training a Policy Worth It?</td>
+<td>—</td>
+<td>—</td>
+<td>§8.10, §17.3</td>
+</tr>
+<tr>
+<td>Advanced 8: Multi-Agent RL and Decision Models</td>
+<td>Chapter 20 (introduction to multi-agent reinforcement learning), Chapter 21 (more on multi-agent reinforcement learning)</td>
+<td>Slides 14 (pp. 5–38), Slides 15 (pp. 13–23, 48–50)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=28a9341b"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>General books and the environment library. The papers cited in a chapter are listed at the end of that chapter.</p>
+<ul>
+<li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd edition). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" rel="noopener" target="_blank">Online version</a></li>
+<li>Towers, M., et al. (2024). Gymnasium: A Standard Interface for Reinforcement Learning Environments. <a href="https://arxiv.org/abs/2407.17032" rel="noopener" target="_blank">arXiv:2407.17032</a> (accepted by the NeurIPS 2025 Datasets and Benchmarks Track)</li>
+<li>Zhang, W., Shen, J., &amp; Yu, Y. (2022). <em>Hands-on Reinforcement Learning</em> (《动手学强化学习》, in Chinese). Posts &amp; Telecom Press. ISBN 9787115584519. <a href="https://hrl.boyuai.com/" rel="noopener" target="_blank">Online version</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div><nav class="rl-pager"><a class="rl-pager__next" href="/teaching/rl4ed/en/basics/01_design_as_decisions/"><small>Next</small>Chapter 1: Design as a Decision Problem</a></nav>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

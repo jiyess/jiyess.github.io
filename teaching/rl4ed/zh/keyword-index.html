@@ -1,0 +1,596 @@
+---
+layout: single
+title: "关键词索引"
+permalink: /teaching/rl4ed/zh/keyword-index/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: zh
+rl4ed_alt: /teaching/rl4ed/en/keyword-index/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "zh", alt: "/teaching/rl4ed/en/keyword-index/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← 教程目录</a></nav><div class="rl-nb rl-doc">
+<p>每个概念列出相关度最高的小节（标题命中优先），最多 8 处。</p>
+<h3>马尔可夫性与状态设计</h3>
+<p><em>Markov property, state design</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#马尔可夫性">基础 1 › 马尔可夫性</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#状态要包含什么">基础 1 › 状态要包含什么</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.7-看不全的状态：POMDP-与信念">基础 1 › 1.7 看不全的状态：POMDP 与信念</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：动态规划为什么比穷举快这么多">基础 2 › 🔍 补充：动态规划为什么比穷举快这么多</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#训练一次，要设计多少根梁才回本">进阶 2 › 训练一次，要设计多少根梁才回本</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#贝尔曼方程">基础 1 › 贝尔曼方程</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：γ-=-1-时方程还能解吗">基础 1 › 🔍 补充：γ = 1 时方程还能解吗</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#策略">基础 1 › 策略</a></li>
+</ul>
+<h3>贝尔曼方程</h3>
+<p><em>Bellman equation</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#最优价值、最优策略和贝尔曼最优方程">基础 1 › 最优价值、最优策略和贝尔曼最优方程</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#贝尔曼方程">基础 1 › 贝尔曼方程</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：γ-=-1-时方程还能解吗">基础 1 › 🔍 补充：γ = 1 时方程还能解吗</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#两个价值函数：状态价值和动作价值">基础 1 › 两个价值函数：状态价值和动作价值</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#一个大一点的例子：6-个状态的-MRP">基础 1 › 一个大一点的例子：6 个状态的 MRP</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#策略把-MDP-变成-MRP">基础 1 › 策略把 MDP 变成 MRP</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.1-策略评估">基础 2 › 2.1 策略评估</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#多了一个-max，为什么还会收缩">基础 2 › 多了一个 max，为什么还会收缩</a></li>
+</ul>
+<h3>折扣因子 γ 与时域</h3>
+<p><em>discount factor, horizon</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#回报与折扣因子">基础 1 › 回报与折扣因子</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：冰湖上的-γ-和时间限制">基础 2 › 🔍 补充：冰湖上的 γ 和时间限制</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：γ-和决策顺序会改变最优设计">基础 1 › 🔍 补充：γ 和决策顺序会改变最优设计</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：看不全，又不能商量，问题就难得多">进阶 8 › 🔍 补充：看不全，又不能商量，问题就难得多</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#马尔可夫奖励过程">基础 1 › 马尔可夫奖励过程</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#从-MRP-到-MDP">基础 1 › 从 MRP 到 MDP</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.5-把阶梯悬臂梁写成-MDP">基础 1 › 1.5 把阶梯悬臂梁写成 MDP</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#两种办法：等回合结束，还是走一步就学">基础 3 › 两种办法：等回合结束，还是走一步就学</a></li>
+</ul>
+<h3>占用度量</h3>
+<p><em>occupancy measure</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：占用度量为什么对设计重要">基础 1 › 🔍 补充：占用度量为什么对设计重要</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#占用度量">基础 1 › 占用度量</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：没有老师可问、又没有奖励时：GAIL">进阶 2 › 🔍 补充：没有老师可问、又没有奖励时：GAIL</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#占用度量上它是线性规划">进阶 4 › 占用度量上它是线性规划</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.4-蒙特卡洛估计与占用度量">基础 1 › 1.4 蒙特卡洛估计与占用度量</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#单步很像，为什么走远了会错">进阶 2 › 单步很像，为什么走远了会错</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#策略把-MDP-变成-MRP">基础 1 › 策略把 MDP 变成 MRP</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#从轨迹到策略梯度定理">基础 4 › 从轨迹到策略梯度定理</a></li>
+</ul>
+<h3>奖励塑形</h3>
+<p><em>reward shaping</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：哪种奖励塑形不会改变最优解">基础 1 › 🔍 补充：哪种奖励塑形不会改变最优解</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#优势：这个动作比平均水平好多少">基础 4 › 优势：这个动作比平均水平好多少</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：CPO，让每一次更新都接近满足约束">进阶 4 › 🔍 补充：CPO，让每一次更新都接近满足约束</a></li>
+</ul>
+<h3>动作掩码</h3>
+<p><em>action masking</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#掩码要在两个地方用">基础 4 › 掩码要在两个地方用</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.6-自定义环境的检查清单">基础 5 › 5.6 自定义环境的检查清单</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#Gymnasium-接口">基础 1 › Gymnasium 接口</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#把①和②一起放进悬臂梁">进阶 4 › 把①和②一起放进悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：罚分太大，为什么难学">进阶 4 › 🔍 补充：罚分太大，为什么难学</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：不可行的设计怎么处理">基础 3 › 🔍 补充：不可行的设计怎么处理</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.6-用带掩码的-PPO-设计悬臂梁">基础 4 › 4.6 用带掩码的 PPO 设计悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.7-从手写到-SB3">基础 5 › 5.7 从手写到 SB3</a></li>
+</ul>
+<h3>多臂老虎机与简单懊悔</h3>
+<p><em>bandits, simple regret</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：设计关心的是简单懊悔">基础 1 › 🔍 补充：设计关心的是简单懊悔</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#参数式设计就是老虎机">基础 1 › 参数式设计就是老虎机</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#UCT：每个节点是一个老虎机">基础 2 › UCT：每个节点是一个老虎机</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.6-只有一步的决策：多臂老虎机">基础 1 › 1.6 只有一步的决策：多臂老虎机</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：一次运行的排名不能当结论">基础 1 › 🔍 补充：一次运行的排名不能当结论</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#把规格放进策略的输入">进阶 3 › 把规格放进策略的输入</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#三种模板">基础 1 › 三种模板</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#用采样估计价值">基础 1 › 用采样估计价值</a></li>
+</ul>
+<h3>POMDP 与信念</h3>
+<p><em>POMDP, belief</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.7-看不全的状态：POMDP-与信念">基础 1 › 1.7 看不全的状态：POMDP 与信念</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#问题本身在不在">进阶 7 › 问题本身在不在</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.3-摩擦场的信念">进阶 7 › 7.3 摩擦场的信念</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#统一的接口">进阶 7 › 统一的接口</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#从一步推广到很多步">进阶 8 › 从一步推广到很多步</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：看不全，又不能商量，问题就难得多">进阶 8 › 🔍 补充：看不全，又不能商量，问题就难得多</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#从规则到后验样本-rollout">进阶 7 › 从规则到后验样本 rollout</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#8.2-建模：随机博弈与-Dec-POMDP">进阶 8 › 8.2 建模：随机博弈与 Dec-POMDP</a></li>
+</ul>
+<h3>动态规划（策略迭代、价值迭代）</h3>
+<p><em>dynamic programming</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：动态规划为什么比穷举快这么多">基础 2 › 🔍 补充：动态规划为什么比穷举快这么多</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#策略迭代和价值迭代怎么选">基础 2 › 策略迭代和价值迭代怎么选</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#把数代进公式">进阶 3 › 把数代进公式</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#后向递推：从最后一段往回算">基础 2 › 后向递推：从最后一段往回算</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.9-账本：同一个问题，各种规划方法花了多少">基础 2 › 2.9 账本：同一个问题，各种规划方法花了多少</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#训练一次，要设计多少根梁才回本">进阶 2 › 训练一次，要设计多少根梁才回本</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：实时动态规划">基础 2 › 🔍 补充：实时动态规划</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#本章的路线">基础 2 › 本章的路线</a></li>
+</ul>
+<h3>rollout 与代价改进性质</h3>
+<p><em>rollout, cost improvement</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#🔍-补充：学生后面再加一步-rollout，为什么没有变好">进阶 7 › 🔍 补充：学生后面再加一步 rollout，为什么没有变好</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#整根梁上的结果">基础 2 › 整根梁上的结果</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#策略加一步-rollout">进阶 3 › 策略加一步 rollout</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#在梁上手算一步-rollout">基础 2 › 在梁上手算一步 rollout</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.9-账本：同一个问题，各种规划方法花了多少">基础 2 › 2.9 账本：同一个问题，各种规划方法花了多少</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#第二步：经典方法">基础 5 › 第二步：经典方法</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#合起来看：预算曲线">进阶 7 › 合起来看：预算曲线</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：模型有噪声时，代价改进性质会失效">基础 2 › 🔍 补充：模型有噪声时，代价改进性质会失效</a></li>
+</ul>
+<h3>蒙特卡洛树搜索</h3>
+<p><em>Monte Carlo tree search</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#一个可以实测的例子：调参也是学习">基础 5 › 一个可以实测的例子：调参也是学习</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#UCT：每个节点是一个老虎机">基础 2 › UCT：每个节点是一个老虎机</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#🔍-补充：树搜索能不能比多抽样更省求解">进阶 5 › 🔍 补充：树搜索能不能比多抽样更省求解</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#前人的工作">进阶 5 › 前人的工作</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.7-蒙特卡洛树搜索">基础 2 › 2.7 蒙特卡洛树搜索</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.9-账本：同一个问题，各种规划方法花了多少">基础 2 › 2.9 账本：同一个问题，各种规划方法花了多少</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.3-汇总多个任务">基础 5 › 5.3 汇总多个任务</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#种子太少，排名会反过来">基础 5 › 种子太少，排名会反过来</a></li>
+</ul>
+<h3>模型预测控制与 CEM</h3>
+<p><em>MPC, cross-entropy method</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#和第-2-章的-MPC-比账本">基础 4 › 和第 2 章的 MPC 比账本</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.9-一步设计：REINFORCE-与经典优化的公平比较">基础 4 › 4.9 一步设计：REINFORCE 与经典优化的公平比较</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.8-连续动作：MPC-与交叉熵方法">基础 2 › 2.8 连续动作：MPC 与交叉熵方法</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#2.4-老师是-MPC：倒立摆">进阶 2 › 2.4 老师是 MPC：倒立摆</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#交叉熵方法：撒点，挑最好的，重新拟合">基础 2 › 交叉熵方法：撒点，挑最好的，重新拟合</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：DreamerV3、TD-MPC2，什么时候考虑">进阶 1 › 🔍 补充：DreamerV3、TD-MPC2，什么时候考虑</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.4-PETS：在学到的模型里规划">进阶 1 › 1.4 PETS：在学到的模型里规划</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#离散：松弛、取整、修补">进阶 6 › 离散：松弛、取整、修补</a></li>
+</ul>
+<h3>时序差分与 Q-learning</h3>
+<p><em>temporal difference, Q-learning</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#两条更新式，和它们的名字">基础 3 › 两条更新式，和它们的名字</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.2-SARSA-与-Q-learning">基础 3 › 3.2 SARSA 与 Q-learning</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#同一个转移，两种目标">基础 3 › 同一个转移，两种目标</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.9-账本：学习和规划，各花了多少">基础 3 › 3.9 账本：学习和规划，各花了多少</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.1-蒙特卡洛与时序差分">基础 3 › 3.1 蒙特卡洛与时序差分</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#只跑一个种子会看到什么">基础 3 › 只跑一个种子会看到什么</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.4-用-Q-learning-设计悬臂梁">基础 3 › 3.4 用 Q-learning 设计悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#第三步：带掩码的-Q-learning">基础 5 › 第三步：带掩码的 Q-learning</a></li>
+</ul>
+<h3>DQN 与过估计</h3>
+<p><em>DQN, overestimation</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#Double-DQN">基础 3 › Double DQN</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#从-Q-learning-到-DQN">基础 3 › 从 Q-learning 到 DQN</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.7-过估计与-Double-DQN">基础 3 › 3.7 过估计与 Double DQN</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#DQN-解悬臂梁">基础 3 › DQN 解悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.6-DQN">基础 3 › 3.6 DQN</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：过估计就是“优化器钻代理模型的空子”">基础 3 › 🔍 补充：过估计就是“优化器钻代理模型的空子”</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：Dueling-DQN">基础 3 › 🔍 补充：Dueling DQN</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.9-账本：学习和规划，各花了多少">基础 3 › 3.9 账本：学习和规划，各花了多少</a></li>
+</ul>
+<h3>拟合 Q 迭代</h3>
+<p><em>fitted Q iteration</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.8-拟合-Q-迭代：从一批固定的数据里学">基础 3 › 3.8 拟合 Q 迭代：从一批固定的数据里学</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#路线三：拟合-Q-迭代">进阶 7 › 路线三：拟合 Q 迭代</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.6-两个对照问题">进阶 7 › 7.6 两个对照问题</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#先核对：逐节安放有没有重复的仿真">进阶 7 › 先核对：逐节安放有没有重复的仿真</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#给模仿加一个条件">进阶 8 › 给模仿加一个条件</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#两条更新式，和它们的名字">基础 3 › 两条更新式，和它们的名字</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#把一批数据反复回归">基础 3 › 把一批数据反复回归</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#2.7-只有历史数据：离线强化学习">进阶 2 › 2.7 只有历史数据：离线强化学习</a></li>
+</ul>
+<h3>终止与截断</h3>
+<p><em>termination vs truncation</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：terminated-和-truncated-在目标里要分开">基础 3 › 🔍 补充：terminated 和 truncated 在目标里要分开</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#概率比和截断的目标">基础 4 › 概率比和截断的目标</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#Gymnasium-接口">基础 1 › Gymnasium 接口</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.6-自定义环境的检查清单">基础 5 › 5.6 自定义环境的检查清单</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：截断当成终止，后果有多大">基础 4 › 🔍 补充：截断当成终止，后果有多大</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#第三块：训练循环">基础 3 › 第三块：训练循环</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#手写-PPO">基础 4 › 手写 PPO</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#先在标准环境上验证">基础 4 › 先在标准环境上验证</a></li>
+</ul>
+<h3>策略梯度</h3>
+<p><em>policy gradient</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.9-一步设计：REINFORCE-与经典优化的公平比较">基础 4 › 4.9 一步设计：REINFORCE 与经典优化的公平比较</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：换成-REINFORCE-会怎样">进阶 3 › 🔍 补充：换成 REINFORCE 会怎样</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#从轨迹到策略梯度定理">基础 4 › 从轨迹到策略梯度定理</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.2-REINFORCE-与基线">基础 4 › 4.2 REINFORCE 与基线</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.7-确定性策略梯度与-DDPG">基础 4 › 4.7 确定性策略梯度与 DDPG</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.1-策略梯度定理">基础 4 › 4.1 策略梯度定理</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#用策略梯度训练">进阶 8 › 用策略梯度训练</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：和伴随梯度相比，代价有多大">基础 4 › 🔍 补充：和伴随梯度相比，代价有多大</a></li>
+</ul>
+<h3>Actor-Critic 与 GAE</h3>
+<p><em>actor-critic, GAE</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.3-Actor-Critic-与-GAE">基础 4 › 4.3 Actor-Critic 与 GAE</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#优势：这个动作比平均水平好多少">基础 4 › 优势：这个动作比平均水平好多少</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#手写-PPO">基础 4 › 手写 PPO</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#广义优势估计">基础 4 › 广义优势估计</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：截断当成终止，后果有多大">基础 4 › 🔍 补充：截断当成终止，后果有多大</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#估计优势的两个极端">基础 4 › 估计优势的两个极端</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#信赖域">基础 4 › 信赖域</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#训练：同一道题的-16-遍互相比较">进阶 5 › 训练：同一道题的 16 遍互相比较</a></li>
+</ul>
+<h3>PPO 与 TRPO</h3>
+<p><em>PPO, TRPO</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.6-两个对照问题">进阶 7 › 7.6 两个对照问题</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#共享参数的-IPPO">进阶 8 › 共享参数的 IPPO</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#账本">基础 4 › 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#和各种对手比">进阶 5 › 和各种对手比</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#合起来看：预算曲线">进阶 7 › 合起来看：预算曲线</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#先核对：逐节安放有没有重复的仿真">进阶 7 › 先核对：逐节安放有没有重复的仿真</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#手写-PPO">基础 4 › 手写 PPO</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.7-从手写到-SB3">基础 5 › 5.7 从手写到 SB3</a></li>
+</ul>
+<h3>DDPG 与 SAC</h3>
+<p><em>DDPG, SAC</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：离散动作的-SAC，目标熵不能是负的">基础 4 › 🔍 补充：离散动作的 SAC，目标熵不能是负的</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.8-SAC">基础 4 › 4.8 SAC</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#走平面的例子和-DDPG">进阶 3 › 走平面的例子和 DDPG</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#更新比：另一个省样本的办法">进阶 1 › 更新比：另一个省样本的办法</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#最大熵目标">基础 4 › 最大熵目标</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#SAC-用得到的部分">进阶 1 › SAC 用得到的部分</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#三种信息安排">进阶 8 › 三种信息安排</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.7-确定性策略梯度与-DDPG">基础 4 › 4.7 确定性策略梯度与 DDPG</a></li>
+</ul>
+<h3>混合动作空间</h3>
+<p><em>hybrid action space</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.10-混合动作">基础 4 › 4.10 混合动作</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#账本">基础 4 › 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.11-动手实践">基础 4 › 4.11 动手实践</a></li>
+</ul>
+<h3>相同随机数与配对比较</h3>
+<p><em>common random numbers, paired comparison</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#相同随机数（CRN）">基础 5 › 相同随机数（CRN）</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#同样的实例，就要按实例配对">基础 5 › 同样的实例，就要按实例配对</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.2-配对比较">基础 5 › 5.2 配对比较</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#一族梁">基础 5 › 一族梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#本章的协议">进阶 7 › 本章的协议</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#规划的预算能压到多少">基础 2 › 规划的预算能压到多少</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.6-自定义环境的检查清单">基础 5 › 5.6 自定义环境的检查清单</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：高维时变差，有多少是设置不当">进阶 6 › 🔍 补充：高维时变差，有多少是设置不当</a></li>
+</ul>
+<h3>置信区间、自助法与 IQM</h3>
+<p><em>confidence interval, bootstrap, IQM</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#自助法置信区间">基础 5 › 自助法置信区间</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.3-汇总多个任务">基础 5 › 5.3 汇总多个任务</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#🔍-补充：样本很少时，自助法区间偏窄">基础 5 › 🔍 补充：样本很少时，自助法区间偏窄</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#🔍-补充：区间回答的是哪个问题">基础 5 › 🔍 补充：区间回答的是哪个问题</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.2-配对比较">基础 5 › 5.2 配对比较</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：一次运行的排名不能当结论">基础 1 › 🔍 补充：一次运行的排名不能当结论</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#一个可以实测的例子：调参也是学习">基础 5 › 一个可以实测的例子：调参也是学习</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#把数代进公式">进阶 3 › 把数代进公式</a></li>
+</ul>
+<h3>计算账本与摊销平衡点</h3>
+<p><em>compute ledger, break-even</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.5-账本与平衡点">基础 5 › 5.5 账本与平衡点</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#训练一次，要设计多少根梁才回本">进阶 2 › 训练一次，要设计多少根梁才回本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.7-账本与平衡点">进阶 7 › 7.7 账本与平衡点</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#把数代进公式">进阶 3 › 把数代进公式</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#平衡点">基础 5 › 平衡点</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#3.7-摊销平衡点">进阶 3 › 3.7 摊销平衡点</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#账本：多少个设计才回本">进阶 5 › 账本：多少个设计才回本</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#🔍-补充：平衡点的不确定性为什么不对称">基础 5 › 🔍 补充：平衡点的不确定性为什么不对称</a></li>
+</ul>
+<h3>模型调用、不重复仿真、整体求解</h3>
+<p><em>model calls, distinct simulations, full solves</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.6-两个对照问题">进阶 7 › 7.6 两个对照问题</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#结论：在这个问题上，学习值得吗？">基础 5 › 结论：在这个问题上，学习值得吗？</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.9-账本：同一个问题，各种规划方法花了多少">基础 2 › 2.9 账本：同一个问题，各种规划方法花了多少</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#一个可以实测的例子：调参也是学习">基础 5 › 一个可以实测的例子：调参也是学习</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#账本">基础 4 › 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.9-什么时候划算">进阶 7 › 7.9 什么时候划算</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#仿真花了多少：三种数法">基础 2 › 仿真花了多少：三种数法</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：动态规划为什么比穷举快这么多">基础 2 › 🔍 补充：动态规划为什么比穷举快这么多</a></li>
+</ul>
+<h3>缓存粒度与叠加</h3>
+<p><em>cache granularity, superposition of load cases</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#🔍-补充：经典方法已经共享了什么——缓存粒度与叠加">进阶 7 › 🔍 补充：经典方法已经共享了什么——缓存粒度与叠加</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#第二个优势：一次训练，用很多次">进阶 6 › 第二个优势：一次训练，用很多次</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.9-账本：同一个问题，各种规划方法花了多少">基础 2 › 2.9 账本：同一个问题，各种规划方法花了多少</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#一族梁">进阶 2 › 一族梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#这族梁的账怎么数">进阶 3 › 这族梁的账怎么数</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.6-两个对照问题">进阶 7 › 7.6 两个对照问题</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.9-什么时候划算">进阶 7 › 7.9 什么时候划算</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#成本数的是什么">基础 5 › 成本数的是什么</a></li>
+</ul>
+<h3>固定训练池</h3>
+<p><em>fixed pool of training instances</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#全书的平衡点放到一起">进阶 7 › 全书的平衡点放到一起</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#先补一组实验：固定训练梁池">进阶 2 › 先补一组实验：固定训练梁池</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#固定训练梁池">进阶 3 › 固定训练梁池</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#账本">进阶 3 › 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#训练一次，要设计多少根梁才回本">进阶 2 › 训练一次，要设计多少根梁才回本</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#结论：在这个问题上，学习值得吗？">基础 5 › 结论：在这个问题上，学习值得吗？</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#把数代进公式">进阶 3 › 把数代进公式</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：训练时间也要算进去">进阶 3 › 🔍 补充：训练时间也要算进去</a></li>
+</ul>
+<h3>奇异最优解与应力松弛</h3>
+<p><em>singular optima, stress relaxation</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#奇异最优解：两根并联的杆">进阶 6 › 奇异最优解：两根并联的杆</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#🔍-补充：只走可行的路，会不会错过最优解">进阶 5 › 🔍 补充：只走可行的路，会不会错过最优解</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：压杆屈曲，本章没有处理的一条">进阶 6 › 🔍 补充：压杆屈曲，本章没有处理的一条</a></li>
+</ul>
+<h3>压杆屈曲</h3>
+<p><em>member buckling</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：压杆屈曲，本章没有处理的一条">进阶 6 › 🔍 补充：压杆屈曲，本章没有处理的一条</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#看一篇论文的成绩表">进阶 5 › 看一篇论文的成绩表</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#每种各举一个例子">进阶 4 › 每种各举一个例子</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#一个能穷举的例子：十杆桁架">进阶 4 › 一个能穷举的例子：十杆桁架</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#一般的写法">进阶 5 › 一般的写法</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#画一个例子，做交付前的核对">进阶 5 › 画一个例子，做交付前的核对</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#清单">进阶 5 › 清单</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#5.11-动手实践">进阶 5 › 5.11 动手实践</a></li>
+</ul>
+<h3>多目标与 Pareto 前沿</h3>
+<p><em>multi-objective, Pareto front</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#3.9-多目标设计与-Pareto-前沿">进阶 3 › 3.9 多目标设计与 Pareto 前沿</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：你其实已经训练过一个多目标策略">进阶 3 › 🔍 补充：你其实已经训练过一个多目标策略</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#先立对手">进阶 3 › 先立对手</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#一个策略给出整条前沿">进阶 3 › 一个策略给出整条前沿</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#账本">进阶 3 › 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#支配和前沿">进阶 3 › 支配和前沿</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#离散：松弛、取整、修补">进阶 6 › 离散：松弛、取整、修补</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#Gymnasium-接口">基础 1 › Gymnasium 接口</a></li>
+</ul>
+<h3>学到的动力学模型（Dyna、PETS、MBPO）</h3>
+<p><em>learned dynamics models</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#更新比：另一个省样本的办法">进阶 1 › 更新比：另一个省样本的办法</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.4-PETS：在学到的模型里规划">进阶 1 › 1.4 PETS：在学到的模型里规划</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.6-MBPO：在学到的模型里训练策略">进阶 1 › 1.6 MBPO：在学到的模型里训练策略</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.9-账本">进阶 1 › 1.9 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.2-Dyna-Q">进阶 1 › 1.2 Dyna-Q</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：DreamerV3、TD-MPC2，什么时候考虑">进阶 1 › 🔍 补充：DreamerV3、TD-MPC2，什么时候考虑</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.1-模型从哪里来，怎么用">进阶 1 › 1.1 模型从哪里来，怎么用</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#真实的一步，加上几次“想象”的更新">进阶 1 › 真实的一步，加上几次“想象”的更新</a></li>
+</ul>
+<h3>多保真与残差模型</h3>
+<p><em>multi-fidelity, residual model</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：多保真还能省抽样">进阶 1 › 🔍 补充：多保真还能省抽样</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.7-多保真：校准、残差，还是从零学">进阶 1 › 1.7 多保真：校准、残差，还是从零学</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：什么时候用哪一种">进阶 1 › 🔍 补充：什么时候用哪一种</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.9-账本">进阶 1 › 1.9 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#代码里用的近似：随机傅里叶特征">进阶 1 › 代码里用的近似：随机傅里叶特征</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#先手算：参数误差和结构误差">进阶 1 › 先手算：参数误差和结构误差</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#低保真与高保真的摆">进阶 1 › 低保真与高保真的摆</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#1.8-设计侧的例子：梁理论与二维有限元">进阶 1 › 1.8 设计侧的例子：梁理论与二维有限元</a></li>
+</ul>
+<h3>行为克隆与 DAgger</h3>
+<p><em>behavior cloning, DAgger</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#学生走，老师标">进阶 2 › 学生走，老师标</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：什么时候不需要-DAgger">进阶 2 › 🔍 补充：什么时候不需要 DAgger</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#四种库上的比较">进阶 2 › 四种库上的比较</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#老师、学生、标签">进阶 2 › 老师、学生、标签</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#2.2-行为克隆与复合误差">进阶 2 › 2.2 行为克隆与复合误差</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#学生能追平老师吗">进阶 2 › 学生能追平老师吗</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：复合误差——推得越远越不准">进阶 1 › 🔍 补充：复合误差——推得越远越不准</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#两种损失、三种数据">进阶 2 › 两种损失、三种数据</a></li>
+</ul>
+<h3>专家迭代</h3>
+<p><em>expert iteration</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.6-两个对照问题">进阶 7 › 7.6 两个对照问题</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#全书的平衡点放到一起">进阶 7 › 全书的平衡点放到一起</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#它其实是策略迭代">进阶 2 › 它其实是策略迭代</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#2.6-专家迭代">进阶 2 › 2.6 专家迭代</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#先核对：逐节安放有没有重复的仿真">进阶 7 › 先核对：逐节安放有没有重复的仿真</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#老师、学生、标签">进阶 2 › 老师、学生、标签</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#训练一次，要设计多少根梁才回本">进阶 2 › 训练一次，要设计多少根梁才回本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#🔍-补充：学生后面再加一步-rollout，为什么没有变好">进阶 7 › 🔍 补充：学生后面再加一步 rollout，为什么没有变好</a></li>
+</ul>
+<h3>离线强化学习</h3>
+<p><em>offline RL</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#四种库上的比较">进阶 2 › 四种库上的比较</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#2.7-只有历史数据：离线强化学习">进阶 2 › 2.7 只有历史数据：离线强化学习</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#CQL：压低没见过的动作">进阶 2 › CQL：压低没见过的动作</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#老师、学生、标签">进阶 2 › 老师、学生、标签</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：干脆不问没见过的动作——IQL">进阶 2 › 🔍 补充：干脆不问没见过的动作——IQL</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#2.1-手里有什么老师">进阶 2 › 2.1 手里有什么老师</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#为什么不能直接在旧数据上跑-Q-learning">进阶 2 › 为什么不能直接在旧数据上跑 Q-learning</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：占用度量为什么对设计重要">基础 1 › 🔍 补充：占用度量为什么对设计重要</a></li>
+</ul>
+<h3>目标条件策略与 HER</h3>
+<p><em>goal-conditioned policy, HER</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#走平面的例子和-DDPG">进阶 3 › 走平面的例子和 DDPG</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：设计数据天然可以重新标注">进阶 3 › 🔍 补充：设计数据天然可以重新标注</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：结果有随机性时，HER-会偏乐观">进阶 3 › 🔍 补充：结果有随机性时，HER 会偏乐观</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#3.2-目标导向与-HER">进阶 3 › 3.2 目标导向与 HER</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#换个目标，失败就成了成功">进阶 3 › 换个目标，失败就成了成功</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#到达是终止，超时不是">进阶 3 › 到达是终止，超时不是</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#3.10-动手实践">进阶 3 › 3.10 动手实践</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#给模仿加一个条件">进阶 8 › 给模仿加一个条件</a></li>
+</ul>
+<h3>域随机化与泛化</h3>
+<p><em>domain randomization, generalization</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#3.4-无量纲化：让策略外推到没见过的尺寸">进阶 3 › 3.4 无量纲化：让策略外推到没见过的尺寸</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#3.6-域随机化：稳健策略与自适应策略">进阶 3 › 3.6 域随机化：稳健策略与自适应策略</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#为什么不能直接在旧数据上跑-Q-learning">进阶 2 › 为什么不能直接在旧数据上跑 Q-learning</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#从-8-个量到-3-个数">进阶 3 › 从 8 个量到 3 个数</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#代码里用的近似：随机傅里叶特征">进阶 1 › 代码里用的近似：随机傅里叶特征</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#四种策略，用一张小表算清楚">进阶 3 › 四种策略，用一张小表算清楚</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#用带参数的函数代替表格">基础 3 › 用带参数的函数代替表格</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：terminated-和-truncated-在目标里要分开">基础 3 › 🔍 补充：terminated 和 truncated 在目标里要分开</a></li>
+</ul>
+<h3>约束 MDP 与拉格朗日方法</h3>
+<p><em>constrained MDP, Lagrangian</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：和增广拉格朗日法的关系">进阶 4 › 🔍 补充：和增广拉格朗日法的关系</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#做法一：增广拉格朗日加可行存档">进阶 4 › 做法一：增广拉格朗日加可行存档</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#4.5-拉格朗日-PPO，训练中的安全">进阶 4 › 4.5 拉格朗日 PPO，训练中的安全</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#4.3-约束-MDP：最优策略可能必须随机">进阶 4 › 4.3 约束 MDP：最优策略可能必须随机</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#4.4-拉格朗日方法：对偶上升与振荡">进阶 4 › 4.4 拉格朗日方法：对偶上升与振荡</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#4.9-账本">进阶 4 › 4.9 账本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：CPO，让每一次更新都接近满足约束">进阶 4 › 🔍 补充：CPO，让每一次更新都接近满足约束</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#回到梁">进阶 4 › 回到梁</a></li>
+</ul>
+<h3>机会约束与 CVaR</h3>
+<p><em>chance constraint, CVaR</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#CVaR：不只问坏不坏，还问坏多少">进阶 4 › CVaR：不只问坏不坏，还问坏多少</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#机会约束：直接限制失效概率">进阶 4 › 机会约束：直接限制失效概率</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：重要性抽样">进阶 4 › 🔍 补充：重要性抽样</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#一根载荷随机的梁">进阶 4 › 一根载荷随机的梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#稀有事件要多少样本">进阶 4 › 稀有事件要多少样本</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#每种各举一个例子">进阶 4 › 每种各举一个例子</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#4.6-平均满足不等于每次满足">进阶 4 › 4.6 平均满足不等于每次满足</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：用最小最大之前，先问两个问题">进阶 8 › 🔍 补充：用最小最大之前，先问两个问题</a></li>
+</ul>
+<h3>跑完仿真才知道的约束</h3>
+<p><em>black-box constraints</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：和增广拉格朗日法的关系">进阶 4 › 🔍 补充：和增广拉格朗日法的关系</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#做法一：增广拉格朗日加可行存档">进阶 4 › 做法一：增广拉格朗日加可行存档</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#4.10-每个设计都要满足、跑完仿真才知道的约束">进阶 4 › 4.10 每个设计都要满足、跑完仿真才知道的约束</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#做法二：带约束的贝叶斯优化">进阶 4 › 做法二：带约束的贝叶斯优化</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#同样-100-次求解，谁更好">进阶 4 › 同样 100 次求解，谁更好</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：不可行的设计怎么处理">基础 3 › 🔍 补充：不可行的设计怎么处理</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：什么时候用哪一种">进阶 4 › 🔍 补充：什么时候用哪一种</a></li>
+</ul>
+<h3>悬臂梁</h3>
+<p><em>cantilever beam</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#贯穿全书的例子：阶梯悬臂梁">基础 1 › 贯穿全书的例子：阶梯悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#DQN-解悬臂梁">基础 3 › DQN 解悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#2.5-用动态规划精确求解阶梯悬臂梁">基础 2 › 2.5 用动态规划精确求解阶梯悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.4-用-Q-learning-设计悬臂梁">基础 3 › 3.4 用 Q-learning 设计悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#批量的悬臂梁环境">基础 4 › 批量的悬臂梁环境</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.6-用带掩码的-PPO-设计悬臂梁">基础 4 › 4.6 用带掩码的 PPO 设计悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#本章的第一个例子：连续高度的悬臂梁">进阶 3 › 本章的第一个例子：连续高度的悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#把①和②一起放进悬臂梁">进阶 4 › 把①和②一起放进悬臂梁</a></li>
+</ul>
+<h3>桁架</h3>
+<p><em>truss</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#一个能穷举的例子：十杆桁架">进阶 4 › 一个能穷举的例子：十杆桁架</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#算例：平面桁架">进阶 6 › 算例：平面桁架</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#算例：动载荷下的桁架">进阶 6 › 算例：动载荷下的桁架</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#5.2-桁架有限元与机构检测">进阶 5 › 5.2 桁架有限元与机构检测</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#前人的工作">进阶 5 › 前人的工作</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#约束不止一个：移动渐近线法（MMA）">进阶 6 › 约束不止一个：移动渐近线法（MMA）</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：压杆屈曲，本章没有处理的一条">进阶 6 › 🔍 补充：压杆屈曲，本章没有处理的一条</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#一般的写法">进阶 5 › 一般的写法</a></li>
+</ul>
+<h3>拓扑优化与 SIMP</h3>
+<p><em>topology optimization, SIMP</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#SIMP：让每个单元自己决定要不要材料">进阶 5 › SIMP：让每个单元自己决定要不要材料</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#和各种对手比">进阶 5 › 和各种对手比</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#SIMP-拓扑优化">进阶 6 › SIMP 拓扑优化</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#看一篇论文的成绩表">进阶 5 › 看一篇论文的成绩表</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#5.9-案例二：平面构件摆放">进阶 5 › 5.9 案例二：平面构件摆放</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#四个不用训练的对手">进阶 5 › 四个不用训练的对手</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#6.3-带约束的经典基线">进阶 6 › 6.3 带约束的经典基线</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：扩散模型、神经算子和强化学习怎么分工">进阶 8 › 🔍 补充：扩散模型、神经算子和强化学习怎么分工</a></li>
+</ul>
+<h3>OC、SLSQP 与 MMA</h3>
+<p><em>OC, SLSQP, MMA</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#约束不止一个：移动渐近线法（MMA）">进阶 6 › 约束不止一个：移动渐近线法（MMA）</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：什么时候用哪一种">进阶 4 › 🔍 补充：什么时候用哪一种</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#好的起点能省多少">进阶 3 › 好的起点能省多少</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#先在两根杆上手算">进阶 6 › 先在两根杆上手算</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：压杆屈曲，本章没有处理的一条">进阶 6 › 🔍 补充：压杆屈曲，本章没有处理的一条</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：和增广拉格朗日法的关系">进阶 4 › 🔍 补充：和增广拉格朗日法的关系</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#一个外部例子：SOgym-的账">进阶 5 › 一个外部例子：SOgym 的账</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#6.3-带约束的经典基线">进阶 6 › 6.3 带约束的经典基线</a></li>
+</ul>
+<h3>应力约束与屈曲</h3>
+<p><em>stress constraints, buckling</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：压杆屈曲，本章没有处理的一条">进阶 6 › 🔍 补充：压杆屈曲，本章没有处理的一条</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#应力约束：L-形板">进阶 6 › 应力约束：L 形板</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#第一步：约束起不起作用">基础 5 › 第一步：约束起不起作用</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#把①和②一起放进悬臂梁">进阶 4 › 把①和②一起放进悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.8-综合项目：双工况、有应力约束的悬臂梁">基础 5 › 5.8 综合项目：双工况、有应力约束的悬臂梁</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#回到-L-形板">进阶 6 › 回到 L 形板</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#看一篇论文的成绩表">进阶 5 › 看一篇论文的成绩表</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#🔍-补充：只走可行的路，会不会错过最优解">进阶 5 › 🔍 补充：只走可行的路，会不会错过最优解</a></li>
+</ul>
+<h3>伴随梯度与可微分仿真</h3>
+<p><em>adjoint gradient, differentiable simulation</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：和伴随梯度相比，代价有多大">基础 4 › 🔍 补充：和伴随梯度相比，代价有多大</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#伴随法">进阶 6 › 伴随法</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：仿真器不是用-JAX-写的怎么办">进阶 6 › 🔍 补充：仿真器不是用 JAX 写的怎么办</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#自动微分">进阶 6 › 自动微分</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#SIMP：让每个单元自己决定要不要材料">进阶 5 › SIMP：让每个单元自己决定要不要材料</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#6.2-三种求梯度的办法">进阶 6 › 6.2 三种求梯度的办法</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#SIMP-拓扑优化">进阶 6 › SIMP 拓扑优化</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#回到-L-形板">进阶 6 › 回到 L 形板</a></li>
+</ul>
+<h3>贝叶斯优化与 CMA-ES</h3>
+<p><em>Bayesian optimization, CMA-ES</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#多峰：多起点梯度法对-CMA-ES">进阶 6 › 多峰：多起点梯度法对 CMA-ES</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#做法二：带约束的贝叶斯优化">进阶 4 › 做法二：带约束的贝叶斯优化</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#6.4-仿真很贵、变量很少：贝叶斯优化">进阶 6 › 6.4 仿真很贵、变量很少：贝叶斯优化</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：高维时变差，有多少是设置不当">进阶 6 › 🔍 补充：高维时变差，有多少是设置不当</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#决策表">进阶 6 › 决策表</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.9-一步设计：REINFORCE-与经典优化的公平比较">基础 4 › 4.9 一步设计：REINFORCE 与经典优化的公平比较</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：高斯过程，半页讲清">进阶 1 › 🔍 补充：高斯过程，半页讲清</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#和各种对手比">进阶 5 › 和各种对手比</a></li>
+</ul>
+<h3>多智能体</h3>
+<p><em>multi-agent RL</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#共享参数的-IPPO">进阶 8 › 共享参数的 IPPO</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#三种信息安排">进阶 8 › 三种信息安排</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#8.4-IPPO、参数共享与集中训练">进阶 8 › 8.4 IPPO、参数共享与集中训练</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#罚得太早，就谁也不敢试">进阶 8 › 罚得太早，就谁也不敢试</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#信息不共享要付多少代价">进阶 8 › 信息不共享要付多少代价</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：经验回放会过期">进阶 8 › 🔍 补充：经验回放会过期</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：COMA-和价值分解">进阶 8 › 🔍 补充：COMA 和价值分解</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：看不全，又不能商量，问题就难得多">进阶 8 › 🔍 补充：看不全，又不能商量，问题就难得多</a></li>
+</ul>
+<h3>Decision Transformer</h3>
+<p><em>Decision Transformer</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#8.8-Decision-Transformer：把设计当成一串文字">进阶 8 › 8.8 Decision Transformer：把设计当成一串文字</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#给模仿加一个条件">进阶 8 › 给模仿加一个条件</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#8.10-大语言模型当设计助手">进阶 8 › 8.10 大语言模型当设计助手</a></li>
+</ul>
+<h3>生成模型与大语言模型</h3>
+<p><em>generative models, LLM</em></p>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：扩散模型、神经算子和强化学习怎么分工">进阶 8 › 🔍 补充：扩散模型、神经算子和强化学习怎么分工</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#8.10-大语言模型当设计助手">进阶 8 › 8.10 大语言模型当设计助手</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：把它当生成器，用仿真来挑">进阶 8 › 🔍 补充：把它当生成器，用仿真来挑</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#多解的时候，回归会取平均">进阶 3 › 多解的时候，回归会取平均</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：RLHF-和被钻空子的奖励模型">进阶 8 › 🔍 补充：RLHF 和被钻空子的奖励模型</a></li>
+</ul>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

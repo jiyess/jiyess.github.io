@@ -1,0 +1,129 @@
+---
+layout: single
+title: "核心学习路径（第一遍）"
+permalink: /teaching/rl4ed/zh/core-path/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: zh
+rl4ed_alt: /teaching/rl4ed/en/core-path/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "zh", alt: "/teaching/rl4ed/en/core-path/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← 教程目录</a></nav><div class="rl-nb rl-doc">
+<p>共 <strong>52</strong> 处必读补充，<strong>29</strong> 处选读可以在第一遍跳过。</p>
+<p><strong>怎么用</strong>：按顺序学习每本 notebook 的<strong>正文</strong>（没有标记的讲解和代码都属于主线），再加上下面列出的「🟢 必读」补充；标为「⚪ 选读」的内容第一遍可以跳过，以后遇到相关问题再回头看。练习先做每章标出的必做题：在「✍️ 作答区」写代码，用「🧪 自检」检查，参考答案在本章末尾的附录。</p>
+<h2>第一阶段：基础篇</h2>
+<h3><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/">基础/01_把设计写成决策问题</a>　（必读 8 处 · 选读 1 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：什么时候不需要强化学习">🔍 补充：什么时候不需要强化学习</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：γ-=-1-时方程还能解吗">🔍 补充：γ = 1 时方程还能解吗</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：终止状态的两种处理方式">🔍 补充：终止状态的两种处理方式</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#最优价值、最优策略和贝尔曼最优方程">最优价值、最优策略和贝尔曼最优方程</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：占用度量为什么对设计重要">🔍 补充：占用度量为什么对设计重要</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：γ-和决策顺序会改变最优设计">🔍 补充：γ 和决策顺序会改变最优设计</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：一次运行的排名不能当结论">🔍 补充：一次运行的排名不能当结论</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#🔍-补充：设计关心的是简单懊悔">🔍 补充：设计关心的是简单懊悔</a></li>
+</ul>
+<p>必做：练习 D、E、F（D 亲手算出 γ 怎样改变选择；E 给环境换一个新的动作掩码，要自己想清楚剩下的段该留多少体积、状态还够不够用，是本章最像设计工作的一题；F 是设计里最常见的“预算固定，挑出最好的一个”）。时间够再做其余的。</p>
+<h3><a href="/teaching/rl4ed/zh/basics/02_planning/">基础/02_有模型先规划</a>　（必读 5 处 · 选读 1 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：停止条件不等于真实误差">🔍 补充：停止条件不等于真实误差</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：冰湖上的-γ-和时间限制">🔍 补充：冰湖上的 γ 和时间限制</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：动态规划为什么比穷举快这么多">🔍 补充：动态规划为什么比穷举快这么多</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：模型有噪声时，代价改进性质会失效">🔍 补充：模型有噪声时，代价改进性质会失效</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/02_planning/#🔍-补充：模型不准时，为什么要每步重新规划">🔍 补充：模型不准时，为什么要每步重新规划</a></li>
+</ul>
+<p>必做：练习 C、D（C 换一种制造约束，照搬 2.5 节的写法会走进死路，要自己重新设计状态，正好检验是不是真懂了动态规划；D 把几条现成的设计规则一起交给 rollout，是手头有模型、有规则时最先该试的做法）。时间够再做其余的。</p>
+<h3><a href="/teaching/rl4ed/zh/basics/03_value_learning/">基础/03_从样本学价值</a>　（必读 4 处 · 选读 2 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：不可行的设计怎么处理">🔍 补充：不可行的设计怎么处理</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：terminated-和-truncated-在目标里要分开">🔍 补充：terminated 和 truncated 在目标里要分开</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：过估计就是“优化器钻代理模型的空子”">🔍 补充：过估计就是“优化器钻代理模型的空子”</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/03_value_learning/#🔍-补充：60-次这个便利，别的结构没有">🔍 补充：60 次这个便利，别的结构没有</a></li>
+</ul>
+<p>必做：练习 C、E（C 要自己改 Q-learning 的训练循环，把掩码用对两处；E 用张量写出 DQN 这类算法的目标，掩码、终止和过估计都要处理对）。时间够再做其余的；F 要先读 3.8 节。</p>
+<h3><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/">基础/04_直接优化策略</a>　（必读 3 处 · 选读 6 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：和伴随梯度相比，代价有多大">🔍 补充：和伴随梯度相比，代价有多大</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：截断当成终止，后果有多大">🔍 补充：截断当成终止，后果有多大</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#🔍-补充：怎样公平地运行-PPO">🔍 补充：怎样公平地运行 PPO</a></li>
+</ul>
+<p>必做：练习 B、G（B 是写 PPO 绕不开、又最容易错的一步；G 要你亲手改一次 PPO 的训练循环，把它搬到另一种规格的梁上，再用穷举核对结果）。时间够再做其余的，先做 A。</p>
+<h3><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/">基础/05_实战专题</a>　（必读 3 处 · 选读 1 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#🔍-补充：别把-Q-值或代理模型的预测当成结果">🔍 补充：别把 Q 值或代理模型的预测当成结果</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#🔍-补充：样本很少时，自助法区间偏窄">🔍 补充：样本很少时，自助法区间偏窄</a></li>
+<li><a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#🔍-补充：区间回答的是哪个问题">🔍 补充：区间回答的是哪个问题</a></li>
+</ul>
+<p>必做：练习 A、D、E（A 给一个比值写配对区间，D 算对账本，E 检查状态里有没有漏掉信息；三道都只用到 5.1–5.6 节）。时间够再做其余的：F、G 要先读 5.8 节，其中 G 最像真实工作。</p>
+<h2>第二阶段：让学习划算（进阶 2 → 3 → 1）</h2>
+<h3><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/">进阶/02_向数据和老师学习</a>　（必读 4 处 · 选读 3 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：什么时候不需要-DAgger">🔍 补充：什么时候不需要 DAgger</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：标签给什么——最优动作，还是每个动作的代价">🔍 补充：标签给什么——最优动作，还是每个动作的代价</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：学生可以比带噪声的老师更好">🔍 补充：学生可以比带噪声的老师更好</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/#🔍-补充：选离线方法时，别偷看在线结果">🔍 补充：选离线方法时，别偷看在线结果</a></li>
+</ul>
+<p>必做：练习 C、E（C 要写出完整的“学生走、老师标、累积、重新训练”循环，是本章最常用的流程；E 说明信息不同的老师为什么不能照搬）。时间够再做其余的。每道题标了难度（★ 照着正文改，★★ 要自己想清楚一两处，★★★ 要自己设计）和预计时间，时间是估计的，没有实际量过。</p>
+<h3><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/">进阶/03_一个策略服务一族设计</a>　（必读 3 处 · 选读 3 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：设计数据天然可以重新标注">🔍 补充：设计数据天然可以重新标注</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：训练时间也要算进去">🔍 补充：训练时间也要算进去</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/03_amortized_design/#🔍-补充：你其实已经训练过一个多目标策略">🔍 补充：你其实已经训练过一个多目标策略</a></li>
+</ul>
+<p>必做：练习 A、C、G（A 是 3.2 节训练循环里“抽样、换目标、重算奖励”那一步，写错了训练照样能跑，只是学不会；C 算清平衡点，G 列全 Pareto 前沿，是这一章最常用的两件事）。时间够再做其余的。每道题标了难度（★ 照着正文改，★★ 要自己想清楚一两处，★★★ 要自己设计）和预计时间，时间是估计的，没有实际量过。</p>
+<h3><a href="/teaching/rl4ed/zh/advanced/01_learned_models/">进阶/01_学一个模型代替仿真</a>　（必读 6 处 · 选读 2 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：复合误差——推得越远越不准">🔍 补充：复合误差——推得越远越不准</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：把规划的回报当预报来检查">🔍 补充：把规划的回报当预报来检查</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：省下的样本，到底是谁的功劳">🔍 补充：省下的样本，到底是谁的功劳</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：高斯过程，半页讲清">🔍 补充：高斯过程，半页讲清</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：什么时候用哪一种">🔍 补充：什么时候用哪一种</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/01_learned_models/#🔍-补充：多保真还能省抽样">🔍 补充：多保真还能省抽样</a></li>
+</ul>
+<p>必做：练习 A、C、F（A 要自己写出 Dyna 的规划循环，是本章要动训练循环的一题，只用到 1.2 节；C 是检查任何学来的模型都要做的一步；F 用几次高保真就能省下几倍的抽样）。时间够再做其余的。</p>
+<h2>第三阶段：约束、结构案例和经典方法（进阶 4 → 5 → 6；6.1–6.3 节提前到第 5 章之前读）</h2>
+<h3><a href="/teaching/rl4ed/zh/advanced/04_constraints/">进阶/04_约束与安全探索</a>　（必读 4 处 · 选读 2 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：罚分太大，为什么难学">🔍 补充：罚分太大，为什么难学</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#对“要交付一个设计”的工程问题意味着什么">对“要交付一个设计”的工程问题意味着什么</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：和增广拉格朗日法的关系">🔍 补充：和增广拉格朗日法的关系</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/04_constraints/#🔍-补充：什么时候用哪一种">🔍 补充：什么时候用哪一种</a></li>
+</ul>
+<p>必做：练习 E、G（设计问题里用得最多的两件事。E 要动环境：给一个离散系统算出动作掩码该屏蔽什么，用到 4.1 和 4.7 节；G 是黑箱约束怎么选点，用到 4.10 节）。时间够再做其余的。</p>
+<h3><a href="/teaching/rl4ed/zh/advanced/05_structural_design/">进阶/05_结构设计案例</a>　（必读 2 处 · 选读 1 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#🔍-补充：判断机构不能数杆">🔍 补充：判断机构不能数杆</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/05_structural_design/#🔍-补充：只走可行的路，会不会错过最优解">🔍 补充：只走可行的路，会不会错过最优解</a></li>
+</ul>
+<p>必做：练习 A、D（A 的机构判断，搭任何桁架环境都要用；D 把删杆过程写成能通过 <code>check_env</code> 的 Gymnasium 环境，是把本章的做法搬到自己课题上的第一步）。时间够再做其余的，其中 C 的缓存最常用。</p>
+<h3><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/">进阶/06_与经典设计优化的分界</a>　（必读 4 处 · 选读 3 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：仿真器不是用-JAX-写的怎么办">🔍 补充：仿真器不是用 JAX 写的怎么办</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：棋盘格是优化器在钻有限元的空子">🔍 补充：棋盘格是优化器在钻有限元的空子</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：压杆屈曲，本章没有处理的一条">🔍 补充：压杆屈曲，本章没有处理的一条</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#🔍-补充：接触和跳变让路径梯度“精确地算错”">🔍 补充：接触和跳变让路径梯度“精确地算错”</a></li>
+</ul>
+<p>必做：练习 A、E、G（A 是以后每写一个梯度都要做的检查，用到 6.2 节；E 是离散选型里最该先试的对手，用到 6.5 节；G 要自己写环境的一步和一条看反馈的策略，是本章要动环境和状态的一题，用到 6.6 节的补充和 6.8 节）。时间够再做其余的。</p>
+<h2>第四阶段：综合项目；进阶 8 选学</h2>
+<h3><a href="/teaching/rl4ed/zh/advanced/07_capstone/">进阶/07_学习什么时候划算</a>　（必读 1 处 · 选读 1 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/07_capstone/#🔍-补充：经典方法已经共享了什么——缓存粒度与叠加">🔍 补充：经典方法已经共享了什么——缓存粒度与叠加</a></li>
+</ul>
+<p>必做：练习 G、H、C。G 检查你会不会把账数对；H 让你把一个新问题接到 7.4 节的接口上，写掩码、<code>step</code>、记账和 <code>branch</code>，并通过接口检查；C 检查你会不会用账本做决定。三道合起来就是本章的主线。时间够再做其余的。</p>
+<h3><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/">进阶/08_多智能体与决策大模型</a>　（必读 5 处 · 选读 3 处可跳过）</h3>
+<ul>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：经验回放会过期">🔍 补充：经验回放会过期</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#罚得太早，就谁也不敢试">罚得太早，就谁也不敢试</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：用最小最大之前，先问两个问题">🔍 补充：用最小最大之前，先问两个问题</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：把它当生成器，用仿真来挑">🔍 补充：把它当生成器，用仿真来挑</a></li>
+<li><a href="/teaching/rl4ed/zh/advanced/08_multi_agent/#🔍-补充：扩散模型、神经算子和强化学习怎么分工">🔍 补充：扩散模型、神经算子和强化学习怎么分工</a></li>
+</ul>
+<p>必做：练习 D、E（历史数据里的运气，和不相信提议者的验证闭环，是本章最容易在工作中用到的两点。E 要自己写出“提议、检查、评估、记账”的完整循环，预算和去重都在循环里管；D 用到 8.9 节，E 用到 8.10 节）。时间够再做其余的。</p>
+</div>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
