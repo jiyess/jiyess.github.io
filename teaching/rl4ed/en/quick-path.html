@@ -1,0 +1,202 @@
+---
+layout: single
+title: "Quick path (15–20 hours)"
+permalink: /teaching/rl4ed/en/quick-path/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: en
+rl4ed_alt: /teaching/rl4ed/zh/quick-path/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "en", alt: "/teaching/rl4ed/zh/quick-path/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← Tutorial contents</a></nav><div class="rl-nb rl-doc">
+<p>For readers with little time who first want to know whether reinforcement learning is of any use for their design problem. It picks 25 sections from the whole tutorial, about <strong>18 hours</strong> (estimated from the length, not measured with real readers; exercises not included).</p>
+<p><strong>What you will be able to do</strong>: write a design problem as an environment; know what to try first when you have a model; understand what PPO does and run it with an existing library; judge whether a result can be trusted, and compute how many designs it takes before training pays off.</p>
+<p><strong>What this path leaves out</strong>: learning from a planner, one policy for a family of designs, constraint handling, and the case studies on trusses and topology optimization. They are in the Advanced part. Where learning really pays off, you usually need the first two, so if you are serious about using it, continue with the <a href="/teaching/rl4ed/en/core-path/">core learning path</a> afterwards.</p>
+<p><strong>How to read it</strong></p>
+<ul>
+<li>Read in the order below. If you meet something from a section you haven't read, look at the "Section summary" at the end of that section first; that is usually enough;</li>
+<li>Reading online is fine, because all outputs are saved on the page. If you want to run the code, run the chapter from its beginning, since later cells use functions defined earlier;</li>
+<li>Skip everything marked ⚪ Optional. You can leave out the exercises. To test yourself, do Exercise E of Basics Chapter 1 (a new action mask for the beam).</li>
+</ul>
+<h2>Step 1: write a design as a decision problem (about 3.5 hours)</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it covers</th>
+<th>Minutes, about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basics 1: <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#1.1-Is-design-a-sequence-of-decisions?">1.1 Is design a sequence of decisions?</a></td>
+<td>Decide whether your problem is a sequence of decisions, and when you don't need RL at all</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Basics 1: <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#1.2-Markov-processes-and-Markov-reward-processes">1.2 Markov processes and Markov reward processes</a></td>
+<td>Return, value and the Bellman equation, used everywhere later</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Basics 1: <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#1.3-Markov-decision-processes">1.3 Markov decision processes</a></td>
+<td>Actions and policies; what the optimal value is</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Basics 1: <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#1.4-Monte-Carlo-estimation-and-the-occupancy-measure">1.4 Monte Carlo estimation and the occupancy measure</a></td>
+<td>Monte Carlo estimation: averages of many trials instead of expectations, the basis of all learning algorithms</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Basics 1: <a href="/teaching/rl4ed/en/basics/01_design_as_decisions/#1.5-The-stepped-cantilever-beam-as-an-MDP">1.5 The stepped cantilever beam as an MDP</a></td>
+<td>The stepped cantilever beam used throughout: how to design state, reward and action mask</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<h2>Step 2: with a model, first see how good planning is (about 2.5 hours)</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it covers</th>
+<th>Minutes, about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basics 2: <a href="/teaching/rl4ed/en/basics/02_planning/#2.3-Value-iteration">2.3 Value iteration</a></td>
+<td>Value iteration, the basic operation of dynamic programming</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Basics 2: <a href="/teaching/rl4ed/en/basics/02_planning/#2.5-Solving-the-stepped-cantilever-beam-exactly-with-dynamic-programming">2.5 Solving the stepped cantilever beam exactly with dynamic programming</a></td>
+<td>The exact optimum of the beam by dynamic programming, the reference for all later comparisons</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Basics 2: <a href="/teaching/rl4ed/en/basics/02_planning/#2.6-Rollout:-starting-from-a-design-rule">2.6 Rollout: starting from a design rule</a></td>
+<td>Rollout: start from a design rule and improve it with very few simulations</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Basics 2: <a href="/teaching/rl4ed/en/basics/02_planning/#2.9-The-cost-ledger:-one-problem,-and-what-each-planning-method-spent">2.9 The cost ledger: one problem, and what each planning method spent</a></td>
+<td>The ledger: three ways of counting simulations</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<h2>Step 3: the core learning algorithms (about 6 hours)</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it covers</th>
+<th>Minutes, about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basics 3: <a href="/teaching/rl4ed/en/basics/03_value_learning/#3.1-Monte-Carlo-and-temporal-differences">3.1 Monte Carlo and temporal differences</a></td>
+<td>How to estimate values from trials when there is no model</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Basics 3: <a href="/teaching/rl4ed/en/basics/03_value_learning/#3.2-SARSA-and-Q-learning">3.2 SARSA and Q-learning</a></td>
+<td>Q-learning: learning the optimal value directly, by trial</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Basics 3: <a href="/teaching/rl4ed/en/basics/03_value_learning/#3.4-Designing-a-cantilever-beam-with-Q-learning">3.4 Designing a cantilever beam with Q-learning</a></td>
+<td>Designing the beam with masked Q-learning; what happens if the penalty is too small</td>
+<td>55</td>
+</tr>
+<tr>
+<td>Basics 3: <a href="/teaching/rl4ed/en/basics/03_value_learning/#A-minimal-introduction-to-PyTorch">A minimal introduction to PyTorch</a></td>
+<td>Read this short part if you have never used PyTorch; otherwise skip it</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Basics 4: <a href="/teaching/rl4ed/en/basics/04_policy_optimization/#4.1-The-policy-gradient-theorem">4.1 The policy gradient theorem</a></td>
+<td>The policy gradient: changing the policy directly</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Basics 4: <a href="/teaching/rl4ed/en/basics/04_policy_optimization/#4.2-REINFORCE-and-the-baseline">4.2 REINFORCE and the baseline</a></td>
+<td>The simplest policy-gradient algorithm, and how to reduce its noise</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Basics 4: <a href="/teaching/rl4ed/en/basics/04_policy_optimization/#4.3-Actor-critic-and-GAE">4.3 Actor-critic and GAE</a></td>
+<td>A value network helps the policy judge its actions</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Basics 4: <a href="/teaching/rl4ed/en/basics/04_policy_optimization/#4.5-PPO">4.5 PPO</a></td>
+<td>PPO, the most widely used algorithm in practice</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Basics 4: <a href="/teaching/rl4ed/en/basics/04_policy_optimization/#4.6-Designing-the-cantilever-beam-with-masked-PPO">4.6 Designing the cantilever beam with masked PPO</a></td>
+<td>Designing the same beam with masked PPO, and comparing its ledger with planning</td>
+<td>55</td>
+</tr>
+</tbody>
+</table>
+<h2>Step 4: can you trust the result, and is it worth it? (about 6 hours)</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it covers</th>
+<th>Minutes, about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basics 5: <a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#5.1-One-run-is-not-a-conclusion">5.1 One run is not a conclusion</a></td>
+<td>Why one run is not a conclusion</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Basics 5: <a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#5.5-Ledger-and-break-even-point">5.5 Ledger and break-even point</a></td>
+<td>The break-even point: how many designs before training pays off</td>
+<td>55</td>
+</tr>
+<tr>
+<td>Basics 5: <a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#5.6-A-checklist-for-custom-environments">5.6 A checklist for custom environments</a></td>
+<td>How to test an environment you wrote yourself</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Basics 5: <a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#5.7-From-handwritten-code-to-SB3">5.7 From handwritten code to SB3</a></td>
+<td>Switching to an existing library; what to check first when training doesn't work</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Basics 5: <a href="/teaching/rl4ed/en/basics/05_evaluation_practice/#5.8-Capstone-project:-a-cantilever-beam-with-two-load-cases-and-a-stress-constraint">5.8 Capstone project: a cantilever beam with two load cases and a stress constraint</a></td>
+<td>The capstone project: one problem from beginning to end</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Advanced 6: <a href="/teaching/rl4ed/en/advanced/06_classical_optimization/#6.8-The-dividing-line">6.8 The dividing line</a></td>
+<td>The decision table from problem features to methods; just read the text and the table</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Advanced 7: <a href="/teaching/rl4ed/en/advanced/07_capstone/#7.9-When-is-it-worth-it?">7.9 When is it worth it?</a></td>
+<td>The questions to ask about a new problem, in order; just read the text and the tables</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>Afterwards: before you apply this to your own problem, test your environment with the checklist in Basics 5.6, and when training doesn't work, check in the order given at the end of Basics 5.7. To study systematically, follow the <a href="/teaching/rl4ed/en/core-path/">core learning path</a> and skip the sections you have read.</p>
+</div><p class="rl-note rl-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; code: MIT (<a href="/files/rl4ed/LICENSE.txt">details</a>). Found a mistake? <a href="https://github.com/jiyess/jiyess.github.io/issues/new?title=%5BRL4ED%5D%20quick-path%3A%20&amp;body=Page%3A%20quick-path%0ASection%2C%20sentence%20or%20code%20cell%3A%0AWhat%20is%20wrong%3A%0A%28For%20code%20errors%2C%20please%20paste%20the%20full%20error%20message%20and%20say%20whether%20you%20ran%20it%20on%20Colab%20or%20locally.%29%0A" target="_blank" rel="noopener">Report it on GitHub</a>.</p>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

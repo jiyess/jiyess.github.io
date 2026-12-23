@@ -195,13 +195,13 @@ rl4ed_alt: /teaching/rl4ed/en/basics/00_overview/
 </tr>
 </tbody>
 </table>
-<p>建议顺序是 2 → 3 → 1 → 4 → 5 → 6 → 7，第 8 章选学，理由见<a href="/teaching/rl4ed/zh/advanced/00_overview/">进阶篇目录</a>。进阶 6.1–6.3 节（JAX、三种求梯度的办法、SIMP）要在进阶第 5 章之前读，5.9 节直接用到 SIMP；有结构优化背景的读者可以一开始就读这三节，它们是最熟悉的落脚点，也是后面最强的对手。时间不多时，按<a href="/teaching/rl4ed/zh/core-path/">核心学习路径</a>只读 🟢 必读的部分；查某个概念或接口在哪里讲，用<a href="/teaching/rl4ed/zh/keyword-index/">关键词索引</a>。</p>
+<p>建议顺序是 2 → 3 → 1 → 4 → 5 → 6 → 7，第 8 章选学，理由见<a href="/teaching/rl4ed/zh/advanced/00_overview/">进阶篇目录</a>。进阶 6.1–6.3 节（JAX、三种求梯度的办法、SIMP）要在进阶第 5 章之前读，5.9 节直接用到 SIMP；有结构优化背景的读者可以一开始就读这三节，它们是最熟悉的落脚点，也是后面最强的对手。时间不多时，先走 15–20 小时的<a href="/teaching/rl4ed/zh/quick-path/">快速路线</a>；第一遍系统地学，按<a href="/teaching/rl4ed/zh/core-path/">核心学习路径</a>只读 🟢 必读的部分；查某个概念或接口在哪里讲，用<a href="/teaching/rl4ed/zh/keyword-index/">关键词索引</a>。</p>
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=7e6b3315"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="环境自检">环境自检<a class="anchor-link" href="#环境自检">¶</a></h2><p>运行下面的单元，确认内核用的是 <code>.venv</code> 里的版本。</p>
+<h2 id="环境自检">环境自检<a class="anchor-link" href="#环境自检">¶</a></h2><p>运行下面的单元，确认内核用的是 <code>.venv</code> 里的版本。书里的数字是在 Python 3.12 上算的；更新的 Python（例如 Colab 以后升级了）也可以用，和随机数有关的数字可能有小差别。</p>
 </div>
 </div>
 </div>
@@ -228,7 +228,7 @@ rl4ed_alt: /teaching/rl4ed/en/basics/00_overview/
 <span class="n">obs</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">obs</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">,</span> <span class="n">truncated</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">sample</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"CartPole-v1 观测:"</span><span class="p">,</span> <span class="n">obs</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">" 奖励:"</span><span class="p">,</span> <span class="n">reward</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"1."</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gym</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"1."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -567,7 +567,8 @@ CartPole-v1 观测: [ 0.013  0.173 -0.047 -0.355]  奖励: 1.0
 <li><strong>第 4 章</strong>：采样时用了动作掩码，PPO 更新时忘了用：不报错，但概率比一开始就不等于 1。更新任何参数之前先断言概率比全为 1。SAC 的 tanh 修正如果对已经过 tanh 的动作又套一层（写成 <code>1 - tanh(action)**2</code>），算法以为的熵和真实的熵差得很远，动作大多贴在边界上。离散 SAC 的目标熵必须为正。</li>
 <li><strong>第 5 章</strong>：选错对照。综合项目里 Q-learning 只用 2,340 次模型调用，动态规划要 63,266 次，看似学习大胜；但实时动态规划只要 2,132 次，而且有最优性证明。去掉重复以后差别更小：三者分别只有 30、39、33 次不重复仿真。在同一批实例上又调参又报告成绩，会把成绩高估一倍。只跑 <code>check_env</code> 抓不到掩码、奖励之和这类错误。</li>
 </ul>
-<h2 id="建议学习路线">建议学习路线<a class="anchor-link" href="#建议学习路线">¶</a></h2><ol>
+<h2 id="建议学习路线">建议学习路线<a class="anchor-link" href="#建议学习路线">¶</a></h2><p>时间不多、想先弄清强化学习对自己的问题有没有用，走<a href="/teaching/rl4ed/zh/quick-path/">快速路线</a>：从全书挑出 25 个小节，约 18 小时。下面几条是系统学习的路线。</p>
+<ol>
 <li><p><strong>完整路线</strong>：基础篇 1 → 5，再按 2 → 3 → 1 → 4 → 5 → 6 → 7 读进阶篇。进阶 6.1–6.3 节（JAX、三种求梯度的办法、SIMP）要在进阶第 5 章之前读，5.9 节直接用到 SIMP；有结构优化背景的读者可以一开始就读这三节，它们是最熟悉的落脚点，也是后面最强的对手。基础 4 第一遍可以读到 4.6 节停下，4.7–4.8 节在开始进阶第 3 章之前回来读。</p>
 <p>用时估计（小时）如下。“第一遍”指必读小节加必做练习。数字是按篇幅算的：正文每分钟约 140 字（包括停下来跟着手算），每个代码单元约 4 分钟，再加上练习标注的时间。没有在真实课堂上量过，请按自己的进度调整。</p>
 <p>| 章 | 第一遍 | 全读全做 | | 章 | 第一遍 | 全读全做 |
@@ -624,7 +625,7 @@ CartPole-v1 观测: [ 0.013  0.173 -0.047 -0.355]  奖励: 1.0
 </tbody>
 </table>
 <ol start="3">
-<li><p><strong>接自己的问题</strong>：仓库里的 starter/ 是一个能搬走的最小骨架：通用的记账工具、进阶 7 的统一接口、最小的掩码 PPO、一个 <code>gym.Env</code> 版的桁架截面选型环境，以及两个从经典基线做到平衡点的完整例子。读完基础篇就能看懂，做完进阶 7 再用最顺手。</p>
+<li><p><strong>接自己的问题</strong>：仓库里的 starter/ 是一个能搬走的最小骨架：通用的记账工具、进阶 7 的统一接口、最小的掩码 PPO、一个 <code>gym.Env</code> 版的桁架截面选型环境，以及两个从经典基线做到平衡点的完整例子。读完基础篇就能看懂，做完进阶 7 再用最顺手。训练不动时，按基础 5.7 节末尾的顺序查。</p>
 </li>
 <li><p><strong>配套阅读</strong>：每章章首的“延伸阅读”列出了 Sutton &amp; Barto 第 2 版里对应的章节和相关论文，想看更完整的推导时去那里找。</p>
 </li>
@@ -654,7 +655,7 @@ CartPole-v1 观测: [ 0.013  0.173 -0.047 -0.355]  奖励: 1.0
 </div>
 </div>
 </div>
-</div><nav class="rl-pager"><a class="rl-pager__next" href="/teaching/rl4ed/zh/basics/01_design_as_decisions/"><small>下一章</small>第 1 章　把设计写成决策问题</a></nav>
+</div><nav class="rl-pager"><a class="rl-pager__next" href="/teaching/rl4ed/zh/basics/01_design_as_decisions/"><small>下一章</small>第 1 章　把设计写成决策问题</a></nav><p class="rl-note rl-license">文字和图用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY 4.0</a>，代码用 MIT 许可（<a href="/files/rl4ed/LICENSE.txt">说明</a>）。发现错误？<a href="https://github.com/jiyess/jiyess.github.io/issues/new?title=%5BRL4ED%5D%20basics%2F00_overview%3A%20&amp;body=%E9%A1%B5%E9%9D%A2%EF%BC%9Abasics%2F00_overview%0A%E5%93%AA%E4%B8%80%E8%8A%82%E3%80%81%E5%93%AA%E4%B8%80%E5%8F%A5%E6%88%96%E5%93%AA%E4%B8%AA%E4%BB%A3%E7%A0%81%E5%8D%95%E5%85%83%EF%BC%9A%0A%E5%93%AA%E9%87%8C%E4%B8%8D%E5%AF%B9%EF%BC%9A%0A%EF%BC%88%E4%BB%A3%E7%A0%81%E6%8A%A5%E9%94%99%E8%AF%B7%E8%B4%B4%E5%87%BA%E5%AE%8C%E6%95%B4%E7%9A%84%E9%94%99%E8%AF%AF%E4%BF%A1%E6%81%AF%EF%BC%8C%E5%B9%B6%E8%AF%B4%E6%98%8E%E6%98%AF%E5%9C%A8%20Colab%20%E8%BF%98%E6%98%AF%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%EF%BC%89%0A" target="_blank" rel="noopener">在 GitHub 上告诉我</a>。</p>
 {% endraw %}
 <script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

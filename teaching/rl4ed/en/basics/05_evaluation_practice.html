@@ -35,7 +35,7 @@ rl4ed_alt: /teaching/rl4ed/zh/basics/05_evaluation_practice/
 <li>Keep tuning and testing separate, and enter the cost of tuning in the ledger;</li>
 <li>Tell "model calls", "distinct simulations" and "full solves" apart, compute the amortization break-even point with the right way of counting, give its uncertainty, and handle comparisons where the quality differs;</li>
 <li>Write unit tests for a custom environment that catch the errors <code>check_env</code> misses;</li>
-<li>Use SB3 and sb3-contrib, and know which default hyperparameters don't suit design problems;</li>
+<li>Use SB3 and sb3-contrib, know which default hyperparameters don't suit design problems, and know in what order to check when training doesn't work;</li>
 <li>Carry out a complete "is learning worth it?" evaluation on your own.</li>
 </ol>
 <p><strong>Sections in this chapter</strong></p>
@@ -80,7 +80,7 @@ rl4ed_alt: /teaching/rl4ed/zh/basics/05_evaluation_practice/
 </tr>
 <tr>
 <td>5.7 From handwritten code to SB3</td>
-<td>How the interfaces correspond, traps in the default hyperparameters</td>
+<td>How the interfaces correspond, traps in the default hyperparameters, what to check when training doesn't work</td>
 <td>Raffin et al. 2021 (SB3, JMLR); Huang et al. 2022 (CleanRL, JMLR)</td>
 </tr>
 <tr>
@@ -592,7 +592,7 @@ Assertions passed: the probabilities computed by hand and by resampling differ b
 <div class="output">
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>Time: 75 s
+<pre>Time: 104 s
 seed      peak   re-evaluated    final (determ.)      final (sampled)
    0       500            496                464                  233
    1       500            476                500                  310
@@ -716,7 +716,12 @@ Assertions passed: the peak is too optimistic, evaluation with exploration is to
 <pre>episodes   cost claimed by the Q value   real cost of the greedy design
      200                  364 ( -45%)                     1609 (+143%)
      300                  443 ( -33%)                     1316 ( +99%)
-     600                  661 (  +0%)                      661 (  -0%)
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>     600                  661 (  +0%)                      661 (  -0%)
 Assertions passed: before convergence, the Q value claims to be better than the optimum (661),
 while the real cost is much higher
 </pre>
@@ -1482,7 +1487,12 @@ Assertions passed: if the tasks are treated as random draws too, the interval is
 20 different configs                      1                          6.5%                      29.8%
 20 different configs                      3                         12.8%                      29.9%
 20 different configs                     10                         19.2%                      27.8%
-20 different configs                     20                         21.1%                      25.6%
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>20 different configs                     20                         21.1%                      25.6%
 20 identical configs                      1                         13.8%                      32.0%
 20 identical configs                      3                         17.1%                      32.4%
 20 identical configs                     10                         23.2%                      33.1%
@@ -1546,8 +1556,18 @@ even with identical configurations, "tuning" shows progress that isn't there
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>            1                                                         36.9%                         4,800
-            2                                                         31.7%                         9,600
-            5                                                         29.6%                        24,000
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>            2                                                         31.7%                         9,600
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>            5                                                         29.6%                        24,000
 </pre>
 </div>
 </div>
@@ -2662,7 +2682,7 @@ evaluate_policy   deterministic = True
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>gamma=0.9, lr=1e-3, n_steps=1024      -124     -123
-Time: 83 s
+Time: 108 s
 Assertions passed: same library, same number of steps; changing only three hyperparameters
 takes it from learning almost nothing to basically solving the task
 </pre>
@@ -2743,6 +2763,413 @@ takes it from learning almost nothing to basically solving the task
 </div>
 </div>
 </div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=8c0338ac"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h4 id="Training-doesn't-work:-what-to-check-first">Training doesn't work: what to check first<a class="anchor-link" href="#Training-doesn't-work:-what-to-check-first">¶</a></h4><p>When you move all this to your own problem, the first training run will probably fail: the score doesn't improve, or it stops improving halfway. The first idea is usually to tune the learning rate or to use a larger network. But every attempt means training several seeds again. After ten attempts the budget is gone, and often the fault was somewhere else all along.</p>
+<p>It is cheaper to <strong>check in order of cost, cheapest first</strong>. None of the first four steps needs repeated training. Tune hyperparameters only after you have ruled them out:</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What to check</th>
+<th>How</th>
+<th>What happens if it is wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Environment</td>
+<td>Go through the checklist in Section 5.6; then fix one small instance with a known optimum and see whether the agent learns it</td>
+<td>The agent works hard on a different problem</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reward scale</td>
+<td>Run a random policy for a few dozen episodes and print the reward of each step: the size should be around 1</td>
+<td>The value function doesn't learn, and the policy updates shrink with it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Action mask</td>
+<td>Is it used in all three places: sampling, update and prediction (Basics 4.6)? Count how often an infeasible action occurs; it should be 0</td>
+<td>Much of the data is spent on learning "what is not allowed"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Baselines</td>
+<td>Compute the scores of a random policy, a rule and rollout on the same test instances</td>
+<td>You can't tell whether the current score is good or bad</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hyperparameters</td>
+<td>First see whether γ matches the objective, then look at the learning rate; change one thing at a time, run several seeds per setting, and enter the cost in the ledger (Section 5.4)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Step 4 gives you a <strong>yardstick</strong> for the score. "The mean return is −3.2" says nothing about good or bad. "14% above the optimum, where the rule is at 31% and random is at 309%" does.</p>
+<p>Three numbers from the training process also help. SB3 computes them at every update, so you don't have to write anything:</p>
+<ul>
+<li><strong>Explained variance</strong> (<code>explained_variance</code>): how much of the return the critic predicts correctly. The formula is $1-\mathrm{Var}(\text{return}-\text{prediction})/\mathrm{Var}(\text{return})$. An example by hand: the returns of four states are −2, −4, −6, −8, with variance 5. If the predictions are −2.5, −3.5, −6.5, −7.5, the errors are 0.5, −0.5, 0.5, −0.5, with variance 0.25, and the explained variance is $1-0.25/5=0.95$. If all four predictions are −5, the errors still have variance 5, and the explained variance is 0. So a value close to 1 means the critic has learned, a value close to 0 means it does no better than guessing the mean, and a negative value is worse than guessing the mean;</li>
+<li><strong>KL</strong> (<code>approx_kl</code>): how much one update changes the policy (Basics 4.4), normally of the order of 0.01. Almost 0 means the policy isn't moving; above 1 means a single step has changed it beyond recognition;</li>
+<li><strong>Entropy</strong> (Basics 4.1): how random the policy still is. For 5 actions chosen completely at random it is $\ln5=1.61$, and somewhat lower with a mask. It should go down slowly during training. <code>entropy_loss</code> is its negative.</li>
+</ul>
+<p>Below we build several faults on purpose, and see what these three numbers and the yardstick can find. The environment is <code>BeamEnv</code> from Section 5.6, with a new beam in every episode. The score is measured on 40 beams that were not used in training, as the mean percentage above the optimum. First the tools: <code>RawReward</code> is the environment without reward scaling. <code>Watch</code> is an SB3 callback (used in Section 5.1) that copies the three numbers after every update. <code>mean_gap(choose)</code> computes the score. The last few lines build the yardstick.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=d041c51a">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RawReward</span><span class="p">(</span><span class="n">BeamEnv</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fault 1: rewards are not scaled; each step gives tens to hundreds."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">):</span>
+        <span class="n">obs</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">obs</span><span class="p">,</span> <span class="n">r</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">reward_scale</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Watch</span><span class="p">(</span><span class="n">BaseCallback</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Copies three numbers that SB3 logs after every update: explained variance, KL, entropy."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_on_rollout_start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                        <span class="c1"># before the next batch is sampled, the log still holds the last update</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">name_to_value</span>
+        <span class="k">if</span> <span class="s2">"train/approx_kl"</span> <span class="ow">in</span> <span class="n">v</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">v</span><span class="p">[</span><span class="s2">"train/explained_variance"</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="s2">"train/approx_kl"</span><span class="p">],</span> <span class="o">-</span><span class="n">v</span><span class="p">[</span><span class="s2">"train/entropy_loss"</span><span class="p">]))</span>
+
+    <span class="n">_on_training_end</span> <span class="o">=</span> <span class="n">_on_rollout_start</span>                <span class="c1"># record the last update as well</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_gap</span><span class="p">(</span><span class="n">choose</span><span class="p">,</span> <span class="n">n_test</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mean cost above the optimum on beams not used in training; choose(env, obs) returns the action."""</span>
+    <span class="n">gaps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_test</span><span class="p">):</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="n">BeamEnv</span><span class="p">()</span>
+        <span class="n">obs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">10_000</span> <span class="o">+</span> <span class="n">s</span><span class="p">)</span>
+        <span class="n">J</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="p">{}</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">over</span><span class="p">:</span>
+            <span class="n">obs</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">))</span>
+            <span class="n">J</span> <span class="o">-=</span> <span class="n">r</span> <span class="o">*</span> <span class="n">env</span><span class="o">.</span><span class="n">reward_scale</span>
+        <span class="n">gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="n">info</span> <span class="k">else</span> <span class="n">J</span> <span class="o">/</span> <span class="n">optimum</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>              <span class="c1"># an infeasible action counts as infinity</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">gaps</span><span class="p">))</span>
+
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">yardstick</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"random (with mask)"</span><span class="p">:</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_masks</span><span class="p">())))),</span>
+    <span class="s2">"equal-stress rule"</span><span class="p">:</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="n">rule_equal_stress</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="p">,</span> <span class="n">env</span><span class="o">.</span><span class="n">state</span><span class="p">)),</span>
+    <span class="s2">"rollout"</span><span class="p">:</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="n">rollout_policy</span><span class="p">(</span><span class="n">rule_equal_stress</span><span class="p">)(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="p">,</span> <span class="n">env</span><span class="o">.</span><span class="n">state</span><span class="p">)),</span>
+<span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Yardstick, mean above the optimum: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">yardstick</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+<span class="n">returns</span><span class="p">,</span> <span class="n">guesses</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">7.5</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">returns</span> <span class="o">-</span> <span class="n">guesses</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">returns</span><span class="p">),</span> <span class="mf">0.95</span><span class="p">)</span>        <span class="c1"># the explained variance computed by hand</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Yardstick, mean above the optimum: random (with mask) 309%, equal-stress rule 31%, rollout 16%
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=b96e0345"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Now we have the yardstick: a random policy is 309% above the optimum, the rule 31%, rollout 16%. Next we train six settings for 24,576 steps each (3,072 beams), with 2 seeds per setting. Apart from the one change listed, everything is the same as in "normal" (<code>MaskablePPO</code>, γ = 1, <code>n_steps=512</code>, so each update uses 64 complete beams):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What was changed</th>
+<th>Step in the table above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normal</td>
+<td>nothing</td>
+<td>—</td>
+</tr>
+<tr>
+<td>raw reward</td>
+<td>uses <code>RawReward</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>no mask</td>
+<td>the ordinary <code>PPO</code>, which ignores the mask in training and prediction; an infeasible action ends the episode with a penalty</td>
+<td>3</td>
+</tr>
+<tr>
+<td>lr 0.03</td>
+<td>100 times the default</td>
+<td>5</td>
+</tr>
+<tr>
+<td>lr 3e-6</td>
+<td>one hundredth of the default</td>
+<td>5</td>
+</tr>
+<tr>
+<td>γ = 0.5</td>
+<td>the objective is the total cost, but it is heavily discounted: a cost four steps ahead counts only $0.5^4=1/16$</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Each row of the output is one training run: the score; the explained variance (mean of the last 5 updates); the largest KL of the whole run; and the entropy at the end. Before you read on, guess which faults the last three columns reveal.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=7cb1cafe">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">cases</span> <span class="o">=</span> <span class="p">{</span>                                               <span class="c1"># name: (environment, algorithm, changed hyperparameters)</span>
+    <span class="s2">"normal"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="p">{}),</span>
+    <span class="s2">"raw reward"</span><span class="p">:</span> <span class="p">(</span><span class="n">RawReward</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="p">{}),</span>
+    <span class="s2">"no mask"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">PPO</span><span class="p">,</span> <span class="p">{}),</span>
+    <span class="s2">"lr 0.03"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">3e-2</span><span class="p">)),</span>
+    <span class="s2">"lr 3e-6"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">3e-6</span><span class="p">)),</span>
+    <span class="s2">"γ = 0.5"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">gamma</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)),</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train_and_score</span><span class="p">(</span><span class="n">make</span><span class="p">,</span> <span class="n">algo</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Trains once and returns (score, explained variance, largest KL, final entropy)."""</span>
+    <span class="n">watch</span> <span class="o">=</span> <span class="n">Watch</span><span class="p">()</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">algo</span><span class="p">(</span><span class="s2">"MlpPolicy"</span><span class="p">,</span> <span class="n">make</span><span class="p">(),</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="s2">"gamma"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"n_steps"</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span> <span class="o">**</span><span class="n">change</span><span class="p">})</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">learn</span><span class="p">(</span><span class="mi">24_576</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="n">watch</span><span class="p">)</span>
+    <span class="n">masks</span> <span class="o">=</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">:</span> <span class="p">{</span><span class="s2">"action_masks"</span><span class="p">:</span> <span class="n">env</span><span class="o">.</span><span class="n">action_masks</span><span class="p">()})</span> <span class="k">if</span> <span class="n">algo</span> <span class="ow">is</span> <span class="n">MaskablePPO</span> <span class="k">else</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">:</span> <span class="p">{})</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">deterministic</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">masks</span><span class="p">(</span><span class="n">env</span><span class="p">))[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">ev</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">entropy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">watch</span><span class="o">.</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">score</span><span class="p">,</span> <span class="n">ev</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">kl</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">entropy</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="n">clinic</span><span class="p">,</span> <span class="n">t0</span> <span class="o">=</span> <span class="p">{},</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"seed    score   expl.var   largest KL    entropy   setting"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">clinic</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">seed</span><span class="p">]</span> <span class="o">=</span> <span class="n">score</span><span class="p">,</span> <span class="n">ev</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">entropy</span> <span class="o">=</span> <span class="n">train_and_score</span><span class="p">(</span><span class="o">*</span><span class="n">case</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seed</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s2">&gt;9.1%</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ev</span><span class="si">:</span><span class="s2">&gt;9.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">kl</span><span class="si">:</span><span class="s2">&gt;11.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">entropy</span><span class="si">:</span><span class="s2">&gt;10.2f</span><span class="si">}</span><span class="s2">     </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"time </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">f</span><span class="p">(</span><span class="n">clinic</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">}</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">0</span><span class="p">)))</span>
+<span class="k">assert</span> <span class="n">high</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">yardstick</span><span class="p">[</span><span class="s2">"equal-stress rule"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">low</span><span class="p">[</span><span class="s2">"no mask"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>             <span class="c1"># no mask: worse than the rule</span>
+<span class="k">assert</span> <span class="n">high</span><span class="p">[</span><span class="s2">"raw reward"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.4</span> <span class="ow">and</span> <span class="n">low</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.8</span>                       <span class="c1"># raw reward: the critic hasn't learned</span>
+<span class="k">assert</span> <span class="n">low</span><span class="p">[</span><span class="s2">"lr 0.03"</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="ow">and</span> <span class="n">high</span><span class="p">[</span><span class="s2">"lr 3e-6"</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-3</span>              <span class="c1"># learning rate: KL too large or almost 0</span>
+<span class="k">assert</span> <span class="n">low</span><span class="p">[</span><span class="s2">"γ = 0.5"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.8</span> <span class="ow">and</span> <span class="n">low</span><span class="p">[</span><span class="s2">"γ = 0.5"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">high</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.1</span>      <span class="c1"># wrong γ: normal diagnostics, much worse score</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Assertions passed: the first four faults show up in the explained variance, the KL or the comparison with the rule; with the wrong γ all three diagnostics look normal, and only the yardstick shows it"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>seed    score   expl.var   largest KL    entropy   setting
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     13.7%      0.98      0.0511       0.01     normal
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     13.7%      0.97      0.0582       0.00     normal
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     13.7%      0.08      0.0125       0.03     raw reward
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     13.7%      0.08      0.0112       0.04     raw reward
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0    120.9%      0.26      0.0289       0.32     no mask
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     64.1%      0.54      0.0476       0.17     no mask
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     21.8%      0.97      2.4978       0.00     lr 0.03
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     39.1%      0.97      2.7377       0.00     lr 0.03
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     51.5%      0.08      0.0000       1.40     lr 3e-6
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     51.5%     -0.06      0.0000       1.35     lr 3e-6
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     39.1%      0.94      0.0694       0.02     γ = 0.5
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     39.1%      0.93      0.0627       0.03     γ = 0.5
+time 159 s
+Assertions passed: the first four faults show up in the explained variance, the KL or the comparison with the rule; with the wrong γ all three diagnostics look normal, and only the yardstick shows it
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=6b078e1e"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>One by one:</p>
+<ul>
+<li><strong>normal</strong>: the score is 13.7%, slightly better than the 16% of rollout. The explained variance is 0.97 or higher, the largest KL is about 0.05, and the entropy goes down to almost 0;</li>
+<li><strong>raw reward</strong>: the explained variance is only 0.08, so the critic has learned next to nothing. The score didn't suffer this time, because the problem is small and the actor could learn from the returns alone. Don't count on that luck in a harder problem;</li>
+<li><strong>no mask</strong>: the scores are 121% and 64%, much worse than the rule. The explained variance is low as well, because the large penalty is hard to predict. The clearest signal comes from the yardstick: without the 31% of the rule, you would only see that the score is better than the 309% of random, and might easily think "it is learning, just slowly";</li>
+<li><strong>lr 0.03</strong>: the largest KL is above 2, dozens of times the normal value. One step ruins the policy, the entropy soon drops to 0, there is no more exploration, and the two seeds stop at 22% and 39%;</li>
+<li><strong>lr 3e-6</strong>: the KL is almost 0 and the entropy is still about 1.4; the policy is much the same as at the start. This isn't "it can't learn" but "it hasn't started to learn";</li>
+<li><strong>γ = 0.5</strong>: explained variance, KL and entropy are <strong>all normal</strong>, but the score is 39%, worse than the rule. Nothing is wrong with the algorithm. It has worked hard on a different objective: it looks after the next few segments and ignores the costs further on.</li>
+</ul>
+<p>The last one is the most important: <strong>the diagnostic numbers only tell you that the algorithm is running normally, not that it is solving your problem.</strong> Only step 1 (the sum of rewards equals the objective) and step 4 (comparison with baselines) can find an error of that kind.</p>
+<p>Read the other way round, from symptom to cause, this gives the following table:</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to suspect first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The score is much worse than the rule</td>
+<td>Environment, mask; γ doesn't match the objective</td>
+</tr>
+<tr>
+<td>The explained variance stays close to 0</td>
+<td>Reward scale; learning rate too small; the observation lacks information that determines the cost (Exercise E)</td>
+</tr>
+<tr>
+<td>The KL is almost 0 and the entropy doesn't go down</td>
+<td>Learning rate too small, or too few training steps</td>
+</tr>
+<tr>
+<td>The KL sometimes exceeds 1 and the entropy soon reaches 0</td>
+<td>Learning rate too large</td>
+</tr>
+<tr>
+<td>All three numbers are normal, but the score is poor</td>
+<td>It isn't solving the same problem: γ, the sum of rewards, how the episode ends. Only if these are right is it a matter of method or budget</td>
+</tr>
+</tbody>
+</table>
+<p>The second half of step 1 hasn't been shown yet: fix one small instance and see whether the agent learns the optimum. The "normal" row is still 13.7% above the optimum. Is there still a fault in the environment or the algorithm, or is a whole family of beams simply harder? To find out, fix the specification to one beam (8 segments, volume limit 18, welding cost 20), leave everything else unchanged, and train again.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=5ee24053">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">OneBeam</span><span class="p">(</span><span class="n">BeamEnv</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Every episode uses the same beam."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">beam</span> <span class="o">=</span> <span class="n">SteppedBeam</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">v_max</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span> <span class="n">weld</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beam</span><span class="o">.</span><span class="n">start</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obs</span><span class="p">(),</span> <span class="p">{}</span>
+
+
+<span class="n">best_one</span> <span class="o">=</span> <span class="n">optimum</span><span class="p">(</span><span class="n">SteppedBeam</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">v_max</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span> <span class="n">weld</span><span class="o">=</span><span class="mf">20.0</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">MaskablePPO</span><span class="p">(</span><span class="s2">"MlpPolicy"</span><span class="p">,</span> <span class="n">OneBeam</span><span class="p">(),</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">n_steps</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">learn</span><span class="p">(</span><span class="mi">24_576</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">OneBeam</span><span class="p">()</span>
+    <span class="n">obs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+    <span class="n">design</span><span class="p">,</span> <span class="n">over</span> <span class="o">=</span> <span class="p">[],</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">over</span><span class="p">:</span>
+        <span class="n">action</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">action_masks</span><span class="o">=</span><span class="n">env</span><span class="o">.</span><span class="n">action_masks</span><span class="p">(),</span> <span class="n">deterministic</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">design</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="o">.</span><span class="n">H</span><span class="p">[</span><span class="n">action</span><span class="p">]))</span>
+        <span class="n">obs</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"seed </span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">: cost </span><span class="si">{</span><span class="n">true_cost</span><span class="p">(</span><span class="n">design</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, optimum </span><span class="si">{</span><span class="n">best_one</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, heights </span><span class="si">{</span><span class="n">design</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">true_cost</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.02</span> <span class="o">*</span> <span class="n">best_one</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>seed 0: cost 158.51, optimum 158.51, heights [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5]
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>seed 1: cost 158.51, optimum 158.51, heights [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5]
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>seed 2: cost 158.51, optimum 158.51, heights [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=70a206e5"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>All three seeds learn the optimal design (cost 158.51). So the environment, the reward, the mask and this set of hyperparameters work together without a fault. The remaining 13.7% on the family of beams comes from "one network has to handle 162 specifications (18 volume limits × 9 welding costs)". It takes more training or a better method, which is the subject of <a href="/teaching/rl4ed/en/advanced/02_learning_from_teachers/">Advanced Chapter 2</a> and <a href="/teaching/rl4ed/en/advanced/03_amortized_design/">Advanced Chapter 3</a>. Conversely, if the agent can't learn the optimum of one fixed beam, don't train on a family; go back to step 1.</p>
+</div>
+</div>
+</div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=28625fd4"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p><strong>Section summary</strong></p>
@@ -2750,6 +3177,7 @@ takes it from learning almost nothing to basically solving the task
 <li>For research, use a mature library. SB3 works in three steps: create the object, <code>learn</code>, <code>predict</code>. For problems with masks, use <code>MaskablePPO</code> from sb3-contrib; pass the mask yourself when you predict, and write <code>deterministic=True</code> when you evaluate.</li>
 <li>The default hyperparameters were chosen for standard tasks. Read them from the library you have and check them one by one. On the pendulum, changing only three of them takes the return from below −1000 to about −120.</li>
 <li>For design problems, first look at γ (use 1 if the objective is the total cost), at the size of observations and rewards, and at how <code>n_steps</code> relates to the episode length; and keep the ledger by the number of times the environment was actually called.</li>
+<li>When training doesn't work, check in order of cost: environment, reward scale, action mask, baselines, and hyperparameters last. Even if explained variance, KL and entropy are all normal, the agent may be solving a different problem (the example with γ = 0.5), so you always need baselines as a yardstick.</li>
 </ul>
 </div>
 </div>
@@ -2920,7 +3348,12 @@ $$</p>
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>5 segments, P2 = 2.5, σ_max = inf: exhaustive 82.593, dynamic programming 82.593, design (3.0, 2.0, 2.0, 2.0, 2.0)
 5 segments, P2 = 2.5, σ_max = 7.0: exhaustive 111.519, dynamic programming 111.519, design (3.0, 3.0, 2.0, 2.0, 1.0)
-Assertions passed: dynamic programming equals exhaustive search; all 200 random designs built within the mask
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Assertions passed: dynamic programming equals exhaustive search; all 200 random designs built within the mask
 are feasible, and their rewards sum to the independently computed −J
 </pre>
 </div>
@@ -3017,7 +3450,12 @@ are feasible, and their rewards sum to the independently computed −J
 full problem               584.0   J =  584.0, stress  16.0, feasible     3 3 3 3 3 3 1.5 1.5 1.5 1.5 1.5 1.5
 no stress limit            545.2   J =  545.2, stress  18.0, infeasible   3 3 3 3 3 3 3 1.5 1.5 1 1 1
 load case 1 only           484.7   J =  602.1, stress  12.0, feasible     3 3 3 3 3 2 2 2 2 2 1 1
-neither                    484.7   J =  602.1, stress  12.0, feasible     3 3 3 3 3 2 2 2 2 2 1 1
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>neither                    484.7   J =  602.1, stress  12.0, feasible     3 3 3 3 3 2 2 2 2 2 1 1
 
 Optimal solution of the full problem: C1 = 480.0, C2 = 544.0, welds 1, volume 27
 Assertions passed: removing the stress constraint or the second load case changes the optimal solution,
@@ -3157,7 +3595,7 @@ rollout x2             J =  592.7 ( 1.5%)  model calls   1,388  distinct  30    
 </div>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>dynamic programming    J =  584.0 ( 0.0%)  model calls  63,266  distinct  39    0.32 s  25,118 states
+<pre>dynamic programming    J =  584.0 ( 0.0%)  model calls  63,266  distinct  39    0.54 s  25,118 states
 RTDP                   J =  584.0 ( 0.0%)  model calls   2,132  distinct  33    0.02 s  84 trajectories, 302 states, proven optimal
 Assertions passed: RTDP and dynamic programming give the same optimal solution,
 and RTDP needs less than one tenth of the model calls
@@ -3201,7 +3639,12 @@ and RTDP needs less than one tenth of the model calls
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>Change any 1 segment(s) of the rollout design: lowest cost 592.7
 Change any 2 segment(s) of the rollout design: lowest cost 592.7
-Change any 3 segment(s) of the rollout design: lowest cost 592.7
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Change any 3 segment(s) of the rollout design: lowest cost 592.7
 Rollout design 592.7; it differs from the optimal design in 4 segments
 </pre>
 </div>
@@ -3256,8 +3699,13 @@ Rollout design 592.7; it differs from the optimal design in 4 segments
 <div class="output">
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>Q-learning, eps=0      J =  584.0 ( 0.0%)  model calls   2,340  distinct  30    0.03 s  695 states, proven optimal when it stops
-ε = 0.1, 5 seeds, number of calls until the optimal design first appears: [2508, 2328, 2556, 2400, 2484]
+<pre>Q-learning, eps=0      J =  584.0 ( 0.0%)  model calls   2,340  distinct  30    0.04 s  695 states, proven optimal when it stops
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>ε = 0.1, 5 seeds, number of calls until the optimal design first appears: [2508, 2328, 2556, 2400, 2484]
 </pre>
 </div>
 </div>
@@ -3443,7 +3891,7 @@ Rollout design 592.7; it differs from the optimal design in 4 segments
 <pre>defaults  seed 4: final policy 1.6%, best design seen 1.5% (found at call  1,260), 16,384 calls in total
 
 Network of seed 0, mask forgotten when predicting: volume 36 (limit 27), max stress 12.0 (limit 16), infeasible
-About 5 s per seed
+About 7 s per seed
 </pre>
 </div>
 </div>
@@ -3515,8 +3963,8 @@ About 5 s per seed
 <div class="output">
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>MaskablePPO, 1 seed    J =  584.0 ( 0.0%)  model calls  14,400  distinct  38    4.86 s  median of 5 seeds, best design seen
-MaskablePPO, best of 5 J =  584.0 ( 0.0%)  model calls  72,000  distinct  39   24.28 s  cost of all 5 seeds counted
+<pre>MaskablePPO, 1 seed    J =  584.0 ( 0.0%)  model calls  14,400  distinct  38    6.77 s  median of 5 seeds, best design seen
+MaskablePPO, best of 5 J =  584.0 ( 0.0%)  model calls  72,000  distinct  39   33.85 s  cost of all 5 seeds counted
 </pre>
 </div>
 </div>
@@ -4337,6 +4785,7 @@ $$</p>
 <li><strong>The break-even point</strong> $N^*=\lceil C_\text{offline}/(c_\text{classical}-c_\text{policy})\rceil$ only makes sense at equal quality, and the policy's cost per design has to include one verification run. It depends on who the opponent is and what you count: the same data gives 22 designs in model calls and 83 designs in distinct simulations.</li>
 <li><strong>Write unit tests for environments</strong>: <code>check_env</code> only covers the interface. Check the mask, the sum of rewards and the way episodes end with independently written functions.</li>
 <li><strong>Default hyperparameters weren't made for design problems</strong>: check γ, normalization, reward scaling and <code>n_steps</code>.</li>
+<li><strong>When training doesn't work</strong>, check the environment, the reward scale, the action mask and the baselines first, and tune hyperparameters last. Normal diagnostics don't mean that the agent is solving your problem.</li>
 <li><strong>Capstone project</strong>: first confirm that every constraint matters, then find the strongest baseline. For a single, deterministic design problem with a compact state, learning isn't worth it; it only has a chance when a family of problems has to be solved again and again.</li>
 </ul>
 <h3 id="Decision-table:-problem-features-→-what-to-try-first-(short-version)">Decision table: problem features → what to try first (short version)<a class="anchor-link" href="#Decision-table:-problem-features-→-what-to-try-first-(short-version)">¶</a></h3><p>Read from top to bottom, and try the first row that fits. Learning methods come last; go further down only if the earlier rows don't work. Some methods in the table (the adjoint method, CMA-ES, Bayesian optimization, imitation learning, surrogate models) are only explained in the Advanced part; the last column says where. For now it is enough to see where learning methods stand in the order.</p>
@@ -4505,6 +4954,13 @@ $$</p>
 <td>Handwritten code isn't as thoroughly tested as a library; the defaults of a library change with the version, and some don't suit design problems</td>
 <td>Shows how handwritten code corresponds to SB3 2.9, and reads the default hyperparameters on the spot</td>
 <td>5.7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tuning the learning rate and the network size as soon as training doesn't work</td>
+<td>The fault is often in the environment, the reward, the mask or γ, and tuning spends the budget without finding it; with γ = 0.5 all diagnostics are normal, but the score is 25 percentage points worse</td>
+<td>Checks in order of cost, and first confirms on one fixed small instance that the optimum can be learned</td>
+<td>5.7, training doesn't work</td>
 </tr>
 </tbody>
 </table>
@@ -4872,7 +5328,12 @@ Sum of the maxima of the steps (wrong): -8.0
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>The variant (optimum of the original problem: 584.0):
-rule     J = 646.0, model calls 12, distinct simulations 12,  3 3 3 3 3 2.5 2 2 2 1.5 1 1
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>rule     J = 646.0, model calls 12, distinct simulations 12,  3 3 3 3 3 2.5 2 2 2 1.5 1 1
 rollout  J = 630.2, model calls 134, distinct simulations 18,  3 3 3 3 3 2.5 2.5 2 1.5 1.5 1 1
 RTDP     J = 627.9, model calls 1,800, distinct simulations 30,  3 3 3 3 3 2.5 2 1.5 1.5 1.5 1.5 1.5
 </pre>
@@ -4881,7 +5342,7 @@ RTDP     J = 627.9, model calls 1,800, distinct simulations 30,  3 3 3 3 3 2.5 2
 </div>
 </div>
 </div>
-</div><nav class="rl-pager"><a class="rl-pager__prev" href="/teaching/rl4ed/en/basics/04_policy_optimization/"><small>Previous</small>Chapter 4: Optimizing Policies Directly</a><a class="rl-pager__next" href="/teaching/rl4ed/en/advanced/00_overview/"><small>Next</small>Advanced · Overview</a></nav>
+</div><nav class="rl-pager"><a class="rl-pager__prev" href="/teaching/rl4ed/en/basics/04_policy_optimization/"><small>Previous</small>Chapter 4: Optimizing Policies Directly</a><a class="rl-pager__next" href="/teaching/rl4ed/en/advanced/00_overview/"><small>Next</small>Advanced · Overview</a></nav><p class="rl-note rl-license">Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; code: MIT (<a href="/files/rl4ed/LICENSE.txt">details</a>). Found a mistake? <a href="https://github.com/jiyess/jiyess.github.io/issues/new?title=%5BRL4ED%5D%20basics%2F05_evaluation_practice%3A%20&amp;body=Page%3A%20basics%2F05_evaluation_practice%0ASection%2C%20sentence%20or%20code%20cell%3A%0AWhat%20is%20wrong%3A%0A%28For%20code%20errors%2C%20please%20paste%20the%20full%20error%20message%20and%20say%20whether%20you%20ran%20it%20on%20Colab%20or%20locally.%29%0A" target="_blank" rel="noopener">Report it on GitHub</a>.</p>
 {% endraw %}
 <script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

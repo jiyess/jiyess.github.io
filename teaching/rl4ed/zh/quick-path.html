@@ -1,0 +1,202 @@
+---
+layout: single
+title: "快速路线（15–20 小时）"
+permalink: /teaching/rl4ed/zh/quick-path/
+author_profile: false
+share: false
+comments: false
+rl4ed_lang: zh
+rl4ed_alt: /teaching/rl4ed/en/quick-path/
+---
+<link rel="stylesheet" href="/assets/css/rl4ed-notebook.css">
+<script>window.RL4ED_PAGE = {lang: "zh", alt: "/teaching/rl4ed/en/quick-path/"};</script>
+<script src="/assets/js/rl4ed-notebook.js"></script>
+{% raw %}
+<nav class="rl-bar"><a class="rl-bar__home" href="/teaching/rl4ed/">← 教程目录</a></nav><div class="rl-nb rl-doc">
+<p>给时间不多、想先弄清“强化学习对我的设计问题有没有用”的读者。从全书挑出 25 个小节，约 <strong>18 小时</strong>（按篇幅估算，没有用真实的读者测过；不含练习）。</p>
+<p><strong>读完能做到</strong>：把一个设计问题写成环境；知道有模型时先试什么；看懂 PPO 在做什么，并用现成的库跑起来；判断结果可不可信，算出训练要做多少件设计才回本。</p>
+<p><strong>这条路线不讲</strong>：向规划器学习、一个策略服务一族设计、约束处理、桁架和拓扑优化的案例。它们在进阶篇，而学习真正划算的场合多半要用到前两样，所以打算认真做的话，读完这条路线再走<a href="/teaching/rl4ed/zh/core-path/">核心学习路径</a>。</p>
+<p><strong>怎么读</strong></p>
+<ul>
+<li>按下面的顺序读。碰到没读过的内容，先看那一节末尾的「本节小结」，通常就够了；</li>
+<li>在线读就行，输出都保存在页面里。想自己运行时，从那一章的开头依次运行，因为后面的单元要用前面定义的函数；</li>
+<li>「⚪ 选读」都跳过。练习可以不做；想检验自己，做基础 1 的练习 E（给梁换一个动作掩码）。</li>
+</ul>
+<h2>第一步：把设计写成决策问题（约 3.5 小时）</h2>
+<table>
+<thead>
+<tr>
+<th>小节</th>
+<th>内容</th>
+<th>约几分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础 1：<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.1-设计是一连串决策吗">1.1 设计是一连串决策吗</a></td>
+<td>判断自己的问题是不是一连串决策，什么时候根本不需要强化学习</td>
+<td>35</td>
+</tr>
+<tr>
+<td>基础 1：<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.2-马尔可夫过程与马尔可夫奖励过程">1.2 马尔可夫过程与马尔可夫奖励过程</a></td>
+<td>回报、价值和贝尔曼方程，后面处处要用</td>
+<td>50</td>
+</tr>
+<tr>
+<td>基础 1：<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.3-马尔可夫决策过程">1.3 马尔可夫决策过程</a></td>
+<td>动作和策略；最优价值是什么</td>
+<td>40</td>
+</tr>
+<tr>
+<td>基础 1：<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.4-蒙特卡洛估计与占用度量">1.4 蒙特卡洛估计与占用度量</a></td>
+<td>蒙特卡洛估计：用很多次试验的平均值代替期望，学习算法都建立在它上面</td>
+<td>50</td>
+</tr>
+<tr>
+<td>基础 1：<a href="/teaching/rl4ed/zh/basics/01_design_as_decisions/#1.5-把阶梯悬臂梁写成-MDP">1.5 把阶梯悬臂梁写成 MDP</a></td>
+<td>贯穿全书的阶梯悬臂梁：状态、奖励、动作掩码怎么设计</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<h2>第二步：有模型时，先看规划能做到多好（约 2.5 小时）</h2>
+<table>
+<thead>
+<tr>
+<th>小节</th>
+<th>内容</th>
+<th>约几分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础 2：<a href="/teaching/rl4ed/zh/basics/02_planning/#2.3-价值迭代">2.3 价值迭代</a></td>
+<td>价值迭代，动态规划的基本动作</td>
+<td>25</td>
+</tr>
+<tr>
+<td>基础 2：<a href="/teaching/rl4ed/zh/basics/02_planning/#2.5-用动态规划精确求解阶梯悬臂梁">2.5 用动态规划精确求解阶梯悬臂梁</a></td>
+<td>用动态规划求出梁的精确最优解，作为以后比较的标准</td>
+<td>50</td>
+</tr>
+<tr>
+<td>基础 2：<a href="/teaching/rl4ed/zh/basics/02_planning/#2.6-rollout：从一条设计规则出发">2.6 rollout：从一条设计规则出发</a></td>
+<td>rollout：从一条设计规则出发，花很少的仿真就能改进</td>
+<td>45</td>
+</tr>
+<tr>
+<td>基础 2：<a href="/teaching/rl4ed/zh/basics/02_planning/#2.9-账本：同一个问题，各种规划方法花了多少">2.9 账本：同一个问题，各种规划方法花了多少</a></td>
+<td>账本：仿真次数的三种数法</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<h2>第三步：核心的学习算法（约 6 小时）</h2>
+<table>
+<thead>
+<tr>
+<th>小节</th>
+<th>内容</th>
+<th>约几分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础 3：<a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.1-蒙特卡洛与时序差分">3.1 蒙特卡洛与时序差分</a></td>
+<td>没有模型时，怎样从一次次试验里估计价值</td>
+<td>30</td>
+</tr>
+<tr>
+<td>基础 3：<a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.2-SARSA-与-Q-learning">3.2 SARSA 与 Q-learning</a></td>
+<td>Q-learning：边试边学，直接学最优价值</td>
+<td>30</td>
+</tr>
+<tr>
+<td>基础 3：<a href="/teaching/rl4ed/zh/basics/03_value_learning/#3.4-用-Q-learning-设计悬臂梁">3.4 用 Q-learning 设计悬臂梁</a></td>
+<td>用带掩码的 Q-learning 设计梁；罚分太小会怎样</td>
+<td>55</td>
+</tr>
+<tr>
+<td>基础 3：<a href="/teaching/rl4ed/zh/basics/03_value_learning/#PyTorch-最小入门">PyTorch 最小入门</a></td>
+<td>没用过 PyTorch 的先读这一小段，用过的跳过</td>
+<td>35</td>
+</tr>
+<tr>
+<td>基础 4：<a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.1-策略梯度定理">4.1 策略梯度定理</a></td>
+<td>策略梯度：直接改策略</td>
+<td>40</td>
+</tr>
+<tr>
+<td>基础 4：<a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.2-REINFORCE-与基线">4.2 REINFORCE 与基线</a></td>
+<td>最简单的策略梯度算法，以及怎样减小它的噪声</td>
+<td>40</td>
+</tr>
+<tr>
+<td>基础 4：<a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.3-Actor-Critic-与-GAE">4.3 Actor-Critic 与 GAE</a></td>
+<td>用一个价值网络帮策略判断动作的好坏</td>
+<td>40</td>
+</tr>
+<tr>
+<td>基础 4：<a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.5-PPO">4.5 PPO</a></td>
+<td>PPO，工程里最常用的算法</td>
+<td>30</td>
+</tr>
+<tr>
+<td>基础 4：<a href="/teaching/rl4ed/zh/basics/04_policy_optimization/#4.6-用带掩码的-PPO-设计悬臂梁">4.6 用带掩码的 PPO 设计悬臂梁</a></td>
+<td>用带掩码的 PPO 设计同一根梁，和规划比账本</td>
+<td>55</td>
+</tr>
+</tbody>
+</table>
+<h2>第四步：判断结果能不能信、值不值得（约 6 小时）</h2>
+<table>
+<thead>
+<tr>
+<th>小节</th>
+<th>内容</th>
+<th>约几分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础 5：<a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.1-一次运行不算结论">5.1 一次运行不算结论</a></td>
+<td>为什么一次运行不算结论</td>
+<td>60</td>
+</tr>
+<tr>
+<td>基础 5：<a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.5-账本与平衡点">5.5 账本与平衡点</a></td>
+<td>平衡点：做多少件设计，训练才回本</td>
+<td>55</td>
+</tr>
+<tr>
+<td>基础 5：<a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.6-自定义环境的检查清单">5.6 自定义环境的检查清单</a></td>
+<td>自己写的环境怎么测试</td>
+<td>35</td>
+</tr>
+<tr>
+<td>基础 5：<a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.7-从手写到-SB3">5.7 从手写到 SB3</a></td>
+<td>改用现成的库；训练不动时先查什么</td>
+<td>50</td>
+</tr>
+<tr>
+<td>基础 5：<a href="/teaching/rl4ed/zh/basics/05_evaluation_practice/#5.8-综合项目：双工况、有应力约束的悬臂梁">5.8 综合项目：双工况、有应力约束的悬臂梁</a></td>
+<td>综合项目：在一个问题上从头到尾做一遍</td>
+<td>90</td>
+</tr>
+<tr>
+<td>进阶 6：<a href="/teaching/rl4ed/zh/advanced/06_classical_optimization/#6.8-分界线">6.8 分界线</a></td>
+<td>“问题特征 → 方法”决策表，只读文字和表</td>
+<td>30</td>
+</tr>
+<tr>
+<td>进阶 7：<a href="/teaching/rl4ed/zh/advanced/07_capstone/#7.9-什么时候划算">7.9 什么时候划算</a></td>
+<td>拿到新问题时照着问的判断流程，只读文字和表</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>读完以后：要用到自己的问题上，先按基础 5.6 节的清单测试环境，训练不动时按基础 5.7 节末尾的顺序查。想系统地学，走<a href="/teaching/rl4ed/zh/core-path/">核心学习路径</a>，读过的小节可以跳过。</p>
+</div><p class="rl-note rl-license">文字和图用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY 4.0</a>，代码用 MIT 许可（<a href="/files/rl4ed/LICENSE.txt">说明</a>）。发现错误？<a href="https://github.com/jiyess/jiyess.github.io/issues/new?title=%5BRL4ED%5D%20quick-path%3A%20&amp;body=%E9%A1%B5%E9%9D%A2%EF%BC%9Aquick-path%0A%E5%93%AA%E4%B8%80%E8%8A%82%E3%80%81%E5%93%AA%E4%B8%80%E5%8F%A5%E6%88%96%E5%93%AA%E4%B8%AA%E4%BB%A3%E7%A0%81%E5%8D%95%E5%85%83%EF%BC%9A%0A%E5%93%AA%E9%87%8C%E4%B8%8D%E5%AF%B9%EF%BC%9A%0A%EF%BC%88%E4%BB%A3%E7%A0%81%E6%8A%A5%E9%94%99%E8%AF%B7%E8%B4%B4%E5%87%BA%E5%AE%8C%E6%95%B4%E7%9A%84%E9%94%99%E8%AF%AF%E4%BF%A1%E6%81%AF%EF%BC%8C%E5%B9%B6%E8%AF%B4%E6%98%8E%E6%98%AF%E5%9C%A8%20Colab%20%E8%BF%98%E6%98%AF%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%EF%BC%89%0A" target="_blank" rel="noopener">在 GitHub 上告诉我</a>。</p>
+{% endraw %}
+<script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

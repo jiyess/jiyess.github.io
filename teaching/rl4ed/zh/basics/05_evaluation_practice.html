@@ -35,7 +35,7 @@ rl4ed_alt: /teaching/rl4ed/en/basics/05_evaluation_practice/
 <li>把调参和测试分开，把调参的花费算进账本；</li>
 <li>分清“模型调用”“不重复仿真”和“整体求解”，用对的口径计算摊销平衡点，给出它的不确定性，正确处理“质量不同”的比较；</li>
 <li>给自定义环境写单元测试，抓住 <code>check_env</code> 抓不到的错误；</li>
-<li>使用 SB3 和 sb3-contrib，知道哪些默认超参数不适合设计问题；</li>
+<li>使用 SB3 和 sb3-contrib，知道哪些默认超参数不适合设计问题，训练不动时知道按什么顺序查；</li>
 <li>独立完成一次“学习值不值得”的完整评估。</li>
 </ol>
 <p><strong>小节目录</strong></p>
@@ -80,7 +80,7 @@ rl4ed_alt: /teaching/rl4ed/en/basics/05_evaluation_practice/
 </tr>
 <tr>
 <td>5.7 从手写到 SB3</td>
-<td>接口对照、默认超参数的陷阱</td>
+<td>接口对照、默认超参数的陷阱、训练不动时的检查顺序</td>
 <td>Raffin et al. 2021（SB3，JMLR）；Huang et al. 2022（CleanRL，JMLR）</td>
 </tr>
 <tr>
@@ -587,7 +587,7 @@ $$</p>
 <div class="output">
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>用时 56 s
+<pre>用时 105 s
 种子   曲线峰值   峰值网络重新评估   最后的网络（确定性）   最后的网络（随机动作）
   0        500            496                464                  233
   1        500            476                500                  310
@@ -709,13 +709,13 @@ $$</p>
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>回合数   Q 值自称的成本   贪心设计的真实成本
   200        364（-45%）         1609（+143%）
-  300        443（-33%）         1316（+99%）
 </pre>
 </div>
 </div>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>  600        661（+0%）          661（-0%）
+<pre>  300        443（-33%）         1316（+99%）
+  600        661（+0%）          661（-0%）
 断言通过：没收敛时，Q 值自称比最优（661）还好，真实成本却高得多
 </pre>
 </div>
@@ -1089,12 +1089,7 @@ $$</p>
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>样本数   自助法区间的覆盖率   t 区间的覆盖率   （名义值 95%）
    5            83.4%              94.2%
-</pre>
-</div>
-</div>
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>  10            89.6%              94.5%
+  10            89.6%              94.5%
 </pre>
 </div>
 </div>
@@ -1471,16 +1466,16 @@ Q-learning            6.1%      3.6%     3.7%   [ 2.7%,   5.0%]       2%   8%   
 20 组不同配置                 1              6.5%              29.8%
 20 组不同配置                 3             12.8%              29.9%
 20 组不同配置                10             19.2%              27.8%
-20 组不同配置                20             21.1%              25.6%
-20 组相同配置                 1             13.8%              32.0%
-20 组相同配置                 3             17.1%              32.4%
-20 组相同配置                10             23.2%              33.1%
 </pre>
 </div>
 </div>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>20 组相同配置                20             26.0%              34.3%
+<pre>20 组不同配置                20             21.1%              25.6%
+20 组相同配置                 1             13.8%              32.0%
+20 组相同配置                 3             17.1%              32.4%
+20 组相同配置                10             23.2%              33.1%
+20 组相同配置                20             26.0%              34.3%
 
 全部 40 个实例上：最好的配置 21.9%，相同配置的真实水平 31.6%
 断言通过：验证成绩明显好于测试成绩；配置完全相同时，“调参”也会显示出虚假的进步
@@ -1542,7 +1537,12 @@ Q-learning            6.1%      3.6%     3.7%   [ 2.7%,   5.0%]       2%   8%   
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>     5                     29.6%                     24,000
     10                     28.4%                     48,000
-    20                     27.8%                     96,000
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>    20                     27.8%                     96,000
 </pre>
 </div>
 </div>
@@ -2631,7 +2631,7 @@ evaluate_policy   deterministic = True
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>gamma=0.9, lr=1e-3, n_steps=1024      -124     -123
-用时 53 s
+用时 108 s
 断言通过：同一个库、同样的步数，只改三个超参数，从几乎没学到变成基本解决
 </pre>
 </div>
@@ -2711,6 +2711,413 @@ evaluate_policy   deterministic = True
 </div>
 </div>
 </div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=8c0338ac"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h4 id="训练不动时，先查什么">训练不动时，先查什么<a class="anchor-link" href="#训练不动时，先查什么">¶</a></h4><p>把前面的做法搬到自己的问题上，第一次训练多半不成功：成绩不涨，或者涨到一半就停住。这时最容易想到的是调学习率、加大网络。可是每试一次都要重新训练几个种子，试十次预算就没了，而毛病常常根本不在那里。</p>
+<p>更省钱的办法是<strong>按检查的花费从小到大查</strong>。前四步都不用反复训练，排除了它们，才轮到调超参数：</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>查什么</th>
+<th>怎么查</th>
+<th>不对会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>环境</td>
+<td>过一遍 5.6 节的清单；再固定一个已知最优解的小实例，看能不能学到最优</td>
+<td>智能体在认真地解另一个问题</td>
+</tr>
+<tr>
+<td>2</td>
+<td>奖励尺度</td>
+<td>用随机策略走几十个回合，打印每一步的奖励：量级应当在 1 左右</td>
+<td>价值函数学不动，策略的更新也被拖小</td>
+</tr>
+<tr>
+<td>3</td>
+<td>动作掩码</td>
+<td>采样、更新、预测三处是不是都用了（基础 4.6 节）；数一数不可行的动作出现过几次，应当是 0</td>
+<td>大量数据花在学“什么不能做”上</td>
+</tr>
+<tr>
+<td>4</td>
+<td>基线</td>
+<td>在同一批测试实例上，算出随机策略、规则、rollout 的成绩</td>
+<td>不知道现在的成绩算好还是算差</td>
+</tr>
+<tr>
+<td>5</td>
+<td>超参数</td>
+<td>先看 γ 和目标是否一致，再看学习率；一次只改一个，每个设置跑几个种子，花费记账（5.4 节）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>第 4 步像给成绩准备一把<strong>尺子</strong>。只说“平均回报 −3.2”，看不出好坏；说“比最优高 14%，规则是 31%，随机是 309%”，就清楚了。</p>
+<p>训练过程里还有三个数能帮忙判断。SB3 每次更新都会算好，不用自己写：</p>
+<ul>
+<li><strong>解释方差</strong>（<code>explained_variance</code>）：Critic 的预测说中了多少，公式是 $1-\mathrm{Var}(\text{回报}-\text{预测})/\mathrm{Var}(\text{回报})$。手算一个例子：四个状态的回报是 −2、−4、−6、−8，方差是 5。预测是 −2.5、−3.5、−6.5、−7.5 时，误差是 0.5、−0.5、0.5、−0.5，方差 0.25，解释方差是 $1-0.25/5=0.95$；四个都猜 −5 时，误差的方差还是 5，解释方差是 0。所以接近 1 是学会了，接近 0 等于只会猜平均数，负数比猜平均数还差；</li>
+<li><strong>KL</strong>（<code>approx_kl</code>）：一次更新让策略变了多少（基础 4.4 节），正常在 0.01 的量级。几乎是 0，说明策略没有在动；超过 1，说明一步就把策略改得面目全非；</li>
+<li><strong>熵</strong>（基础 4.1 节）：策略还有多随机。5 个动作完全随机时是 $\ln5=1.61$，有掩码时更低一些；训练中应当慢慢下降。<code>entropy_loss</code> 是它的相反数。</li>
+</ul>
+<p>下面故意造几种毛病，看这三个数和那把尺子各能发现什么。环境用 5.6 节的 <code>BeamEnv</code>，每回合抽一根新梁；成绩在 40 根没训练过的梁上量，是平均比最优高百分之几。先准备工具：<code>RawReward</code> 是奖励没有缩放的环境；<code>Watch</code> 是 SB3 的回调（5.1 节用过），每次更新后抄下三个数；<code>mean_gap(choose)</code> 计算成绩；最后几行造尺子。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=d041c51a">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RawReward</span><span class="p">(</span><span class="n">BeamEnv</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""毛病一：奖励没有缩放，每一步是几十到几百。"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">):</span>
+        <span class="n">obs</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">obs</span><span class="p">,</span> <span class="n">r</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">reward_scale</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Watch</span><span class="p">(</span><span class="n">BaseCallback</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""每次更新之后，抄下 SB3 记录的三个数：解释方差、KL、熵。"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_on_rollout_start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                        <span class="c1"># 下一批采样开始之前，日志里还是上一次更新的数</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">name_to_value</span>
+        <span class="k">if</span> <span class="s2">"train/approx_kl"</span> <span class="ow">in</span> <span class="n">v</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">v</span><span class="p">[</span><span class="s2">"train/explained_variance"</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="s2">"train/approx_kl"</span><span class="p">],</span> <span class="o">-</span><span class="n">v</span><span class="p">[</span><span class="s2">"train/entropy_loss"</span><span class="p">]))</span>
+
+    <span class="n">_on_training_end</span> <span class="o">=</span> <span class="n">_on_rollout_start</span>                <span class="c1"># 最后一次更新也要记</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_gap</span><span class="p">(</span><span class="n">choose</span><span class="p">,</span> <span class="n">n_test</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""在没训练过的梁上，成本平均比最优高多少；choose(env, obs) 返回动作。"""</span>
+    <span class="n">gaps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_test</span><span class="p">):</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="n">BeamEnv</span><span class="p">()</span>
+        <span class="n">obs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">10_000</span> <span class="o">+</span> <span class="n">s</span><span class="p">)</span>
+        <span class="n">J</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="p">{}</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">over</span><span class="p">:</span>
+            <span class="n">obs</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">choose</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">))</span>
+            <span class="n">J</span> <span class="o">-=</span> <span class="n">r</span> <span class="o">*</span> <span class="n">env</span><span class="o">.</span><span class="n">reward_scale</span>
+        <span class="n">gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="n">info</span> <span class="k">else</span> <span class="n">J</span> <span class="o">/</span> <span class="n">optimum</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>              <span class="c1"># 出现不可行的动作，记成无穷大</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">gaps</span><span class="p">))</span>
+
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">yardstick</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"随机（按掩码）"</span><span class="p">:</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_masks</span><span class="p">())))),</span>
+    <span class="s2">"等强度规则"</span><span class="p">:</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="n">rule_equal_stress</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="p">,</span> <span class="n">env</span><span class="o">.</span><span class="n">state</span><span class="p">)),</span>
+    <span class="s2">"rollout"</span><span class="p">:</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="n">rollout_policy</span><span class="p">(</span><span class="n">rule_equal_stress</span><span class="p">)(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="p">,</span> <span class="n">env</span><span class="o">.</span><span class="n">state</span><span class="p">)),</span>
+<span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"尺子，平均比最优高："</span> <span class="o">+</span> <span class="s2">"，"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">yardstick</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+<span class="n">returns</span><span class="p">,</span> <span class="n">guesses</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">7.5</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">returns</span> <span class="o">-</span> <span class="n">guesses</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">returns</span><span class="p">),</span> <span class="mf">0.95</span><span class="p">)</span>        <span class="c1"># 手算的解释方差</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>尺子，平均比最优高：随机（按掩码） 309%，等强度规则 31%，rollout 16%
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=b96e0345"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>尺子有了：随机策略比最优高 309%，规则 31%，rollout 16%。下面用六种设置各训练 24,576 步（3,072 根梁），每种 2 个种子。除了注明的那一处，其余都和“正常”相同（<code>MaskablePPO</code>，γ = 1，<code>n_steps=512</code>，也就是每次更新用 64 根完整的梁）：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>改了什么</th>
+<th>属于上面哪一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常</td>
+<td>不改</td>
+<td>—</td>
+</tr>
+<tr>
+<td>奖励没缩放</td>
+<td>用 <code>RawReward</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>忘了掩码</td>
+<td>用普通的 <code>PPO</code>，训练和预测都不看掩码；选到不可行的动作，回合带惩罚结束</td>
+<td>3</td>
+</tr>
+<tr>
+<td>学习率 0.03</td>
+<td>默认值的 100 倍</td>
+<td>5</td>
+</tr>
+<tr>
+<td>学习率 3e-6</td>
+<td>默认值的百分之一</td>
+<td>5</td>
+</tr>
+<tr>
+<td>γ = 0.5</td>
+<td>目标是总成本，却打了很重的折扣：四步以后的成本只算 $0.5^4=1/16$</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>输出的每一行是一次训练：成绩；解释方差（最后 5 次更新的平均）；整个训练中最大的一次 KL；训练结束时的熵。先别看后面的解释，自己猜一猜哪几种能从后三列看出来。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=7cb1cafe">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">cases</span> <span class="o">=</span> <span class="p">{</span>                                               <span class="c1"># 名称: (环境, 算法, 改动的超参数)</span>
+    <span class="s2">"正常"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="p">{}),</span>
+    <span class="s2">"奖励没缩放"</span><span class="p">:</span> <span class="p">(</span><span class="n">RawReward</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="p">{}),</span>
+    <span class="s2">"忘了掩码"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">PPO</span><span class="p">,</span> <span class="p">{}),</span>
+    <span class="s2">"学习率 0.03"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">3e-2</span><span class="p">)),</span>
+    <span class="s2">"学习率 3e-6"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">3e-6</span><span class="p">)),</span>
+    <span class="s2">"γ = 0.5"</span><span class="p">:</span> <span class="p">(</span><span class="n">BeamEnv</span><span class="p">,</span> <span class="n">MaskablePPO</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">gamma</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)),</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train_and_score</span><span class="p">(</span><span class="n">make</span><span class="p">,</span> <span class="n">algo</span><span class="p">,</span> <span class="n">change</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""训练一次，返回（成绩，解释方差，最大的 KL，最后的熵）。"""</span>
+    <span class="n">watch</span> <span class="o">=</span> <span class="n">Watch</span><span class="p">()</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">algo</span><span class="p">(</span><span class="s2">"MlpPolicy"</span><span class="p">,</span> <span class="n">make</span><span class="p">(),</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="s2">"gamma"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"n_steps"</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span> <span class="o">**</span><span class="n">change</span><span class="p">})</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">learn</span><span class="p">(</span><span class="mi">24_576</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="n">watch</span><span class="p">)</span>
+    <span class="n">masks</span> <span class="o">=</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">:</span> <span class="p">{</span><span class="s2">"action_masks"</span><span class="p">:</span> <span class="n">env</span><span class="o">.</span><span class="n">action_masks</span><span class="p">()})</span> <span class="k">if</span> <span class="n">algo</span> <span class="ow">is</span> <span class="n">MaskablePPO</span> <span class="k">else</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">:</span> <span class="p">{})</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">mean_gap</span><span class="p">(</span><span class="k">lambda</span> <span class="n">env</span><span class="p">,</span> <span class="n">obs</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">deterministic</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">masks</span><span class="p">(</span><span class="n">env</span><span class="p">))[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">ev</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">entropy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">watch</span><span class="o">.</span><span class="n">log</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">score</span><span class="p">,</span> <span class="n">ev</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">kl</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">entropy</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="n">clinic</span><span class="p">,</span> <span class="n">t0</span> <span class="o">=</span> <span class="p">{},</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"种子     成绩   解释方差   最大的 KL   最后的熵   设置"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">clinic</span><span class="p">[</span><span class="n">name</span><span class="p">,</span> <span class="n">seed</span><span class="p">]</span> <span class="o">=</span> <span class="n">score</span><span class="p">,</span> <span class="n">ev</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">entropy</span> <span class="o">=</span> <span class="n">train_and_score</span><span class="p">(</span><span class="o">*</span><span class="n">case</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seed</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s2">&gt;9.1%</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ev</span><span class="si">:</span><span class="s2">&gt;9.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">kl</span><span class="si">:</span><span class="s2">&gt;11.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">entropy</span><span class="si">:</span><span class="s2">&gt;10.2f</span><span class="si">}</span><span class="s2">     </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"用时 </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">f</span><span class="p">(</span><span class="n">clinic</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">}</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">0</span><span class="p">)))</span>
+<span class="k">assert</span> <span class="n">high</span><span class="p">[</span><span class="s2">"正常"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">yardstick</span><span class="p">[</span><span class="s2">"等强度规则"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">low</span><span class="p">[</span><span class="s2">"忘了掩码"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>             <span class="c1"># 忘了掩码：连规则都不如</span>
+<span class="k">assert</span> <span class="n">high</span><span class="p">[</span><span class="s2">"奖励没缩放"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.4</span> <span class="ow">and</span> <span class="n">low</span><span class="p">[</span><span class="s2">"正常"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.8</span>                       <span class="c1"># 奖励没缩放：Critic 没学会</span>
+<span class="k">assert</span> <span class="n">low</span><span class="p">[</span><span class="s2">"学习率 0.03"</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="ow">and</span> <span class="n">high</span><span class="p">[</span><span class="s2">"学习率 3e-6"</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-3</span>              <span class="c1"># 学习率：KL 太大或几乎为 0</span>
+<span class="k">assert</span> <span class="n">low</span><span class="p">[</span><span class="s2">"γ = 0.5"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.8</span> <span class="ow">and</span> <span class="n">low</span><span class="p">[</span><span class="s2">"γ = 0.5"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">high</span><span class="p">[</span><span class="s2">"正常"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.1</span>      <span class="c1"># γ 不对：诊断数正常，成绩差得多</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"断言通过：前四种毛病，看解释方差、KL 或者和规则比就能发现；γ 不对时三个诊断数都正常，只有和基线比才看得出来"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>种子     成绩   解释方差   最大的 KL   最后的熵   设置
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     13.7%      0.98      0.0511       0.01     正常
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     13.7%      0.97      0.0582       0.00     正常
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     13.7%      0.08      0.0125       0.03     奖励没缩放
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     13.7%      0.08      0.0112       0.04     奖励没缩放
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0    120.9%      0.26      0.0289       0.32     忘了掩码
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     64.1%      0.54      0.0476       0.17     忘了掩码
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     21.8%      0.97      2.4978       0.00     学习率 0.03
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     39.1%      0.97      2.7377       0.00     学习率 0.03
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     51.5%      0.08      0.0000       1.40     学习率 3e-6
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     51.5%     -0.06      0.0000       1.35     学习率 3e-6
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  0     39.1%      0.94      0.0694       0.02     γ = 0.5
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>  1     39.1%      0.93      0.0627       0.03     γ = 0.5
+用时 159 s
+断言通过：前四种毛病，看解释方差、KL 或者和规则比就能发现；γ 不对时三个诊断数都正常，只有和基线比才看得出来
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=6b078e1e"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>逐种来看：</p>
+<ul>
+<li><strong>正常</strong>：成绩 13.7%，比 rollout 的 16% 略好。解释方差 0.97 以上，最大的 KL 约 0.05，熵降到接近 0；</li>
+<li><strong>奖励没缩放</strong>：解释方差只有 0.08，Critic 基本没学会。成绩这次没有受影响，因为问题小，Actor 靠回报本身也学到了；换成更难的问题，不要指望有这样的运气；</li>
+<li><strong>忘了掩码</strong>：成绩是 121% 和 64%，比规则差得多；解释方差也偏低，因为那笔很大的惩罚很难预测。最清楚的信号来自尺子：如果没有规则的 31% 作对照，只看到成绩比随机的 309% 好，很容易以为“在学，只是慢”；</li>
+<li><strong>学习率 0.03</strong>：最大的 KL 超过 2，是正常时的几十倍，策略被一步改坏，熵很快到 0，以后不再探索，两个种子停在 22% 和 39%；</li>
+<li><strong>学习率 3e-6</strong>：KL 几乎是 0，熵还有 1.4 左右，策略和刚开始时差不多。这不是“学不会”，是“还没开始学”；</li>
+<li><strong>γ = 0.5</strong>：解释方差、KL、熵<strong>全部正常</strong>，成绩却是 39%，比规则还差。算法没有毛病，它认真地优化了另一个目标：只顾眼前几段，不管后面的成本。</li>
+</ul>
+<p>最后一条最值得记住：<strong>诊断数只能说明算法在正常运行，不能说明它解的是你的问题。</strong> 能发现后一种错误的，只有第 1 步（奖励之和等于目标）和第 4 步（和基线比）。</p>
+<p>把现象反过来查，就是下面这张表：</p>
+<table>
+<thead>
+<tr>
+<th>看到的现象</th>
+<th>先怀疑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成绩比规则差得多</td>
+<td>环境、掩码；γ 和目标不一致</td>
+</tr>
+<tr>
+<td>解释方差一直接近 0</td>
+<td>奖励尺度；学习率太小；观测里缺少决定成本的信息（练习 E）</td>
+</tr>
+<tr>
+<td>KL 几乎是 0，熵降不下来</td>
+<td>学习率太小，或者训练步数太少</td>
+</tr>
+<tr>
+<td>KL 有时超过 1，熵很快到 0</td>
+<td>学习率太大</td>
+</tr>
+<tr>
+<td>三个数都正常，成绩不好</td>
+<td>解的不是同一个问题：γ、奖励之和、终止方式；都没错，才是方法或预算的问题</td>
+</tr>
+</tbody>
+</table>
+<p>还剩表里第 1 步的后半句没有演示：固定一个小实例，看能不能学到最优。“正常”那一行离最优还有 13.7%，是环境或算法还有毛病，还是一族梁本来就难？把规格固定成一根梁（8 段，体积上限 18，焊接成本 20），其余不变，再训练一次就能分清。</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=5ee24053">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">OneBeam</span><span class="p">(</span><span class="n">BeamEnv</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""每个回合都是同一根梁。"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">beam</span> <span class="o">=</span> <span class="n">SteppedBeam</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">v_max</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span> <span class="n">weld</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beam</span><span class="o">.</span><span class="n">start</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obs</span><span class="p">(),</span> <span class="p">{}</span>
+
+
+<span class="n">best_one</span> <span class="o">=</span> <span class="n">optimum</span><span class="p">(</span><span class="n">SteppedBeam</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">v_max</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span> <span class="n">weld</span><span class="o">=</span><span class="mf">20.0</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">MaskablePPO</span><span class="p">(</span><span class="s2">"MlpPolicy"</span><span class="p">,</span> <span class="n">OneBeam</span><span class="p">(),</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">n_steps</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">learn</span><span class="p">(</span><span class="mi">24_576</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">OneBeam</span><span class="p">()</span>
+    <span class="n">obs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+    <span class="n">design</span><span class="p">,</span> <span class="n">over</span> <span class="o">=</span> <span class="p">[],</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">over</span><span class="p">:</span>
+        <span class="n">action</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">action_masks</span><span class="o">=</span><span class="n">env</span><span class="o">.</span><span class="n">action_masks</span><span class="p">(),</span> <span class="n">deterministic</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">design</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">beam</span><span class="o">.</span><span class="n">H</span><span class="p">[</span><span class="n">action</span><span class="p">]))</span>
+        <span class="n">obs</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"种子 </span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">：成本 </span><span class="si">{</span><span class="n">true_cost</span><span class="p">(</span><span class="n">design</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">，最优 </span><span class="si">{</span><span class="n">best_one</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">，各段高度 </span><span class="si">{</span><span class="n">design</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">true_cost</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.02</span> <span class="o">*</span> <span class="n">best_one</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>种子 0：成本 158.51，最优 158.51，各段高度 [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5]
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>种子 1：成本 158.51，最优 158.51，各段高度 [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5]
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>种子 2：成本 158.51，最优 158.51，各段高度 [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=70a206e5"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>三个种子都学到了最优设计（成本 158.51）。所以环境、奖励、掩码和这组超参数配合起来没有毛病；一族梁上剩下的 13.7%，来自“一个网络要应付 162 种规格（18 种体积上限 × 9 种焊接成本）”，要靠更多的训练或者更好的方法，那是<a href="/teaching/rl4ed/zh/advanced/02_learning_from_teachers/">进阶第 2 章</a>和<a href="/teaching/rl4ed/zh/advanced/03_amortized_design/">进阶第 3 章</a>的内容。反过来，如果一根固定的梁都学不到最优，就不要去训练一族梁，先回到第 1 步。</p>
+</div>
+</div>
+</div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=28625fd4"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p><strong>本节小结</strong></p>
@@ -2718,6 +3125,7 @@ evaluate_policy   deterministic = True
 <li>做研究用成熟的库。SB3 的用法是建立对象、<code>learn</code>、<code>predict</code> 三步；带掩码的问题用 sb3-contrib 的 <code>MaskablePPO</code>，预测时要自己传掩码，评估时写 <code>deterministic=True</code>。</li>
 <li>默认超参数是为标准任务选的，现场读出来再逐项检查。倒立摆上只改三个，回报从 −1000 多变成 −120 多。</li>
 <li>用到设计问题上，先看 γ（目标是总成本时取 1）、观测和奖励的量级、<code>n_steps</code> 和回合长度的关系，并按环境实际被调用的次数记账。</li>
+<li>训练不动时按花费从小到大查：环境、奖励尺度、动作掩码、基线，最后才是超参数。解释方差、KL、熵都正常，也可能解的是另一个问题（γ = 0.5 的例子），所以一定要有基线作尺子。</li>
 </ul>
 </div>
 </div>
@@ -2883,13 +3291,13 @@ $$</p>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>5 段，P2 = 2.5，σ_max = inf：穷举 82.593，动态规划 82.593，设计 (3.0, 2.0, 2.0, 2.0, 2.0)
+5 段，P2 = 2.5，σ_max = 7.0：穷举 111.519，动态规划 111.519，设计 (3.0, 3.0, 2.0, 2.0, 1.0)
 </pre>
 </div>
 </div>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>5 段，P2 = 2.5，σ_max = 7.0：穷举 111.519，动态规划 111.519，设计 (3.0, 3.0, 2.0, 2.0, 1.0)
-断言通过：动态规划等于穷举；按掩码走出的 200 个随机设计全部可行，奖励之和等于独立计算的 −J
+<pre>断言通过：动态规划等于穷举；按掩码走出的 200 个随机设计全部可行，奖励之和等于独立计算的 −J
 </pre>
 </div>
 </div>
@@ -2982,12 +3390,7 @@ $$</p>
 <pre>问题                    它自己的最优 J   放回完整问题里评估                            设计
 full problem               584.0     J =  584.0，最大应力  16.0，可行　   3 3 3 3 3 3 1.5 1.5 1.5 1.5 1.5 1.5
 no stress limit            545.2     J =  545.2，最大应力  18.0，不可行   3 3 3 3 3 3 3 1.5 1.5 1 1 1
-</pre>
-</div>
-</div>
-<div class="output_area">
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>load case 1 only           484.7     J =  602.1，最大应力  12.0，可行　   3 3 3 3 3 2 2 2 2 2 1 1
+load case 1 only           484.7     J =  602.1，最大应力  12.0，可行　   3 3 3 3 3 2 2 2 2 2 1 1
 </pre>
 </div>
 </div>
@@ -3126,13 +3529,13 @@ no stress limit            545.2     J =  545.2，最大应力  18.0，不可行
 <pre>equal-stress rule      J =  646.0（10.6%）  模型调用      12  不重复仿真  12    0.00 s  
 rollout                J =  592.7（ 1.5%）  模型调用     167  不重复仿真  24    0.00 s  
 rollout x2             J =  592.7（ 1.5%）  模型调用   1,388  不重复仿真  30    0.01 s  
-dynamic programming    J =  584.0（ 0.0%）  模型调用  63,266  不重复仿真  39    0.19 s  25,118 个状态
 </pre>
 </div>
 </div>
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>RTDP                   J =  584.0（ 0.0%）  模型调用   2,132  不重复仿真  33    0.01 s  84 条轨迹，302 个状态，最优性有保证
+<pre>dynamic programming    J =  584.0（ 0.0%）  模型调用  63,266  不重复仿真  39    0.52 s  25,118 个状态
+RTDP                   J =  584.0（ 0.0%）  模型调用   2,132  不重复仿真  33    0.02 s  84 条轨迹，302 个状态，最优性有保证
 断言通过：RTDP 和动态规划给出同样的最优解，模型调用不到后者的十分之一
 </pre>
 </div>
@@ -3233,8 +3636,13 @@ rollout 的设计 592.7，和最优设计有 4 段不同
 <div class="output">
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>Q-learning, eps=0      J =  584.0（ 0.0%）  模型调用   2,340  不重复仿真  30    0.02 s  695 个状态，停止时有最优性保证
-ε = 0.1，5 个种子第一次走出最优设计时的调用次数: [2508, 2328, 2556, 2400, 2484]
+<pre>Q-learning, eps=0      J =  584.0（ 0.0%）  模型调用   2,340  不重复仿真  30    0.04 s  695 个状态，停止时有最优性保证
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>ε = 0.1，5 个种子第一次走出最优设计时的调用次数: [2508, 2328, 2556, 2400, 2484]
 </pre>
 </div>
 </div>
@@ -3420,7 +3828,7 @@ rollout 的设计 592.7，和最优设计有 4 段不同
 <pre>defaults  种子 4：最后的策略 1.6%，见过的最好设计 1.5%（第  1,260 次调用时找到），共 16,384 次调用
 
 种子 0 的网络，预测时忘了传掩码：体积 36（上限 27），最大应力 12.0（上限 16），不可行
-每个种子约 3 s
+每个种子约 7 s
 </pre>
 </div>
 </div>
@@ -3491,8 +3899,8 @@ rollout 的设计 592.7，和最优设计有 4 段不同
 <div class="output">
 <div class="output_area">
 <div class="output_subarea output_stream output_stdout output_text">
-<pre>MaskablePPO, 1 seed    J =  584.0（ 0.0%）  模型调用  14,400  不重复仿真  38    3.32 s  5 个种子的中位数，见过的最好设计
-MaskablePPO, best of 5 J =  584.0（ 0.0%）  模型调用  72,000  不重复仿真  39   16.58 s  5 个种子的花费都要记账
+<pre>MaskablePPO, 1 seed    J =  584.0（ 0.0%）  模型调用  14,400  不重复仿真  38    6.72 s  5 个种子的中位数，见过的最好设计
+MaskablePPO, best of 5 J =  584.0（ 0.0%）  模型调用  72,000  不重复仿真  39   33.62 s  5 个种子的花费都要记账
 </pre>
 </div>
 </div>
@@ -4297,6 +4705,7 @@ $$</p>
 <li><strong>平衡点</strong> $N^*=\lceil C_\text{离线}/(c_\text{经典}-c_\text{策略})\rceil$ 只在质量相同时有意义；策略每件的成本要含一次验算。它取决于对照是谁、数的是什么：同一批数据，按模型调用是 22 件，按不重复仿真是 83 件。</li>
 <li><strong>环境要写单元测试</strong>：<code>check_env</code> 只管接口；掩码、奖励之和、终止方式要用独立写的函数检查。</li>
 <li><strong>默认超参数不是为设计问题准备的</strong>：γ、归一化、奖励缩放、<code>n_steps</code> 都要看一遍。</li>
+<li><strong>训练不动时</strong>，先查环境、奖励尺度、动作掩码、基线，最后才调超参数；诊断数正常不代表解的是你的问题。</li>
 <li><strong>综合项目</strong>：先确认每个约束都起作用，再找最强的基线。单个、确定性、状态紧凑的设计问题，学习不值得；要反复求解一族问题时，才有机会。</li>
 </ul>
 <h3 id="决策表：问题特征-→-先试什么（简版）">决策表：问题特征 → 先试什么（简版）<a class="anchor-link" href="#决策表：问题特征-→-先试什么（简版）">¶</a></h3><p>从上往下看，第一条符合的先试。学习方法排在最后，前面的做不到时再往下走。表里有几种方法（伴随法、CMA-ES、贝叶斯优化、模仿学习、代理模型）进阶篇才讲，最后一列是它们的位置；这里只需要看清学习方法排在哪里。</p>
@@ -4465,6 +4874,13 @@ $$</p>
 <td>手写的代码没有库那样经过大量测试；库的默认值会随版本变，有些也不适合设计问题</td>
 <td>给出手写代码与 SB3 2.9 的对照，默认超参数的值现场读取</td>
 <td>5.7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>训练不动就先调学习率和网络大小</td>
+<td>毛病常在环境、奖励、掩码或 γ 上，调参花了预算也找不到；γ = 0.5 时诊断数全部正常，成绩却差 25 个百分点</td>
+<td>按花费从小到大查，先用一个固定的小实例确认能学到最优</td>
+<td>5.7 训练不动时</td>
 </tr>
 </tbody>
 </table>
@@ -4836,7 +5252,7 @@ RTDP     J = 627.9，模型调用 1,800，不重复仿真 30， 3 3 3 3 3 2.5 2 
 </div>
 </div>
 </div>
-</div><nav class="rl-pager"><a class="rl-pager__prev" href="/teaching/rl4ed/zh/basics/04_policy_optimization/"><small>上一章</small>第 4 章　直接优化策略</a><a class="rl-pager__next" href="/teaching/rl4ed/zh/advanced/00_overview/"><small>下一章</small>进阶 · 总目录</a></nav>
+</div><nav class="rl-pager"><a class="rl-pager__prev" href="/teaching/rl4ed/zh/basics/04_policy_optimization/"><small>上一章</small>第 4 章　直接优化策略</a><a class="rl-pager__next" href="/teaching/rl4ed/zh/advanced/00_overview/"><small>下一章</small>进阶 · 总目录</a></nav><p class="rl-note rl-license">文字和图用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY 4.0</a>，代码用 MIT 许可（<a href="/files/rl4ed/LICENSE.txt">说明</a>）。发现错误？<a href="https://github.com/jiyess/jiyess.github.io/issues/new?title=%5BRL4ED%5D%20basics%2F05_evaluation_practice%3A%20&amp;body=%E9%A1%B5%E9%9D%A2%EF%BC%9Abasics%2F05_evaluation_practice%0A%E5%93%AA%E4%B8%80%E8%8A%82%E3%80%81%E5%93%AA%E4%B8%80%E5%8F%A5%E6%88%96%E5%93%AA%E4%B8%AA%E4%BB%A3%E7%A0%81%E5%8D%95%E5%85%83%EF%BC%9A%0A%E5%93%AA%E9%87%8C%E4%B8%8D%E5%AF%B9%EF%BC%9A%0A%EF%BC%88%E4%BB%A3%E7%A0%81%E6%8A%A5%E9%94%99%E8%AF%B7%E8%B4%B4%E5%87%BA%E5%AE%8C%E6%95%B4%E7%9A%84%E9%94%99%E8%AF%AF%E4%BF%A1%E6%81%AF%EF%BC%8C%E5%B9%B6%E8%AF%B4%E6%98%8E%E6%98%AF%E5%9C%A8%20Colab%20%E8%BF%98%E6%98%AF%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%EF%BC%89%0A" target="_blank" rel="noopener">在 GitHub 上告诉我</a>。</p>
 {% endraw %}
 <script>window.MathJax = {tex: {inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]], processEscapes: true}, options: {skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
